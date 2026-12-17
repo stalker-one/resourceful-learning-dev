@@ -1,0 +1,22 @@
+/*
+ * The character study sizes itself from its own width (the article sidebar can collapse), so the
+ * tabs use `@container characters`: full layouts from ~60rem, stacked under 52rem, phone at 40rem.
+ */
+.root {
+  container: characters / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.panel {
+  min-width: 0;
+}
+
+.status {
+  margin: 2rem auto;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}

@@ -1,0 +1,129 @@
+{
+  "id": "sample-ks5",
+  "title": "Differentiation",
+  "subtitle": "Stationary points and the shape of a curve",
+  "objectives": [
+    "Differentiate polynomials and use the derivative to describe a curve"
+  ],
+  "workedExample": {
+    "problem": "Differentiate y = 2x^3 + 5x",
+    "steps": [
+      "Multiply by the power, then reduce the power by one."
+    ],
+    "answer": "dy/dx = 6x^2 + 5"
+  },
+  "sections": [
+    {
+      "id": "A",
+      "title": "Retrieval",
+      "instruction": "Short recall of the prior knowledge this topic needs.",
+      "marksEach": "2 marks each",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "short",
+          "stem": "Differentiate y = x^3 - 4x with respect to x.",
+          "latex": true,
+          "answer": "3x^2 - 4",
+          "marks": 2,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "3*x^2-4"
+        },
+        {
+          "id": "q2",
+          "type": "short",
+          "stem": "State the condition for a stationary point.",
+          "latex": true,
+          "answer": "dy/dx = 0",
+          "marks": 2,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Application",
+      "instruction": "Extended application; full reasoning is expected.",
+      "marksEach": "4 marks each",
+      "questions": [
+        {
+          "id": "q3",
+          "type": "short",
+          "stem": "Find the coordinates of the stationary points of y = x^3 - 3x^2 + 4 and determine their nature.",
+          "latex": true,
+          "answer": "(0, 4) maximum and (2, 0) minimum",
+          "marks": 4,
+          "difficulty": "higher",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "3*x^2-6*x=0"
+        },
+        {
+          "id": "q4",
+          "type": "short",
+          "stem": "A curve has equation y = x^3 - 6x^2 + 9x. Find the range of values of x for which the curve is decreasing.",
+          "latex": true,
+          "answer": "1 < x < 3",
+          "marks": 4,
+          "difficulty": "higher",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "3*x^2-12*x+9<0"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Extension",
+      "instruction": "One open question beyond the specification.",
+      "marksEach": "6 marks",
+      "questions": [
+        {
+          "id": "q5",
+          "type": "short",
+          "stem": "Prove that the tangent to y = x^3 at the point where x = a meets the curve again at x = -2a.",
+          "latex": true,
+          "answer": "Shown by substitution and factorising",
+          "marks": 6,
+          "difficulty": "higher",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "x^3-3*a^2*x+2*a^3=0"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "challengeYourself": "For which values of k does y = x^3 + kx have no stationary points?",
+    "tip": "Differentiate first, then substitute. For a stationary point set dy/dx = 0."
+  },
+  "meta": {
+    "topic": "Differentiation",
+    "skill": null,
+    "timeMinutes": 30,
+    "totalMarks": 18,
+    "questionCount": 5,
+    "keyStage": "KS5",
+    "yearGroup": "Year 12",
+    "subject": "Maths",
+    "examBoard": "Edexcel",
+    "tier": ""
+  },
+  "provenance": {
+    "promptVersion": "sample",
+    "model": "sample",
+    "cacheKey": "sample",
+    "cached": false,
+    "validation": {
+      "rounds": 0,
+      "checks": [
+        "sample"
+      ],
+      "advisory": []
+    }
+  }
+}

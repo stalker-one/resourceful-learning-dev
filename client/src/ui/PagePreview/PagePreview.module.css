@@ -1,0 +1,71 @@
+.root {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+/*
+ * The frame is rendered at the real page width and scaled from its top left corner, so this box
+ * is what gives the scaled page its footprint in the layout: its height is set from the measured
+ * scale, and it clips anything that would otherwise spill out while the measurement settles.
+ */
+.page {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--rl-border, #e2e8f0);
+  border-radius: 0.75rem;
+  background: var(--rl-surface-muted, #f8fafc);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.frame {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: top left;
+  border: 0;
+  background: #ffffff;
+}
+
+.hint {
+  margin: 0;
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--rl-text-muted, #64748b);
+  font-size: 0.875rem;
+}
+
+/* The page count, beside the toolbar: the one number on this preview that the strip below it
+   cannot show, so it is worth its own place rather than being left to the sheet's own footer. */
+.pages {
+  margin: 0;
+  margin-left: auto;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--rl-surface-muted, #f1f5f9);
+  color: var(--rl-text-muted, #475569);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}

@@ -1,0 +1,139 @@
+{
+  "kind": "json",
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "input_tokens": 1380,
+    "output_tokens": 910,
+    "thinking_tokens": 0
+  },
+  "latency_ms": 6100,
+  "value": {
+    "title": "Place value in large numbers",
+    "subtitle": "Maths - Year 7",
+    "objectives": [
+      "Read and write numbers up to 10 million",
+      "Compare and order large numbers"
+    ],
+    "workedExample": {
+      "problem": "What is the value of the 7 in 2,743,510?",
+      "steps": [
+        "The 7 is in the hundred-thousands column",
+        "So it is worth 7 x 100,000"
+      ],
+      "answer": "700,000"
+    },
+    "sections": [
+      {
+        "id": "A",
+        "title": "Core practice",
+        "instruction": "Answer every question.",
+        "marksEach": "1 mark each",
+        "questions": [
+          {
+            "id": "q1",
+            "type": "short",
+            "stem": "Write 4,506,210 in words.",
+            "latex": false,
+            "marks": 1,
+            "difficulty": "foundation",
+            "answer": "Four million, five hundred and six thousand, two hundred and ten",
+            "solution": [
+              "Split into millions, thousands, ones"
+            ],
+            "topicRef": 1001
+          },
+          {
+            "id": "q2",
+            "type": "short",
+            "stem": "What is the value of the digit 8 in 3,681,204?",
+            "latex": false,
+            "marks": 1,
+            "difficulty": "foundation",
+            "answer": "80,000",
+            "solution": [
+              "The 8 sits in the ten-thousands column"
+            ],
+            "topicRef": 1001,
+            "expression": "8*10000"
+          },
+          {
+            "id": "q3",
+            "type": "short",
+            "stem": "Round 6,349,871 to the nearest million.",
+            "latex": false,
+            "marks": 1,
+            "difficulty": "foundation",
+            "answer": "6,000,000",
+            "solution": [
+              "The hundred-thousands digit is 3, so round down"
+            ],
+            "topicRef": 1001,
+            "expression": "6000000"
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "title": "Problem solving",
+        "instruction": "Show your working.",
+        "marksEach": "2 marks each",
+        "questions": [
+          {
+            "id": "q4",
+            "type": "short",
+            "stem": "A stadium holds 74,500 people. A second one holds 12,850 more. How many does the second hold?",
+            "latex": false,
+            "marks": 2,
+            "difficulty": "higher",
+            "answer": "87,350",
+            "solution": [
+              "Add the two numbers",
+              "74,500 + 12,850 = 87,350"
+            ],
+            "topicRef": 1001,
+            "expression": "74500+12850"
+          },
+          {
+            "id": "q5",
+            "type": "short",
+            "stem": "Write these in ascending order: 2,050,000  2,500,000  2,005,000",
+            "latex": false,
+            "marks": 2,
+            "difficulty": "higher",
+            "answer": "2,005,000, 2,050,000, 2,500,000",
+            "solution": [
+              "Compare the hundred-thousands digits first"
+            ],
+            "topicRef": 1001
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "title": "Challenge",
+        "instruction": "Stretch yourself.",
+        "marksEach": "3 marks",
+        "questions": [
+          {
+            "id": "q6",
+            "type": "short",
+            "stem": "Using each of the digits 1, 5, 9, 3, 0, 7 once, make the largest even number you can. How far below one million is it?",
+            "latex": false,
+            "marks": 3,
+            "difficulty": "higher",
+            "answer": "24,690",
+            "solution": [
+              "Largest even number is 975,310",
+              "1,000,000 - 975,310 = 24,690"
+            ],
+            "topicRef": 1001,
+            "expression": "1000000-975310"
+          }
+        ]
+      }
+    ],
+    "footer": {
+      "challengeYourself": "Can you find a six-digit number whose digits add up to 30 and which rounds to 500,000?"
+    }
+  }
+}

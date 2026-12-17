@@ -1,0 +1,230 @@
+/*
+ * The flashcards' own curriculum picker (#1020, relaid out in #1055).
+ *
+ * **Three panels across the top**, left to right in the order they are answered:
+ *
+ *   | Key stage & year | Subject | Unit & topic |
+ *
+ * It used to run down the page as one column of labelled fields with the subject tiles floating
+ * in the middle of it — three decisions with no visible boundary between them. Each is now its
+ * own bordered box, so a learner can see at a glance which one they are on.
+ *
+ * The shared picker's five stacked levels and two grids of boxes belong to Worksheet Builder,
+ * which wants them; this does not.
+ */
+
+.root {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.panels {
+  display: grid;
+  gap: 1rem;
+  /* Three across, then one. There is no sensible two-across arrangement of three panels. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+
+@media (max-width: 62rem) {
+  .panels {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.panel {
+  display: grid;
+  gap: 0.7rem;
+  align-content: start;
+  min-width: 0;
+  padding: 0.9rem 1rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+/*
+ * The panel's name. Darker and heavier than the field labels under it (#1055): the form was
+ * grey-on-white throughout and the labels in particular were hard to read.
+ */
+.panelTitle {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.field {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+/*
+ * Darker (#1055). These were `--color-ink-muted` — grey small-caps on white — and were the
+ * hardest thing on the form to read, which is a poor result for the words naming each field.
+ */
+.label {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--color-ink) 78%, #ffffff);
+}
+
+.optional {
+  margin-left: 0.3rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.select {
+  color: var(--color-ink);
+  font-weight: 600;
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.95rem;
+}
+
+.select:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 1px;
+}
+
+.select:disabled {
+  background: var(--color-surface-muted);
+  color: var(--color-ink-muted);
+  cursor: not-allowed;
+}
+
+.hint {
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+.subjects {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+/*
+ * Two across inside the panel (#1055).
+ *
+ * `auto-fill` put four subjects on one row when the panel was wide, which made the Subject panel
+ * a different shape from the two beside it. Two columns keeps the three panels the same height
+ * whether a key stage has two subjects or six.
+ */
+.subjectGrid {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* The same tiles as before, carrying the same subject colour they always have. */
+.subject {
+  display: grid;
+  gap: 0.4rem;
+  justify-items: center;
+  padding: 0.85rem 0.5rem;
+  border: 2px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.subject[data-tone='blue'] {
+  --subject-colour: #2563eb;
+}
+.subject[data-tone='green'] {
+  --subject-colour: #0d9488;
+}
+.subject[data-tone='violet'] {
+  --subject-colour: #7c3aed;
+}
+.subject[data-tone='rose'] {
+  --subject-colour: #e11d48;
+}
+.subject[data-tone='amber'] {
+  --subject-colour: #d97706;
+}
+.subject[data-tone='teal'] {
+  --subject-colour: #0891b2;
+}
+
+.subject:hover:not(:disabled),
+.subject:focus-visible {
+  border-color: var(--subject-colour, var(--color-primary));
+}
+
+.subjectOn {
+  border-color: var(--subject-colour, var(--color-primary));
+  background: color-mix(in srgb, var(--subject-colour, var(--color-primary)) 8%, var(--color-surface));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--subject-colour, var(--color-primary)) 18%, transparent);
+}
+
+.subjectIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--subject-colour, var(--color-primary)) 12%, var(--color-surface));
+  color: var(--subject-colour, var(--color-primary));
+  font-size: 1.05rem;
+}
+
+.subjectName {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.locked {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.empty,
+.error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+
+.error {
+  color: var(--color-danger, #b91c1c);
+  font-weight: 600;
+}
+
+@media (max-width: 52rem) {
+  .top {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* The playful band gets the bigger type and softer corners it gets everywhere else. */
+:global(.page[data-band='playful']) .select,
+:global(.page[data-band='playful']) .subjectName {
+  font-size: 1rem;
+}
+
+:global(.page[data-band='playful']) .subject {
+  border-radius: 16px;
+}

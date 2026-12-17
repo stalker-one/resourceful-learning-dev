@@ -1,0 +1,226 @@
+{
+  "id": "sample-ks3",
+  "title": "Energy Transfers",
+  "subtitle": "Energy stores, transfers and efficiency",
+  "objectives": [
+    "Understand how energy is stored, transferred and conserved"
+  ],
+  "workedExample": {
+    "problem": "A kettle transfers 90 kJ of energy. 72 kJ heats the water. What is the efficiency?",
+    "steps": [
+      "Efficiency = useful / total",
+      "72 / 90 = 0.8"
+    ],
+    "answer": "80%"
+  },
+  "sections": [
+    {
+      "id": "A",
+      "title": "Recall",
+      "instruction": "Answer the following questions.",
+      "marksEach": "4 marks",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "short",
+          "stem": "Name the energy store in a moving car.",
+          "latex": false,
+          "answer": "Kinetic store",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1
+        },
+        {
+          "id": "q2",
+          "type": "short",
+          "stem": "Name the energy store in a stretched elastic band.",
+          "latex": false,
+          "answer": "Elastic store",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1
+        },
+        {
+          "id": "q3",
+          "type": "short",
+          "stem": "Name the energy store in food.",
+          "latex": false,
+          "answer": "Chemical store",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1
+        },
+        {
+          "id": "q4",
+          "type": "short",
+          "stem": "What is the unit of energy?",
+          "latex": false,
+          "answer": "The joule (J)",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Apply",
+      "instruction": "Use your knowledge to answer these questions.",
+      "marksEach": "6 marks",
+      "questions": [
+        {
+          "id": "q5",
+          "type": "short",
+          "stem": "A ball is at the top of a hill. Which energy store does it have?",
+          "latex": false,
+          "answer": "Gravitational potential store",
+          "marks": 2,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "stem": "A 2 kg object is lifted 3 m. Calculate the gain in gravitational potential energy. Use E = m x g x h with g = 10 N/kg.",
+          "latex": false,
+          "answer": "60 J",
+          "marks": 3,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "2*10*3"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Interpret",
+      "instruction": "Look at the chart and answer the questions.",
+      "marksEach": "4 marks",
+      "questions": [
+        {
+          "id": "q7",
+          "type": "short",
+          "stem": "Which store holds the most energy?",
+          "latex": false,
+          "answer": "B",
+          "marks": 2,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "figure": {
+            "kind": "bars",
+            "params": {
+              "values": [
+                4,
+                7,
+                3
+              ],
+              "labels": [
+                "A",
+                "B",
+                "C"
+              ]
+            }
+          }
+        },
+        {
+          "id": "q8",
+          "type": "short",
+          "stem": "How much more energy does B hold than C?",
+          "latex": false,
+          "answer": "4 J",
+          "marks": 2,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "7-3"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Think",
+      "instruction": "Apply your knowledge to a real-life context.",
+      "marksEach": "4 marks",
+      "questions": [
+        {
+          "id": "q9",
+          "type": "short",
+          "stem": "Give one reason why a wind turbine is not 100% efficient.",
+          "latex": false,
+          "answer": "Energy is dissipated to the surroundings, mostly by heating",
+          "marks": 2,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1
+        },
+        {
+          "id": "q10",
+          "type": "short",
+          "stem": "Suggest one way to improve the efficiency of a wind turbine.",
+          "latex": false,
+          "answer": "Reduce friction in the gearbox so less energy is dissipated",
+          "marks": 2,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "title": "Challenge",
+      "instruction": "One stretching question.",
+      "marksEach": "3 marks",
+      "questions": [
+        {
+          "id": "q11",
+          "type": "short",
+          "stem": "A roller coaster car of mass 500 kg is 15 m above the ground. Calculate its gravitational potential energy and explain what happens to it as the car drops.",
+          "latex": false,
+          "answer": "75 000 J, transferred to the kinetic store",
+          "marks": 3,
+          "difficulty": "higher",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "500*10*15"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "challengeYourself": "Where does the energy of the roller coaster go at the bottom of the drop?",
+    "tip": "Energy is never made or lost, only moved. Efficiency = useful energy out / total energy in."
+  },
+  "meta": {
+    "topic": "Energy transfers",
+    "skill": null,
+    "timeMinutes": 25,
+    "totalMarks": 20,
+    "questionCount": 11,
+    "keyStage": "KS3",
+    "yearGroup": "Year 8",
+    "subject": "Science",
+    "examBoard": "",
+    "tier": ""
+  },
+  "provenance": {
+    "promptVersion": "sample",
+    "model": "sample",
+    "cacheKey": "sample",
+    "cached": false,
+    "validation": {
+      "rounds": 0,
+      "checks": [
+        "sample"
+      ],
+      "advisory": []
+    }
+  }
+}

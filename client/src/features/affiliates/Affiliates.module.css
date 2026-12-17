@@ -1,0 +1,597 @@
+/* The affiliate programme (#808). Tokens only — no raw brand colours, no inline styles. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  max-width: 58rem;
+  margin: 0 auto;
+  /* These pages sit under the site's fixed navbar (about 4.3rem), and <main> starts at the top of
+     the window: without this the Back link and the heading are drawn behind the bar. */
+  padding: 5.75rem 0 2.5rem;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  align-self: flex-start;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+
+.back:hover {
+  color: var(--color-ink);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.45rem, 3vw, 1.9rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.lead {
+  margin: 0.4rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--color-ink-muted);
+  max-width: 44rem;
+}
+
+.headRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ------------------------------------------------------------------- panels */
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.panelIcon {
+  display: grid;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex: none;
+  border-radius: var(--radius-md);
+  font-size: 1.05rem;
+}
+
+.iconViolet {
+  background: var(--color-violet-wash);
+  color: var(--color-violet);
+}
+
+.iconBlue {
+  background: var(--color-blue-50);
+  color: var(--color-primary);
+}
+
+.iconGreen {
+  background: color-mix(in srgb, var(--color-success) 14%, transparent);
+  color: var(--color-success);
+}
+
+.panelTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.panelSub {
+  margin: 0.1rem 0 0;
+  font-size: 0.82rem;
+  color: var(--color-ink-muted);
+}
+
+/* -------------------------------------------------------------------- steps */
+
+.steps {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+@media (min-width: 720px) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.step {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+}
+
+.stepNumber {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  flex: none;
+  border-radius: var(--radius-full);
+  background: var(--color-violet-wash);
+  color: var(--color-violet);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.stepTitle {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.stepDetail {
+  margin: 0.15rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+/* ------------------------------------------------------------------- notices */
+
+.banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-md);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+
+.bannerOk {
+  background: color-mix(in srgb, var(--color-success) 10%, transparent);
+  color: var(--color-ink);
+}
+
+.bannerWarn {
+  background: color-mix(in srgb, var(--color-warn) 16%, transparent);
+  color: var(--color-ink);
+}
+
+.bannerBad {
+  background: color-mix(in srgb, var(--color-danger) 12%, transparent);
+  color: var(--color-ink);
+}
+
+.bannerIcon {
+  flex: none;
+  margin-top: 0.1rem;
+  font-size: 1rem;
+}
+
+.error {
+  margin: 0;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--color-danger) 12%, transparent);
+  color: var(--color-ink);
+  font-size: 0.88rem;
+}
+
+/* --------------------------------------------------------------------- form */
+
+.form {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 680px) {
+  .formRow {
+    display: grid;
+    gap: 0.9rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.formNote {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+/* --------------------------------------------------------------------- link */
+
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.linkValue {
+  flex: 1 1 18rem;
+  min-width: 0;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.88rem;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.codeChip {
+  padding: 0.25rem 0.6rem;
+  border-radius: var(--radius-full);
+  background: var(--color-violet-wash);
+  color: var(--color-violet);
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.92rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+
+/* -------------------------------------------------------------------- stats */
+
+.stats {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 0;
+}
+
+@media (min-width: 720px) {
+  .stats {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
+.statLabel {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.statValue {
+  margin: 0;
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--color-ink);
+}
+
+/* -------------------------------------------------------------------- table */
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.table th {
+  padding: 0.45rem 0.6rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  text-align: left;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.table td {
+  padding: 0.6rem;
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.table tr:last-child td {
+  border-bottom: 0;
+}
+
+.rowLink {
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.rowLink:hover {
+  text-decoration: underline;
+}
+
+.empty {
+  margin: 0;
+  padding: 0.9rem 0;
+  font-size: 0.88rem;
+  color: var(--color-ink-muted);
+}
+
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+/* ------------------------------------------------------------------- admin */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.filter,
+.filterActive {
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.filterActive {
+  border-color: var(--color-primary);
+  background: var(--color-blue-50);
+  color: var(--color-primary);
+}
+
+.filter:focus-visible,
+.filterActive:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.details {
+  display: grid;
+  gap: 0.5rem;
+  grid-template-columns: 1fr;
+  margin: 0;
+}
+
+@media (min-width: 640px) {
+  .details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.detailLabel {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.detailValue {
+  margin: 0.1rem 0 0;
+  font-size: 0.92rem;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.decisionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: flex-end;
+  padding-top: 0.9rem;
+  margin-top: 0.9rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.reasonField {
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.skeletonStack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* ------------------------------------------------------ loading placeholders */
+
+.skeletonLead {
+  margin-top: 0.5rem;
+}
+
+.skeletonRows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skeletonRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.skeletonRow:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+/* --------------------------------------------------------- polished tables */
+
+/* Rows are scannable rather than striped: a hover tint is enough to follow a line across, and
+   stripes fight the status pills for attention. */
+.table tbody tr:hover {
+  background: var(--color-surface-muted);
+}
+
+.companyCell {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.cellMuted {
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+.numeric {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* A count of zero is information, not an absence — but it should not shout like a real total. */
+.zero {
+  color: var(--color-ink-muted);
+}
+
+.kindChip {
+  padding: 0.1rem 0.45rem;
+  border-radius: var(--radius-full);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.kindSchool {
+  background: var(--color-blue-50);
+  color: var(--color-primary);
+}
+
+.kindPartner {
+  background: var(--color-violet-wash);
+  color: var(--color-violet);
+}
+
+/* The filter row needs to separate "which view" from "which status" at a glance. */
+.filterGroup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.filterCount {
+  margin-left: 0.3rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.filterActive .filterCount {
+  background: var(--color-surface);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.9rem;
+}
+
+.search {
+  flex: 1 1 14rem;
+  max-width: 22rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  font: inherit;
+  font-size: 0.88rem;
+  color: var(--color-ink);
+}
+
+.search:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+/* ------------------------------------------------- the approved link panel */
+
+/* The link is the thing an affiliate came for, so it gets the weight of a hero rather than
+   sitting in a row of equal panels. */
+.linkPanel {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--color-violet) 7%, var(--color-surface)),
+    var(--color-surface) 60%
+  );
+}
+
+.linkCopied {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-success);
+}
+
+.statOk .statValue {
+  color: var(--color-success);
+}
+
+.statWarn .statValue {
+  color: var(--color-warn);
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: underline;
+  cursor: pointer;
+}

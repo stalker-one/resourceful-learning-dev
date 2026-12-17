@@ -1,0 +1,32 @@
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.missing {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem;
+  min-height: 2.75rem;
+  color: var(--ls-muted);
+  font-size: 0.9rem;
+}
+
+.dates {
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-page);
+}
+
+.dates summary {
+  color: var(--ls-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dates[open] summary {
+  margin-bottom: 0.75rem;
+}

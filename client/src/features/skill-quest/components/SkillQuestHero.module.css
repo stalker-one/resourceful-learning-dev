@@ -1,0 +1,269 @@
+/*
+ * The Skill Quest opening strip (#364).
+ *
+ * Younger years get the cartoon pair; GCSE and A Level get the older student.
+ * The JPG is laid in at its own height so the kids are not cropped. Copy is HTML,
+ * so the year and key stage can change the words without a new picture.
+ */
+.band {
+  width: min(100% - 2rem, 1360px);
+  margin: 0 auto 1.25rem;
+}
+
+.banner {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+}
+
+.hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.inner {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: var(--space-5) var(--space-6);
+}
+
+.copy {
+  max-width: 28rem;
+  margin-inline: auto;
+  padding: var(--space-3) 2.5rem var(--space-3) var(--space-2);
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--color-surface) 88%, transparent) 0%,
+    color-mix(in srgb, var(--color-surface) 55%, transparent) 70%,
+    transparent 100%
+  );
+}
+
+.exam .copy {
+  max-width: 26rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.45rem);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.subtitle {
+  margin: 0.55rem auto 0;
+  max-width: 24rem;
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.85rem 1.35rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  min-width: 7.5rem;
+  text-align: left;
+}
+
+.featureIcon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--color-primary);
+  font-size: 1.15rem;
+  margin-top: 0.1rem;
+}
+
+.feature strong {
+  display: block;
+  font-size: var(--text-caption);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.feature span {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+.flourish {
+  position: absolute;
+  font-family: var(--font-accent);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-primary);
+  pointer-events: none;
+}
+
+.flourishPrimary {
+  left: var(--space-5);
+  bottom: var(--space-5);
+  max-width: 7.5rem;
+  font-size: clamp(1.1rem, 0.9rem + 0.6vw, 1.45rem);
+  transform: rotate(-8deg);
+}
+
+.flourishExam {
+  left: 46%;
+  top: 28%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  font-size: clamp(1.15rem, 0.95rem + 0.7vw, 1.55rem);
+  transform: rotate(-6deg);
+}
+
+.note {
+  position: absolute;
+  right: 22%;
+  top: 18%;
+  max-width: 7rem;
+  font-family: var(--font-accent);
+  font-size: clamp(1.05rem, 0.85rem + 0.55vw, 1.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-primary);
+  text-align: right;
+  transform: rotate(7deg);
+  pointer-events: none;
+}
+
+.compact {
+  padding: 1.35rem 1rem 0.85rem;
+  text-align: center;
+}
+
+.compactTitle {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  font-size: clamp(1.85rem, 1.35rem + 1.4vw, 2.45rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.compactTitle em {
+  font-style: normal;
+  color: var(--color-secondary);
+}
+
+.sparkles {
+  position: absolute;
+  top: -0.15em;
+  right: -1.15em;
+  font-size: 0.42em;
+  color: var(--color-secondary);
+}
+
+.compactTagline {
+  margin: 0.4rem 0 0;
+  font-size: clamp(0.95rem, 0.85rem + 0.35vw, 1.15rem);
+  font-weight: 600;
+  color: color-mix(in srgb, var(--color-primary) 55%, var(--color-ink-muted));
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.65rem 0.35rem;
+  margin: 0.95rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.stepArrow {
+  margin-right: 0.45rem;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--color-ink-muted) 55%, white);
+}
+
+.stepIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-full);
+  font-size: 1.2rem;
+}
+
+.learn {
+  background: var(--color-blue-100);
+  color: var(--color-primary);
+}
+
+.practise {
+  background: var(--color-violet-wash);
+  color: var(--color-violet);
+}
+
+.master {
+  background: color-mix(in srgb, var(--color-secondary) 42%, white);
+  color: var(--color-warn);
+}
+
+.stepLabel {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+@media (max-width: 60rem) {
+  .flourish,
+  .note { display: none; }
+  .inner { padding: var(--space-4); }
+  .copy { max-width: 22rem; }
+}
+
+@media (max-width: 40rem) {
+  .features { gap: 0.6rem 1rem; }
+  .feature { min-width: 6.5rem; }
+  .compact { padding: 1.1rem 0.75rem 0.7rem; }
+  .compactTagline { padding: 0 0.5rem; }
+  .stepIcon { width: 2.15rem; height: 2.15rem; font-size: 1.05rem; }
+  .stepLabel { font-size: 0.85rem; }
+}

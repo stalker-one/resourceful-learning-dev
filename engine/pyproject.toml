@@ -1,0 +1,128 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rl-engine"
+version = "1.5.2"
+description = "Resourceful Learning AI engine — internal FastAPI service behind the Express gateway"
+requires-python = ">=3.12"
+license = { text = "Proprietary" }
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "httpx>=0.27",
+  "sqlalchemy[asyncio]>=2.0.30",
+  "asyncpg>=0.30",
+  "alembic>=1.13",
+  "pgvector>=0.3",
+  "redis>=5.0",
+  "prometheus-client>=0.20",
+  "google-genai>=1.0",
+  "apscheduler>=3.10,<4",
+  "sympy>=1.13",
+  "rapidfuzz>=3.9",
+  "jinja2>=3.1",
+  "ziamath>=0.11",
+  "weasyprint>=62",
+  # Model-written SVG is parsed with defusedxml before it reaches a PDF (#398). It arrives
+  # transitively today; the figure path depends on it directly, so it is declared directly.
+  "defusedxml>=0.7",
+  # The hub publishes its curriculum as PowerPoint, Word and PDF (#399); the resource index
+  # reads all three, in production as well as in tests, so all three readers are runtime deps.
+  "pypdf>=4.0",
+  "python-pptx>=1.0",
+  "python-docx>=1.1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2",
+  "pytest-asyncio>=0.23",
+  "ruff>=0.5",
+  "mypy>=1.10",
+  "pip-audit>=2.7",
+  "testcontainers[postgres]>=4.7",
+  "docker>=7.0",
+]
+
+[tool.setuptools.packages.find]
+include = ["app*"]
+
+[tool.setuptools.package-data]
+app = ["**/templates/*.html", "**/templates/*.css"]
+
+# ---------------------------------------------------------------------------
+# Ruff — lint + format (replaces black/isort/flake8)
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["app", "tests"]
+
+[tool.ruff.lint]
+select = [
+  "E", "W",   # pycodestyle
+  "F",        # pyflakes
+  "I",        # isort
+  "UP",       # pyupgrade
+  "B",        # bugbear
+  "SIM",      # simplify
+  "RUF",      # ruff-specific
+  "ASYNC",    # async pitfalls
+  "S",        # bandit (security)
+  "T20",      # no stray print()
+]
+ignore = [
+  "S101",     # assert is fine in tests (and pydantic uses it for validation)
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S105", "S106"]   # hardcoded test secrets are the point of auth tests
+"conftest.py" = ["S105"]         # the shared fixtures' test secret
+"app/scaffold.py" = ["E501"]     # template text; the generated files are formatted and linted
+"app/core/render/*.py" = ["S704"]  # Markup is built from escaped text and generated SVG only
+"app/tools/flashcards/seed.py" = ["T201"]  # a command-line seeder reports by printing
+"app/tools/flashcards/scenes.py" = ["T201"]  # likewise, a one-off image generator
+"app/tools/worksheet_builder/audit.py" = ["T201"]  # the audit reports by printing
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
+
+# ---------------------------------------------------------------------------
+# Mypy
+# ---------------------------------------------------------------------------
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+plugins = ["pydantic.mypy"]
+files = ["app"]
+# Tests (root and per-tool) are not type-checked; a tool's tests importing tests.conftest must
+# not drag the test helpers into the strict pass.
+exclude = ['(^|/)tests/']
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+
+[[tool.mypy.overrides]]
+# APScheduler 3.x, sympy, ziamath and WeasyPrint ship no usable type information.
+module = ["apscheduler.*", "sympy.*", "ziamath.*", "weasyprint.*", "defusedxml.*"]
+ignore_missing_imports = true
+
+# ---------------------------------------------------------------------------
+# Pytest
+# ---------------------------------------------------------------------------
+[tool.pytest.ini_options]
+testpaths = ["tests", "app"]
+asyncio_mode = "auto"
+addopts = "-ra --strict-markers"
+markers = [
+  "live: makes real network/LLM calls (opt-in with -m live)",
+  "db: needs a PostgreSQL with pgvector (TEST_DATABASE_URL, or Docker for testcontainers)",
+  "pdf: needs WeasyPrint's native libraries (Pango); skips where they are missing",
+]
+filterwarnings = ["error::DeprecationWarning:app.*"]

@@ -1,0 +1,32 @@
+/* The Word file on the page (#1303): pages on a grey desk, scrolled inside the dialog. */
+.frame {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.pages {
+  /* The dialog scrolls down the pages; only a page wider than the dialog scrolls sideways. */
+  overflow-x: auto;
+  border: 1px solid var(--ls-line);
+  border-radius: 0.75rem;
+  background: #e5e7eb;
+}
+
+/* docx-preview draws each page as a <section>; keep its grey desk ours and the pages centred. */
+.pages :global(.docx-wrapper) {
+  padding: 1.5rem 1rem;
+  background: transparent;
+}
+
+.pages :global(.docx-wrapper > section.docx) {
+  margin: 0 auto 1.5rem;
+  box-shadow: 0 2px 10px rgb(15 23 42 / 18%);
+}
+
+@media print {
+  .pages {
+    overflow: visible;
+    border: 0;
+    background: none;
+  }
+}

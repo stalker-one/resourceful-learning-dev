@@ -1,0 +1,89 @@
+/* Create Class (#1049): an icon-tile header, two columns of optional fields, gradient action. */
+
+.titleRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.titleIcon {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #f0ebff 0%, #e2d8ff 100%);
+  color: #6d4dea;
+  font-size: 1.5rem;
+}
+
+.title {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #0b1440;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.twoCols {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 560px) {
+  .twoCols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.required {
+  color: #e11d48;
+}
+
+.optional {
+  font-weight: 500;
+  color: #94a3b8;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: 0.4rem;
+}
+
+.cancel.cancel {
+  min-width: 8rem;
+  border: 1.5px solid #dbe3f4;
+  background: #fff;
+  color: #2f6bff;
+  font-weight: 700;
+}
+
+.primary.primary {
+  min-width: 10rem;
+  border: 0;
+  background: linear-gradient(90deg, #2f6bff 0%, #6d5dfc 100%);
+  color: #fff;
+  font-weight: 700;
+  box-shadow: 0 10px 24px rgb(79 70 229 / 28%);
+}
+
+.primary.primary:hover {
+  filter: brightness(1.05);
+}

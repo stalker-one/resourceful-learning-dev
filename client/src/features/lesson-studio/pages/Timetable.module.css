@@ -1,0 +1,490 @@
+/* My Timetable (slides 25–27): toolbar, week table, day agenda, list and the details panel. */
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.dateNav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+}
+
+.range {
+  margin: 0 0 0 0.5rem;
+  color: var(--ls-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.layoutWithDetails {
+  grid-template-columns: minmax(0, 1fr) 20rem;
+}
+
+.main {
+  min-width: 0;
+}
+
+.quiet {
+  margin: 0;
+  padding: 0.75rem 0;
+  color: var(--ls-muted);
+  font-size: 0.9rem;
+}
+
+/* --- blocks ------------------------------------------------------------------------------- */
+
+.block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.25rem;
+  width: 100%;
+  height: 100%;
+  min-height: 3rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid transparent;
+  border-left: 4px solid currentColor;
+  border-radius: var(--ls-radius-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.block:hover {
+  box-shadow: var(--ls-shadow);
+}
+
+.block:focus-visible {
+  outline: 3px solid var(--ls-purple);
+  outline-offset: 2px;
+}
+
+.blockOn {
+  border-color: currentColor;
+  box-shadow: 0 0 0 2px var(--ls-purple-soft);
+}
+
+.blockCompact {
+  min-height: 2.5rem;
+}
+
+.blockOther {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.blockTitle {
+  color: var(--ls-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.blockMeta {
+  color: var(--ls-text);
+  font-size: 0.75rem;
+}
+
+/* --- week table ----------------------------------------------------------------------------- */
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius);
+  background: #fff;
+}
+
+.week {
+  width: 100%;
+  min-width: 44rem;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+}
+
+.week thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid var(--ls-line);
+  background: #fff;
+  color: var(--ls-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: left;
+}
+
+.week thead .todayHead {
+  color: var(--ls-purple);
+}
+
+.timeHead {
+  width: 4.5rem;
+}
+
+.timeCell {
+  padding: 0.375rem 0.5rem;
+  border-top: 1px dashed var(--ls-line);
+  color: var(--ls-muted);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  text-align: left;
+  vertical-align: top;
+}
+
+.free,
+.slotCell {
+  height: 1.75rem;
+  padding: 0.25rem;
+  border-top: 1px dashed var(--ls-line);
+  border-left: 1px solid var(--ls-line);
+  vertical-align: top;
+}
+
+/* Blocks that clash sit side by side, as a calendar shows a double booking. */
+.cluster {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: 0.25rem;
+  height: 100%;
+}
+
+.todayCol {
+  background: var(--ls-purple-wash);
+}
+
+.nowRow > th,
+.nowRow > td {
+  border-top: 2px solid var(--ls-red);
+}
+
+.nowLabel {
+  color: var(--ls-red);
+  font-weight: 700;
+}
+
+/* --- the school day on the grid (#1268) ---------------------------------------------------- */
+
+.periodLabel {
+  display: block;
+  color: var(--ls-purple);
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+/* An empty period: a quiet "+ P2" that fills the cell, clearer on hover and focus. */
+.addCell {
+  display: inline-flex;
+  width: 100%;
+  min-height: 2.25rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  border: 1px dashed var(--ls-line-strong);
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--ls-muted);
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.addCell:hover,
+.addCell:focus-visible {
+  border-color: var(--ls-purple);
+  background: var(--ls-purple-wash);
+  color: var(--ls-purple);
+  outline: none;
+}
+
+.bandRow > th {
+  vertical-align: middle;
+}
+
+/* Break and lunch run across the week, as on a printed timetable. */
+.band {
+  padding: 0.375rem 0.75rem;
+  border-top: 1px dashed var(--ls-line);
+  border-left: 1px solid var(--ls-line);
+  background: var(--ls-blue-soft);
+  color: var(--ls-blue);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.bandLunch {
+  background: var(--ls-amber-soft);
+  color: var(--ls-amber);
+}
+
+.emptyAlso {
+  margin: 0;
+  color: var(--ls-muted);
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* --- day agenda and list ------------------------------------------------------------------- */
+
+.agenda {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.agendaRow {
+  display: grid;
+  grid-template-columns: 3.5rem minmax(0, 1fr);
+  align-items: stretch;
+  gap: 0.75rem;
+}
+
+.agendaTime {
+  display: flex;
+  flex-direction: column;
+  padding-top: 0.5rem;
+  color: var(--ls-muted);
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.agendaTime strong {
+  color: var(--ls-ink);
+}
+
+.nowItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ls-red);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.nowItem::after {
+  flex: 1;
+  height: 2px;
+  background: var(--ls-red);
+  content: '';
+}
+
+.list {
+  display: grid;
+  gap: 1rem;
+}
+
+.listDay {
+  padding: 1rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius);
+  background: #fff;
+}
+
+.listHeading {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  color: var(--ls-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.listToday {
+  color: var(--ls-purple);
+}
+
+/* --- phone week: one day at a time (slide 26) ---------------------------------------------- */
+
+.phoneOnly {
+  display: none;
+}
+
+.dayChips {
+  display: flex;
+  gap: 0.375rem;
+  margin-bottom: 0.875rem;
+  padding-bottom: 0.25rem;
+  overflow-x: auto;
+}
+
+.dayChip {
+  flex: none;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--ls-line);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ls-text);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dayChipToday {
+  border-color: var(--ls-purple-soft);
+  color: var(--ls-purple);
+}
+
+.dayChip[aria-pressed='true'] {
+  border-color: var(--ls-purple);
+  background: var(--ls-purple);
+  color: #fff;
+}
+
+/* --- details panel ------------------------------------------------------------------------- */
+
+.details {
+  position: sticky;
+  top: 1rem;
+  display: grid;
+  gap: 0.875rem;
+  padding: 1.125rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius);
+  background: #fff;
+  box-shadow: var(--ls-shadow);
+}
+
+.detailsHead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 0.75rem;
+}
+
+.detailsTitle {
+  margin: 0;
+  color: var(--ls-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.facts {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+}
+
+.facts div {
+  display: grid;
+  gap: 0.125rem;
+}
+
+.facts dt {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--ls-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.facts dd {
+  margin: 0;
+  color: var(--ls-ink);
+  font-size: 0.9rem;
+}
+
+.detailsActions {
+  display: grid;
+  gap: 0.5rem;
+}
+
+@media (max-width: 1023px) {
+  .layoutWithDetails {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The details panel becomes a sheet over the bottom of the screen. */
+  .details {
+    position: fixed;
+    right: 0.75rem;
+    bottom: calc(var(--ls-bottom-nav, 0px) + 0.75rem);
+    left: 0.75rem;
+    z-index: 30;
+    max-height: 70vh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .desktopOnly {
+    display: none;
+  }
+
+  .phoneOnly {
+    display: block;
+  }
+
+  .range {
+    flex-basis: 100%;
+    margin: 0.25rem 0 0;
+  }
+}
+
+/* --- #1285: blank periods, plan pills ----------------------------------------------------------- */
+
+/* An empty period looks empty; hovering or focusing it shows "+ Add". */
+.free .addCell {
+  border-color: transparent;
+}
+
+.addHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.addCell:hover .addHint,
+.addCell:focus-visible .addHint {
+  opacity: 1;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.15rem 0.55rem;
+  border: 1px solid var(--ls-line-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ls-ink);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.block .pill {
+  color: var(--ls-ink);
+}
+
+.pillReady,
+.block .pillReady {
+  border-color: #86efac;
+  background: #dcfce7;
+  color: #15803d;
+}

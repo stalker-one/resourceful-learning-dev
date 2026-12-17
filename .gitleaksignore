@@ -1,0 +1,10 @@
+# Known non-secrets in history, read by gitleaks (`.gitleaks.toml` is unchanged).
+# The mobile auth contract first shipped cut-off sample refresh tokens; #1326 replaced them with
+# placeholders, but the original commits (one on dev, one on master) are still scanned when a PR
+# adds them. Each line pins one commit, file, rule and line, so nothing else is ignored (#1330).
+ec9dda465b3aefef8df48c2079f4cb7e4ce4d2cf:docs/mobile/AUTH_CONTRACT.md:generic-api-key:64
+ec9dda465b3aefef8df48c2079f4cb7e4ce4d2cf:docs/mobile/AUTH_CONTRACT.md:generic-api-key:92
+ec9dda465b3aefef8df48c2079f4cb7e4ce4d2cf:docs/mobile/AUTH_CONTRACT.md:generic-api-key:114
+2f12db72d5be1df959500d887a05f8c3ded323c5:docs/mobile/AUTH_CONTRACT.md:generic-api-key:64
+2f12db72d5be1df959500d887a05f8c3ded323c5:docs/mobile/AUTH_CONTRACT.md:generic-api-key:92
+2f12db72d5be1df959500d887a05f8c3ded323c5:docs/mobile/AUTH_CONTRACT.md:generic-api-key:114

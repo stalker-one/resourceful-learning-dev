@@ -1,0 +1,94 @@
+.layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.gap {
+  margin-bottom: 1rem;
+}
+
+.gapTop {
+  margin-top: 1rem;
+}
+
+.choices {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--ls-line-strong);
+  border-radius: var(--ls-radius-sm);
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--ls-purple);
+  background: var(--ls-purple-wash);
+}
+
+.choice input {
+  margin-top: 0.25rem;
+  accent-color: var(--ls-purple);
+}
+
+.choice > span {
+  display: grid;
+  gap: 0.125rem;
+  font-size: 0.8125rem;
+  color: var(--ls-muted);
+}
+
+.choice strong {
+  color: var(--ls-ink);
+  font-size: 0.9rem;
+}
+
+.layouts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.layoutCard {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--ls-line-strong);
+  border-radius: var(--ls-radius-sm);
+  color: var(--ls-muted);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.layoutCard:has(input:checked) {
+  border-color: var(--ls-purple);
+  background: var(--ls-purple-wash);
+}
+
+.layoutCard input {
+  justify-self: start;
+  accent-color: var(--ls-purple);
+}
+
+.layoutCard strong {
+  color: var(--ls-ink);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 1023px) {
+  .layout,
+  .layouts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,76 @@
+/* A pick-or-type list (#1260): the field looks like the studio's selects, the list opens below. */
+.wrap {
+  position: relative;
+}
+
+.input {
+  padding-right: 2.5rem;
+}
+
+.toggle {
+  position: absolute;
+  top: 50%;
+  right: 0.375rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  transform: translateY(-50%);
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--ls-muted);
+  cursor: pointer;
+}
+
+.toggle:hover:not(:disabled) {
+  background: var(--ls-purple-wash);
+  color: var(--ls-purple);
+}
+
+.list {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 0.25rem);
+  left: 0;
+  right: 0;
+  max-height: 16rem;
+  margin: 0;
+  padding: 0.25rem;
+  overflow-y: auto;
+  list-style: none;
+  border: 1px solid var(--ls-line-strong);
+  border-radius: var(--ls-radius-sm);
+  background: #fff;
+  box-shadow: var(--ls-shadow);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 0.625rem;
+  border-radius: 0.5rem;
+  color: var(--ls-ink);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.rowActive {
+  background: var(--ls-purple-wash);
+}
+
+.rowOwn {
+  color: var(--ls-purple);
+  font-weight: 600;
+}
+
+.rowText {
+  flex: 1;
+  min-width: 0;
+}
+
+.tick {
+  color: var(--ls-purple);
+}

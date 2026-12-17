@@ -1,0 +1,233 @@
+.section {
+  padding: 1.25rem 1.35rem 1.35rem;
+  border: 1px solid #ebe5f4;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(48 20 84 / 6%);
+  scroll-margin-top: calc(var(--site-nav-height) + 6.5rem);
+}
+
+.section:focus {
+  outline: none;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.heading {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #2e1a5c;
+}
+
+.heading svg {
+  color: #5b2d9e;
+}
+
+.lead {
+  margin: 0.2rem 0 0;
+  font-size: 0.82rem;
+  color: #5d5573;
+}
+
+.count {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 0 0 auto;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid #ebe5f4;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #2a2140;
+  background: #faf8fd;
+}
+
+.dots {
+  display: flex;
+  gap: 0.2rem;
+}
+
+.dot {
+  width: 0.75rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: #e3dcef;
+}
+
+.dotOn {
+  background: #6d3fd0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(16rem, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: 1.1rem;
+}
+
+.list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0 0 0 1.6rem;
+  list-style: none;
+}
+
+/* Timeline rail behind the markers. */
+.list::before {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: 0.55rem;
+  width: 2px;
+  background: #e3dcef;
+}
+
+.item {
+  position: relative;
+}
+
+.marker {
+  position: absolute;
+  top: 1.45rem;
+  left: -1.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border: 2px solid #cfc4e3;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  color: #fff;
+  background: #fff;
+}
+
+.markerSeen {
+  border-color: #6d3fd0;
+  background: #6d3fd0;
+}
+
+.markerOn {
+  border-color: #6d3fd0;
+  background: #fff;
+  box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 10px #6d3fd0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.55rem 0.7rem 0.55rem 0.55rem;
+  border: 1px solid #ebe5f4;
+  border-radius: 0.9rem;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  background: #fff;
+  cursor: pointer;
+}
+
+.row:hover {
+  background: #faf8fd;
+}
+
+.row:focus-visible {
+  outline: 2px solid #6d3fd0;
+  outline-offset: 2px;
+}
+
+.rowOn,
+.rowOn:hover {
+  border-color: #a78bfa;
+  background: #f4effc;
+  box-shadow: 0 6px 16px rgb(109 63 208 / 14%);
+}
+
+.thumb {
+  overflow: hidden;
+  flex: 0 0 auto;
+  width: 4.25rem;
+  height: 3rem;
+  border-radius: 0.6rem;
+  font-size: 0.9rem;
+}
+
+.rowText {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-size: 0.82rem;
+  color: #2e1a5c;
+}
+
+.rowTitle strong {
+  margin-right: 0.35rem;
+  color: #1f1534;
+}
+
+.rowBlurb {
+  font-size: 0.74rem;
+  line-height: 1.35;
+  color: #5d5573;
+}
+
+.chev {
+  flex: 0 0 auto;
+  color: #5b2d9e;
+  transition: transform 0.15s ease;
+}
+
+.chevOpen {
+  transform: rotate(180deg);
+}
+
+.panel {
+  min-width: 0;
+}
+
+.inline {
+  margin-top: 0.75rem;
+}
+
+@container actbyact (width <= 40rem) {
+  .section {
+    padding: 1rem;
+  }
+
+  .head {
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .list {
+    padding-left: 1.4rem;
+  }
+
+  .marker {
+    left: -1.4rem;
+  }
+
+  .list::before {
+    left: 0.45rem;
+  }
+}

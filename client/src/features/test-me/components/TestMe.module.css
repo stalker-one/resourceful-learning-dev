@@ -1,0 +1,1002 @@
+/* Test Me in 5 — page chrome only. Controls, cards and badges come from the shared UI kit. */
+
+.page {
+  position: relative;
+  isolation: isolate;
+  margin: 0 auto;
+  max-width: none;
+  min-height: calc(100vh - var(--site-nav-height, 4rem));
+  padding: calc(var(--site-nav-height) + var(--space-5)) var(--space-page) 3rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 55%, #ffffff 100%);
+  overflow: hidden;
+}
+
+.page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/*
+ * The same column as every other tool page (#1194): the page itself runs edge to edge so its
+ * scene can, and what sits on it stops where theirs does (`--size-page-max` less the gutters).
+ */
+.page > *:not([data-level]) {
+  width: 100%;
+  max-width: calc(var(--size-page-max) - 2 * var(--space-page));
+  margin-inline: auto;
+}
+
+
+/* Banner is full-bleed within the page padding; copy sits in the clear left panel. */
+.pickerBanner {
+  max-width: none;
+  width: 100%;
+}
+
+.pickerBanner :global(h1) {
+  font-size: clamp(2.35rem, 1.6rem + 2.6vw, 3.6rem);
+}
+
+.pickerBanner :global(p) {
+  font-size: clamp(1.1rem, 1rem + 0.55vw, 1.4rem);
+  max-width: 28rem;
+}
+
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.cloud {
+  position: absolute;
+  top: 6.5rem;
+  right: 18%;
+  width: 7.5rem;
+  height: 2.4rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 78%);
+  box-shadow:
+    -2.2rem 0.35rem 0 -0.15rem rgb(255 255 255 / 70%),
+    2.4rem 0.2rem 0 -0.35rem rgb(255 255 255 / 65%);
+}
+
+.cloudTwo {
+  top: 11rem;
+  right: 6%;
+  width: 5.5rem;
+  opacity: 0.85;
+}
+
+.cloudThree {
+  top: 4.5rem;
+  left: 8%;
+  width: 6rem;
+  opacity: 0.7;
+}
+
+.sparkle {
+  position: absolute;
+  top: 5.5rem;
+  right: 28%;
+  width: 0.55rem;
+  height: 0.55rem;
+  background: #fbbf24;
+  transform: rotate(45deg);
+  border-radius: 0.1rem;
+  box-shadow: 0 0 0 0.15rem rgb(251 191 36 / 25%);
+}
+
+.sparkleTwo {
+  top: 9rem;
+  right: 14%;
+  width: 0.4rem;
+  height: 0.4rem;
+}
+
+/* The way back to the hub, above the hero (#199). */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+
+.back:hover { color: var(--color-primary, #2f6bb3); }
+.back:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.hero {
+  margin-bottom: 1.5rem;
+}
+
+.heroRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.heroCopy {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  /* Room under the baseline for the swash below, or it strikes through the subtitle. */
+  padding-bottom: 0.18em;
+  font-size: clamp(2rem, 1.5rem + 2vw, 3rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #1e293b;
+}
+
+/* The 5 is the tool's name — brand colour plus a hand-drawn yellow underline. */
+.titleNumber {
+  position: relative;
+  color: var(--color-primary, #2f6bb3);
+}
+
+.titleNumber::after {
+  content: '';
+  position: absolute;
+  left: -0.08em;
+  right: -0.08em;
+  bottom: 0.04em;
+  height: 0.18em;
+  border-radius: 999px;
+  background: #fbbf24;
+  transform: rotate(-2deg);
+  opacity: 0.95;
+}
+
+.heroArt {
+  flex: 0 1 auto;
+  width: min(18rem, 42%);
+  height: auto;
+  filter: drop-shadow(0 12px 24px rgb(47 107 179 / 18%));
+}
+
+@media (max-width: 48rem) {
+  .heroArt { display: none; }
+  .cloudTwo,
+  .sparkleTwo { display: none; }
+}
+
+.subtitle {
+  margin: 0.35rem 0 0;
+  max-width: 46ch;
+  color: #64748b;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* Main column plus a rail that grows a little with the page. A fixed 18rem rail beside a
+   full-width main column left the reassurance card wrapping every line onto three, which is how
+   a supporting card starts reading as an afterthought. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(18rem, 22vw, 24rem);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.rail {
+  position: sticky;
+  top: calc(var(--site-nav-height) + 1rem);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.railTitle {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.stepCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  border: 1px solid rgb(148 163 184 / 18%);
+  border-radius: 1.25rem;
+  box-shadow: 0 10px 28px rgb(15 23 42 / 6%);
+  background: rgb(255 255 255 / 94%);
+}
+
+.tipsCard {
+  border-color: rgb(167 139 250 / 28%);
+  background: linear-gradient(165deg, #f5f3ff 0%, #eef2ff 55%, #f8fafc 100%);
+  box-shadow: 0 10px 24px rgb(79 70 160 / 8%);
+}
+
+.enough {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.15em;
+}
+
+.enough::after {
+  content: '';
+  position: absolute;
+  left: 0.1em;
+  right: 0.1em;
+  bottom: 0;
+  height: 0.22em;
+  border-radius: 999px;
+  background: #fbbf24;
+  transform: rotate(-1.5deg);
+  opacity: 0.9;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-3);
+}
+
+/* The one thing the page is for, in the deck's blue-to-purple. */
+.cta {
+  background-image: var(--gradient-brand);
+  border-color: transparent;
+}
+
+/* A numbered step, as the design heads each card. */
+.stepHeading {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.stepNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: var(--text-body-sm);
+  font-weight: 700;
+}
+
+.stepNumberTwo { background: var(--color-violet); }
+
+/* ---------- Weak spots ---------- */
+
+/* Why this topic is already chosen, when Revision Roulette sent the learner here (#269). */
+.fromSpin {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+.weakList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.weakItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+}
+
+.weakName {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* ---------- History ---------- */
+
+.historyCard {
+  display: block;
+  border: 1px solid rgb(148 163 184 / 18%);
+  box-shadow: 0 8px 20px rgb(15 23 42 / 5%);
+  background: rgb(255 255 255 / 94%);
+}
+
+.historyList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.historyLink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: inherit;
+  text-decoration: none;
+}
+
+.historyLink:hover,
+.historyLink:focus-visible {
+  background: var(--color-blue-50);
+}
+
+.historyTopic {
+  overflow: hidden;
+  font-size: var(--text-body-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Runner and results (focused shell) ---------- */
+
+/*
+ * The runner and the results pages (#306).
+ *
+ * They used to be a bare 44rem column with no heading on it: a learner mid-test, or landing on
+ * their own results from a link, saw a question or the word "Results" and nothing that said
+ * which tool they were in. They now carry the same hero the picker does, and the page itself
+ * spans like every other tool page — the reading column inside it stays narrow, because a
+ * question is prose and prose has a comfortable measure.
+ */
+.runner {
+  margin: 0 auto;
+  display: flex;
+  max-width: none;
+  min-height: calc(100vh - var(--site-nav-height, 4rem));
+  flex-direction: column;
+  gap: 1.25rem;
+  /* The focused shell has a fixed header; pages offset themselves (see ui/layout/AppShell). */
+  padding: calc(var(--site-nav-height) + var(--space-5)) var(--space-page) 3rem;
+  background:
+    radial-gradient(ellipse 50% 40% at 12% 10%, #dbeafe 0%, transparent 70%),
+    radial-gradient(ellipse 45% 35% at 90% 8%, #eef2ff 0%, transparent 68%),
+    linear-gradient(180deg, #f0f7ff 0%, #f8fafc 55%, #ffffff 100%);
+}
+
+/* A compact version of the picker's hero: the tool's name, then what is being tested. */
+.runnerHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.runnerTitle {
+  margin: 0;
+  padding-bottom: 0.18em;
+  font-size: clamp(1.35rem, 1.1rem + 1vw, 1.85rem);
+  line-height: 1.2;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+/* The subject, above the topic being tested. */
+.runnerEyebrow {
+  margin: 0 0 0.2rem;
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.runnerWhat {
+  margin: 0.25rem 0 0;
+  font-size: var(--text-body-sm);
+  color: var(--color-ink-muted);
+}
+
+/* One question at a time, at a width that is comfortable to read. */
+.runnerColumn {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 44rem;
+  margin-inline: auto;
+}
+
+/* Question + feedback + Submit as one stage (#477). */
+.stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border: 1px solid rgb(148 163 184 / 20%);
+  border-radius: 1.35rem;
+  background: rgb(255 255 255 / 96%);
+  box-shadow: 0 14px 36px rgb(15 23 42 / 7%);
+  overflow: hidden;
+}
+
+.cardInStage {
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.stage .feedback {
+  margin: 0 var(--space-5) var(--space-4);
+  border-radius: var(--radius-md);
+}
+
+/* Results: the review down the main column, the score and what to do next beside it. */
+.resultsLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(18rem, 24vw, 26rem);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.resultsMain {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.resultsRail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: sticky;
+  top: calc(var(--site-nav-height) + var(--space-4));
+}
+
+@media (max-width: 64rem) {
+  .resultsLayout { grid-template-columns: minmax(0, 1fr); }
+  .resultsRail { position: static; }
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.progress {
+  flex: 1;
+  min-width: 0;
+}
+
+.timer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0.375rem 0.75rem;
+  border-radius: var(--radius-full);
+  background: var(--color-blue-50);
+  color: var(--color-primary);
+  font-size: var(--text-body-sm);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+.timerLow {
+  background: color-mix(in srgb, var(--color-warn) 14%, transparent);
+  color: var(--color-warn);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+.questionHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.counter {
+  color: var(--color-ink-muted);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.stem {
+  margin: 0;
+  font-size: clamp(1.15rem, 1.05rem + 0.4vw, 1.35rem);
+  line-height: 1.5;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.answer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 28rem;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
+}
+
+.option:hover:not(:disabled) {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface-muted);
+}
+
+.option:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.option:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+.optionSelected,
+.optionSelected:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  background: var(--color-blue-50);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+}
+
+.optionKey {
+  display: grid;
+  width: 1.75rem;
+  height: 1.75rem;
+  flex: none;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: var(--color-surface-muted);
+  color: var(--color-ink-muted);
+  font-size: var(--text-caption);
+  font-weight: 700;
+}
+
+.optionSelected .optionKey {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.optionLabel {
+  min-width: 0;
+}
+
+/* ---------- Feedback ---------- */
+
+.feedback {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+}
+
+.correct {
+  border-color: color-mix(in srgb, var(--color-success) 35%, transparent);
+  background: color-mix(in srgb, var(--color-success) 10%, var(--color-surface));
+}
+
+.incorrect {
+  border-color: color-mix(in srgb, var(--color-danger) 30%, transparent);
+  background: color-mix(in srgb, var(--color-danger) 8%, var(--color-surface));
+}
+
+.feedbackIcon {
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.correct .feedbackIcon {
+  color: var(--color-success);
+}
+
+.incorrect .feedbackIcon {
+  color: var(--color-danger);
+}
+
+.feedbackBody {
+  min-width: 0;
+}
+
+.feedbackTitle {
+  display: block;
+  color: var(--color-ink);
+}
+
+.expected {
+  margin: 0.25rem 0 0;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.why {
+  margin: 0.25rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-body-sm);
+  line-height: var(--leading-body);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border-top: 1px solid rgb(148 163 184 / 18%);
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+
+/* ---------- Results ---------- */
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-5);
+}
+
+.ring {
+  display: grid;
+  width: 7.5rem;
+  height: 7.5rem;
+  flex: none;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: conic-gradient(var(--ring-colour) var(--score), var(--color-border) 0);
+}
+
+.ring_success {
+  --ring-colour: var(--color-success);
+}
+
+.ring_warn {
+  --ring-colour: var(--color-warn);
+}
+
+.ring_danger {
+  --ring-colour: var(--color-danger);
+}
+
+.ringInner {
+  display: grid;
+  width: 6rem;
+  height: 6rem;
+  place-items: center;
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  text-align: center;
+}
+
+.ringInner strong {
+  font-size: 1.5rem;
+  color: var(--color-ink);
+}
+
+.ringInner span {
+  color: var(--color-ink-muted);
+  font-size: var(--text-caption);
+}
+
+.summaryBody {
+  flex: 1;
+  min-width: 14rem;
+}
+
+.summaryTitle {
+  margin: 0 0 var(--space-4);
+  font-size: 1.125rem;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  gap: var(--space-3);
+}
+
+.reviewTitle {
+  margin: 0 0 var(--space-3);
+  font-size: 1.125rem;
+  color: var(--color-ink);
+}
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.reviewItem {
+  border-left: 4px solid var(--color-border);
+}
+
+.reviewCorrect {
+  border-left-color: var(--color-success);
+}
+
+.reviewMissed {
+  border-left-color: var(--color-danger);
+}
+
+.reviewHead {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.reviewIcon {
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.reviewCorrect .reviewIcon {
+  color: var(--color-success);
+}
+
+.reviewMissed .reviewIcon {
+  color: var(--color-danger);
+}
+
+.reviewStem {
+  margin: 0;
+  color: var(--color-ink);
+}
+
+.reviewNumber {
+  margin-right: 0.375rem;
+  color: var(--color-ink-muted);
+}
+
+.answers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-5);
+  margin: var(--space-3) 0 0;
+}
+
+.answers dt {
+  color: var(--color-ink-muted);
+  font-size: var(--text-caption);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.answers dd {
+  margin: 0.125rem 0 0;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.recommendation {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.recommendationTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.recommendationTopic {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+@media (max-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rail {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    /* The top gap stays the one every tool page has (#1194). */
+    padding-bottom: 2rem;
+  }
+
+  .stepCard {
+    border-radius: 1rem;
+  }
+
+  .header {
+    align-items: flex-start;
+  }
+
+  .actions,
+  .nav {
+    justify-content: stretch;
+  }
+
+  .actions > *,
+  .nav > * {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .summary {
+    justify-content: center;
+    text-align: center;
+  }
+}
+
+/* ---------- colourful option tiles (#288) ---------- */
+
+/*
+ * One rule for every coloured mark on this screen: a tinted square in the colour the meaning
+ * carries. The same palette as the Worksheet Builder, so Easy is the green that Foundation is.
+ */
+/* The mark and its six colours live in `ui/TileIcon` now, scoped to the mark (#981). */
+
+/* The timer switch wears a mark too: mark, then the words, then the switch on the right. */
+.timerRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.timerToggle {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 0;
+}
+
+/* The four reasons under the banner (#362). */
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  list-style: none;
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--color-violet-wash) 55%, var(--color-surface));
+}
+
+.benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-width: 0;
+  color: var(--color-ink);
+}
+
+.benefitCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.benefitCopy strong {
+  font-size: var(--text-body-sm);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.benefitText {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-ink-muted);
+}
+
+.benefitIcon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 1rem;
+}
+
+@media (max-width: 60rem) {
+  .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 40rem) {
+  .benefits { grid-template-columns: 1fr; }
+}
+
+/* --- the world this screen sits in (#982) -------------------------------- */
+
+/*
+ * The scene is absolutely positioned against the page root, and `isolation` keeps its stacking
+ * context here: without it the drawing competes with the site header's own z-indexes.
+ *
+ * Everything that is not the scene sits above it. Named by what it is not, rather than listing
+ * every child: a child added later should land above the drawing without anybody remembering to
+ * add it to a list.
+ */
+.page,
+.runner {
+  position: relative;
+  isolation: isolate;
+}
+
+.page > *:not([data-level]),
+.runner > *:not([data-level]) {
+  position: relative;
+  z-index: 1;
+}

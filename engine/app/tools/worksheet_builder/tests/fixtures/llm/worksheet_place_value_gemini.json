@@ -1,0 +1,179 @@
+{
+  "kind": "json",
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "input_tokens": 477,
+    "output_tokens": 1655,
+    "thinking_tokens": 4243
+  },
+  "latency_ms": 23006,
+  "value": {
+    "title": "Place Value in Large Numbers",
+    "subtitle": "Year 7 Maths Practice",
+    "objectives": [
+      "Place value in large numbers"
+    ],
+    "workedExample": {
+      "problem": "What is the value of the digit '6' in the number 7,634,012?",
+      "steps": [
+        "Identify the position of the digit '6'. It is in the hundred thousands column.",
+        "Multiply the digit by its place value."
+      ],
+      "answer": "600,000"
+    },
+    "sections": [
+      {
+        "id": "A",
+        "title": "Core practice",
+        "instruction": "Answer the following questions.",
+        "marksEach": "1 mark",
+        "questions": [
+          {
+            "id": "Q1",
+            "type": "short",
+            "stem": "What is the value of the digit 5 in the number 2,583,109?",
+            "latex": false,
+            "options": null,
+            "correctIndex": null,
+            "answer": "500,000",
+            "expression": "500000",
+            "marks": 1,
+            "difficulty": "foundation",
+            "solution": [
+              "The digit 5 is in the hundreds of thousands place.",
+              "Its value is 5 x 100,000 = 500,000."
+            ],
+            "hint": null,
+            "topicRef": 1001
+          },
+          {
+            "id": "Q2",
+            "type": "short",
+            "stem": "Write the number \"four hundred and seventy-two thousand, one hundred and six\" in figures.",
+            "latex": false,
+            "options": null,
+            "correctIndex": null,
+            "answer": "472,106",
+            "expression": "472106",
+            "marks": 1,
+            "difficulty": "foundation",
+            "solution": [
+              "Four hundred and seventy-two thousand can be written as 472,000.",
+              "One hundred and six can be written as 106.",
+              "Combining these gives 472,106."
+            ],
+            "hint": null,
+            "topicRef": 1001
+          },
+          {
+            "id": "Q3",
+            "type": "mcq",
+            "stem": "In the number 9,034,127, which digit is in the thousands place?",
+            "latex": false,
+            "options": [
+              "9",
+              "0",
+              "3",
+              "4"
+            ],
+            "correctIndex": 3,
+            "answer": "4",
+            "expression": null,
+            "marks": 1,
+            "difficulty": "foundation",
+            "solution": [
+              "Starting from the right, the places are: units, tens, hundreds, thousands.",
+              "The digit in the thousands place is 4."
+            ],
+            "hint": null,
+            "topicRef": 1001
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "title": "Problem solving",
+        "instruction": "Answer the following questions.",
+        "marksEach": "2 marks",
+        "questions": [
+          {
+            "id": "Q4",
+            "type": "exam_style",
+            "stem": "A school has 3,456,120 pupils. Another school has 3,546,021 pupils. Which school has more pupils? Explain your answer using place value.",
+            "latex": false,
+            "options": null,
+            "correctIndex": null,
+            "answer": "The second school (3,546,021) has more pupils.",
+            "expression": null,
+            "marks": 2,
+            "difficulty": "higher",
+            "solution": [
+              "Compare the numbers 3,456,120 and 3,546,021 from left to right, starting with the highest place value.",
+              "Both numbers have 3 in the millions place.",
+              "Look at the hundred thousands place: the first number has 4, and the second number has 5.",
+              "Since 5 is greater than 4, the number 3,546,021 is greater than 3,456,120.",
+              "Therefore, the second school has more pupils."
+            ],
+            "hint": null,
+            "topicRef": 1001
+          },
+          {
+            "id": "Q5",
+            "type": "short",
+            "stem": "Using the digits 7, 0, 2, 9, 1, 5 only once, what is the largest possible 6-digit number you can make?",
+            "latex": false,
+            "options": null,
+            "correctIndex": null,
+            "answer": "975,210",
+            "expression": "975210",
+            "marks": 2,
+            "difficulty": "foundation",
+            "solution": [
+              "To make the largest possible number, place the largest digits in the highest place value positions.",
+              "Arrange the given digits in descending order: 9, 7, 5, 2, 1, 0.",
+              "Form the number using this order: 975,210."
+            ],
+            "hint": null,
+            "topicRef": 1001
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "title": "Challenge",
+        "instruction": "Answer the following question.",
+        "marksEach": "3 marks",
+        "questions": [
+          {
+            "id": "Q6",
+            "type": "exam_style",
+            "stem": "A 7-digit number has the following properties: The digit in the units place is 3. The digit in the thousands place is twice the digit in the units place. The digit in the hundred thousands place is half the digit in the millions place. The digit in the tens place is 5. The digit in the millions place is 8. The digit in the hundreds place is 1. The digit in the ten thousands place is 9. Write down the full 7-digit number.",
+            "latex": false,
+            "options": null,
+            "correctIndex": null,
+            "answer": "8,496,153",
+            "expression": "8496153",
+            "marks": 3,
+            "difficulty": "higher",
+            "solution": [
+              "Let's find each digit based on the clues:",
+              "Units digit: 3 (given)",
+              "Tens digit: 5 (given)",
+              "Hundreds digit: 1 (given)",
+              "Millions digit: 8 (given)",
+              "Thousands digit: twice the units digit = 2 * 3 = 6",
+              "Hundred thousands digit: half the millions digit = 8 / 2 = 4",
+              "Ten thousands digit: 9 (given)",
+              "Arranging these digits from millions to units gives the number: 8,496,153."
+            ],
+            "hint": null,
+            "topicRef": 1001
+          }
+        ]
+      }
+    ],
+    "footer": {
+      "challengeYourself": "Can you create your own place value puzzle for a friend to solve?"
+    }
+  }
+}

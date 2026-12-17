@@ -1,0 +1,646 @@
+/* Shared print stylesheet: A4, brand header, page footer with numbers, two themes.
+   Type size, density and answer space come from the key-stage tokens (#192) as --ks-*
+   custom properties, and the sheet itself — header band, title block, panelled sections in
+   two columns, the footer the age expects — is the client's layout (#193-#197), so the same
+   markup prints as a KS1 worksheet or a GCSE one. */
+@page {
+  size: A4;
+  margin: 14mm 12mm 16mm 12mm;
+  @bottom-center {
+    content: "Page " counter(page) " of " counter(pages);
+    font-family: "DejaVu Sans", "Poppins", "Segoe UI", Arial, sans-serif;
+    font-size: 8.5pt;
+    color: #64748b;
+  }
+}
+
+:root {
+  --ink: #0b1220;
+  --muted: #475569;
+  --border: #cbd5e1;
+  /*
+   * White, deliberately (#593). Every box on this sheet used to print as a tinted block, and a
+   * parent at home pays for all of it in ink — a half-page panel of colour per section, four or
+   * five to a worksheet. The colour moved to the edges: borders, and the few small marks that
+   * keep the sheet ours. Nothing larger than a badge carries a fill any more.
+   */
+  --box: #ffffff;
+  --accent: #1f2937;
+  --accent-soft: #e5e7eb;
+  --bar: #111827;
+  --bar-ink: #ffffff;
+  --mark: #334155;
+
+  /* Defaults for a document rendered without tokens; PageMeta overrides these per key stage. */
+  --ks-body: 10.5pt;
+  --ks-heading: 19pt;
+  --ks-section: 12pt;
+  --ks-small: 9pt;
+  --ks-line-height: 1.45;
+  --ks-section-gap: 5.5mm;
+  --ks-question-gap: 4.5mm;
+  --ks-answer-box: 11mm;
+  --ks-columns: 2;
+}
+html[data-theme="colourful"] {
+  /* The border carries the colour now, so it is strong enough to be seen as one (#593). */
+  --border: #94b4dd;
+  --box: #ffffff;
+  --accent: #2f6bb3;
+  --accent-soft: #f3e8ff;
+  --bar: linear-gradient(90deg, #2f6bb3 0%, #6d5efc 100%);
+  --bar-ink: #ffffff;
+  --mark: #255a9c;
+}
+
+* { box-sizing: border-box; }
+html { font-size: var(--ks-body); }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "DejaVu Sans", "Poppins", "Segoe UI", Arial, sans-serif;
+  line-height: var(--ks-line-height);
+}
+h1, h2, h3, h4, p, ul, ol { margin: 0; }
+ul, ol { padding-left: 1.3em; }
+
+/* Brand bar */
+.brand-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--bar);
+  color: var(--bar-ink);
+  margin-bottom: 10px;
+}
+.brand { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 12pt; }
+.brand-mark {
+  display: inline-block;
+  width: 24px; height: 24px; line-height: 24px;
+  text-align: center;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.18);
+  font-size: 9.5pt;
+  letter-spacing: 0.5px;
+}
+.brand-logo { height: 24px; width: auto; }
+.brand-tagline { font-size: 8.5pt; opacity: 0.9; }
+
+/* --- The sheet (#193-#197) ------------------------------------------------------------------ */
+/* Header: who it is for on the left, where in the curriculum it sits on the right. */
+.sheet-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 8px;
+}
+.pupil-line { display: flex; gap: 14px; flex: 1 1 auto; min-width: 0; font-size: var(--ks-small); color: var(--muted); }
+.pupil-line span { white-space: nowrap; }
+.pupil-line .blank { display: inline-block; width: 26mm; border-bottom: 1px solid var(--border); }
+.pupil-line .blank.short { width: 12mm; }
+.curriculum-pill {
+  flex: 0 0 auto;
+  display: flex; align-items: center; gap: 8px;
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--box);
+  font-size: var(--ks-small);
+  white-space: nowrap;
+}
+.curriculum-pill .year { font-weight: 700; }
+.curriculum-pill .stage { color: var(--muted); }
+.curriculum-pill .subject, .curriculum-pill .board { font-weight: 700; color: var(--accent); }
+
+/* Title: the first word in ink, the rest in the brand colour, as the mockups have it. */
+.title-block { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+.title-main { min-width: 0; }
+.title-block h1 { font-size: var(--ks-heading); line-height: 1.15; }
+.title-block .title-lead { color: var(--ink); }
+.title-block .title-rest { color: var(--accent); }
+.title-block .subtitle { color: var(--muted); font-size: calc(var(--ks-body) * 0.95); margin-top: 1px; }
+.objective {
+  margin-top: 5px; padding: 5px 9px;
+  /* It carried no border and read as a box only because it was tinted; on white it needs one. */
+  border: 1px solid var(--accent); border-radius: 7px;
+  background: var(--box);
+  font-size: var(--ks-small);
+}
+.objective strong { color: var(--accent); }
+
+.key-skills {
+  flex: 0 0 auto; max-width: 46%;
+  padding: 7px 10px;
+  border: 1px solid var(--border); border-radius: 9px;
+  background: var(--box);
+  font-size: var(--ks-small);
+}
+.key-skills h2 { font-size: var(--ks-small); margin-bottom: 3px; }
+.key-skills ul { list-style: none; padding: 0; margin: 0; }
+.key-skills li { display: flex; align-items: center; gap: 5px; }
+
+.mascot { flex: 0 0 auto; text-align: center; }
+.mascot-slot { display: block; }
+/* A school's own mascot, in the slot beside the title. Bigger than the star icon it replaces —
+   the client's sheets show it as a character, not a bullet (#291) — and capped so a tall image
+   cannot push the title block down the page. */
+.mascot-art { display: block; width: 28mm; max-height: 30mm; object-fit: contain; margin-inline: auto; }
+.mascot .bubble {
+  margin-top: 3px; padding: 4px 9px;
+  border: 1px solid var(--border); border-radius: 12px;
+  background: #ffffff;
+  font-size: var(--ks-small); font-weight: 600; color: var(--accent);
+}
+
+.meta-strip {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  margin-bottom: 8px; padding: 5px 10px;
+  /* As `.objective`: the tint was its outline, so it gets a real one (#593). */
+  border: 1px solid var(--border); border-radius: 8px; background: var(--box);
+  font-size: var(--ks-small); color: var(--muted);
+}
+.meta-strip span { display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+
+/* Panels: one per section, two to a row. The grid is what makes the sheet use its width: with
+   `column-count` and `column-fill: auto` the first column ran to the foot of the page before the
+   second began, so every continuation page printed down the left half and left the right half of
+   the paper blank (#221). Rows fill across instead, and a row breaks where it must. */
+.sections {
+  display: grid;
+  /*
+   * ONE column of full-width panels, and a panel lays its own questions in two (see
+   * `data-columns` below). Two grid columns is what #300 and #224 built, and it printed an
+   * empty tinted box whenever a row of two panels broke across a page (#374): the panel's
+   * content all moved to the next page and its own box stayed behind, measured at 988px on a
+   * KS1 two-column sheet — taller than the page it sat on. WeasyPrint sizes the grid row from
+   * the full content height and then fragments the items out of it, so there is no way to ask
+   * for the box back.
+   *
+   * The alternatives were measured on that same sheet. `align-items: start` alone removes one
+   * of the three empty boxes and leaves the 988px one. Forbidding a break inside a half-width
+   * panel removes two but brings back the defect #372 fixed — a 827px blank first page, the
+   * panel having moved down whole. One column removes all three.
+   *
+   * It costs a page: the KS1 sheet goes from 3 to 4. Winning that back by flowing each panel's
+   * questions in two columns was tried and is not an option — WeasyPrint balances columns
+   * across page breaks and the render went from 3.3s to 241s. The page count comes back through
+   * the re-fit loop and the density steps (#388, #389) instead.
+   */
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ks-section-gap);
+  /* Nothing to stretch to any more: each panel is its own content's height. */
+  align-items: start;
+}
+/* Every panel takes the one column now. `data-span` is still what #222 decides and stays on the
+   markup for the renderer and the template builder — it just no longer picks a grid track. */
+.panel[data-span="full"] { grid-column: 1; }
+
+/* The closing blocks never split. They are a line or two each, so a fragment of one is all
+   padding and border and no content — an 8px empty flex box at the top of a page, which is what
+   the one-column change left behind at KS2 (#374). Keeping them whole cannot cause #372: that
+   was a long questions panel moving down entire and stranding the rest of its page, and none of
+   these is tall enough to strand anything. */
+.panel.well-done,
+.panel.self-check-panel,
+.panel.tip-box,
+.panel.next-steps { break-inside: avoid; }
+.panel {
+  /*
+   * A grid item defaults to `min-width: auto`, which is its *content's* minimum — so one wide
+   * thing inside a panel (a long unbroken term, an inline maths SVG, a table) pushes its track
+   * wider than the page and takes the whole sheet off the paper with it. Measured on the KS3
+   * sample: panels 1276px wide on a 794px page, every block overflowing to the right by up to
+   * 527px, at one column and at two (#322).
+   */
+  min-width: 0;
+  /*
+   * No bottom padding: the space below the last question is a margin on that question instead.
+   *
+   * When a panel's content ended exactly at the foot of a page, its bottom padding and border
+   * had nowhere to go and WeasyPrint pushed them onto the next page as a fragment with no
+   * children in it — a bordered, tinted 16px strip at the top of the sheet, which is what "the
+   * boxes break from the top" was (#322). A margin at the end of a fragment is dropped at the
+   * break; padding is not.
+   */
+  padding: 7px 9px 0;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--box);
+  /*
+   * A section taller than the space left runs on to the next page rather than moving down whole
+   * and stranding the rest of the sheet. A question itself never splits — see `.question` — so
+   * a break always lands between two questions.
+   *
+   * `slice`, not `clone`: the border and tint are drawn once around the whole panel rather than
+   * closed off on each fragment. When a panel's content happens to end exactly at a page foot,
+   * the continuation carries no content, and `clone` drew it as a complete little box — a 9px
+   * tinted, bordered strip at the top of the next sheet. With `slice` that same case is a 1px
+   * hairline. Measured on the KS5 sample at one column, two and none (#322, #372).
+   */
+  box-decoration-break: slice;
+  /*
+   * A panel splits across a page rather than moving down whole (#372).
+   *
+   * It used to carry `break-inside: avoid`, to stop a panel leaving its padding and border alone
+   * at the top of the next page as a bordered strip with nothing in it (#322). That cure was
+   * worse than the disease: a panel that merely *started* low down moved down entire, and the
+   * rest of the page it came from printed blank. A sheet opened with a header and then half a
+   * page of nothing; another lost the bottom half of page three.
+   *
+   * The empty strip is still prevented, by the two rules the same change added and kept: the
+   * panel's bottom padding is a margin on its last question (a margin is dropped at a break,
+   * padding is not), and `orphans`/`widows` below. A question never splits either — see
+   * `.question` — so a break can only land between questions, and the next page always opens
+   * with a real one.
+   */
+  orphans: 2;
+  widows: 2;
+}
+/*
+ * A section keeps its own colour and spends almost no ink on it: the palette entry is the
+ * border now, drawn a little heavier so the section still reads as one at arm's length (#593).
+ * `--ks-edge-*` comes from the same key-stage palette as `--ks-tint-*`, one per position, so a
+ * key stage still lists its colours once.
+ */
+.panel[data-tint] { border-width: 1.4px; }
+.panel[data-tint="0"] { border-color: var(--ks-edge-0, var(--border)); }
+.panel[data-tint="1"] { border-color: var(--ks-edge-1, var(--border)); }
+.panel[data-tint="2"] { border-color: var(--ks-edge-2, var(--border)); }
+.panel[data-tint="3"] { border-color: var(--ks-edge-3, var(--border)); }
+.panel[data-tint="4"] { border-color: var(--ks-edge-4, var(--border)); }
+.panel-head { display: flex; align-items: flex-start; gap: 8px; margin-bottom: 5px; break-after: avoid; }
+.panel-title { flex: 1 1 auto; min-width: 0; }
+.panel-head h2 { font-size: var(--ks-section); line-height: 1.2; }
+.panel .instruction { font-size: var(--ks-small); color: var(--muted); }
+.badge {
+  flex: 0 0 auto;
+  display: inline-flex; align-items: center; justify-content: center;
+  width: calc(var(--ks-section) * 1.7); height: calc(var(--ks-section) * 1.7);
+  border-radius: 8px;
+  background: var(--accent); color: #ffffff;
+  font-weight: 700; font-size: var(--ks-section); line-height: 1;
+}
+html[data-key-stage="EYFS"] .badge,
+html[data-key-stage="KS1"] .badge,
+html[data-key-stage="KS2"] .badge { border-radius: 50%; }
+.marks-pill {
+  flex: 0 0 auto;
+  padding: 2px 8px; border-radius: 10px;
+  background: #ffffff; border: 1px solid var(--border);
+  font-size: var(--ks-small); font-weight: 700; color: var(--accent);
+  white-space: nowrap;
+}
+.worked .steps { margin: 3px 0 0; padding-left: 1.2em; }
+.worked .answer { margin-top: 3px; font-weight: 700; }
+
+/* The activity brief and its stimulus (#385). Both are full width above the questions: the
+   brief is what the pupil is doing, the stimulus is what they do it from, and neither belongs
+   beside one question. The brief reads a step above the body so it is clearly the instruction
+   for the whole sheet rather than the first thing to answer. */
+.brief .brief-text {
+  margin: 0;
+  font-size: calc(var(--ks-body) * 1.05);
+  font-weight: 600;
+}
+
+/* A word bank is a row of pills that wraps: a child scans it rather than reading down it, and
+   the gaps give the eye somewhere to rest between terms. */
+.word-bank {
+  list-style: none;
+  display: flex; flex-wrap: wrap; gap: 4px 8px;
+  margin: 0; padding: 0;
+}
+.word-bank li {
+  padding: 2px 9px;
+  border: 1px solid var(--border); border-radius: 11px;
+  background: #ffffff;
+  font-size: var(--ks-body); font-weight: 600;
+}
+.stimulus .extract { margin: 0; font-size: var(--ks-body); }
+
+/* The shapes a worksheet is actually made of (#398): a sentence starter, a table with cells to
+   fill, two columns to join, a True/False rule. Each carries its own writing space, which is
+   why the answer box underneath is suppressed for them in the template. */
+.scaffold {
+  margin: 2px 0 3px;
+  padding-left: 7px;
+  border-left: 2px solid var(--accent-soft);
+  font-size: var(--ks-small);
+  color: var(--muted);
+}
+.question .word-bank { margin: 3px 0; }
+
+.answer-table,
+.match { width: 100%; border-collapse: collapse; font-size: var(--ks-body); margin: 3px 0; }
+.answer-table th,
+.answer-table td { border: 1px solid var(--border); padding: 3px 6px; text-align: left; }
+.answer-table th { background: #ffffff; font-weight: 700; }
+/* A cell the pupil fills in: the row keeps its height so the table does not collapse. */
+.answer-table td.blank { background: #ffffff; min-width: 28mm; height: var(--ks-answer-box); }
+
+/* Matching prints as two columns with a gap between to draw the joining line in. */
+.match td { padding: 2px 0; vertical-align: middle; }
+.match-left { width: 42%; }
+.match-join { width: 16%; border-bottom: 1px dotted var(--border); }
+.match-right { width: 42%; text-align: right; }
+
+.true-false { margin: 3px 0; font-size: var(--ks-body); }
+.write-in {
+  display: inline-block;
+  min-width: 30mm;
+  border-bottom: 1px solid var(--ink);
+}
+/* Tick two: square boxes rather than the lettered circles a single-answer question gets. */
+.options.multi > li::before { border-radius: 3px; }
+.stimulus-table { width: 100%; border-collapse: collapse; font-size: var(--ks-body); }
+.stimulus-table th,
+.stimulus-table td {
+  border: 1px solid var(--border);
+  padding: 2px 6px;
+  text-align: left;
+}
+.stimulus-table th { background: #ffffff; font-weight: 700; }
+
+/* Questions */
+.questions { list-style: none; padding: 0; margin: 0; }
+
+/* A block may lay its own questions in two or three columns, whatever the sheet does (#242).
+   `column-count` rather than grid because a question is a variable height and the columns should
+   fill, and `break-inside: avoid` on the item keeps a question from being cut in half. */
+.panel[data-columns="2"] .questions { column-count: 2; column-gap: 10px; }
+.panel[data-columns="3"] .questions { column-count: 3; column-gap: 8px; }
+.panel[data-columns] .question { break-inside: avoid; -webkit-column-break-inside: avoid; }
+
+/* The named accents a block may take. They resolve to the key stage's own tokens, so a school
+   choosing "Green" still prints the green that key stage was designed with. */
+.panel[data-colour="primary"] { --box: var(--ks-surface-primary, var(--box)); border-color: var(--brand); }
+.panel[data-colour="accent"] { --box: var(--ks-surface-accent, var(--box)); border-color: var(--accent, var(--border)); }
+.panel[data-colour="success"] { --box: #eefbf3; border-color: #2f9e44; }
+.panel[data-colour="warning"] { --box: #fff8e6; border-color: #e8590c; }
+.panel[data-colour="muted"] { --box: var(--paper); border-color: var(--border); }
+
+/* Content a school wrote once, printed as written (#242). */
+.static-content {
+  margin: 0;
+  font-size: var(--ks-body);
+  line-height: var(--ks-line-height);
+  white-space: pre-wrap;
+}
+.question {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 5px;
+  padding: 2px 0;
+  margin-bottom: var(--ks-question-gap);
+  break-inside: avoid;
+}
+.question:last-child { margin-bottom: 0; }
+.question .num { font-weight: 700; color: var(--accent); }
+.question .marks { text-align: right; color: var(--mark); font-size: var(--ks-small); white-space: nowrap; }
+.question .hint { font-size: var(--ks-small); color: var(--muted); margin-top: 2px; }
+.options { list-style: none; padding: 0; margin: 4px 0 0; display: grid; grid-template-columns: 1fr 1fr; gap: 2px 14px; }
+.options li::before { content: attr(data-letter) ")  "; font-weight: 600; }
+.options li.correct { font-weight: 700; }
+
+/* Writing space is a key-stage decision: a box at primary, ruled lines by marks at GCSE. */
+.answer-space { height: var(--ks-answer-box); border-bottom: 1px solid var(--border); margin-top: 5px; }
+.answer-space.tall { height: calc(var(--ks-answer-box) * 2); }
+.answer-space.tallest { height: calc(var(--ks-answer-box) * 3); }
+html[data-key-stage="EYFS"] .answer-space,
+html[data-key-stage="KS1"] .answer-space,
+html[data-key-stage="KS2"] .answer-space {
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  background: #ffffff;
+}
+/* One mark at primary is a box beside the question, as in "4 + 5 = [ ]", not a band under it. */
+.question.compact .stem { display: inline; }
+.question.compact .body { display: block; }
+.answer-space.inline {
+  display: inline-block;
+  width: 24mm;
+  height: calc(var(--ks-answer-box) * 0.62);
+  margin: 3px 0 0 6px;
+  vertical-align: middle;
+}
+
+/* No marks column where marks are not printed, so the question uses the width instead. */
+html[data-key-stage="EYFS"] .question,
+html[data-key-stage="KS1"] .question { grid-template-columns: auto 1fr; }
+
+/* Visuals: heavy at primary — the picture is the question — and restrained further up. */
+html[data-key-stage="EYFS"] .fig-svg,
+html[data-key-stage="KS1"] .fig-svg { width: 100%; max-width: 150px; height: auto; }
+html[data-key-stage="KS2"] .fig-svg { width: 100%; max-width: 130px; height: auto; }
+html[data-key-stage="KS5"] .fig-svg { max-width: 100px; height: auto; }
+
+/* Answer sheet */
+.answer-line { margin-top: 3px; }
+.answer-line .label { font-weight: 700; color: var(--accent); }
+.solution { margin: 3px 0 0; padding-left: 1.2em; font-size: var(--ks-small); color: var(--muted); }
+
+/* The end of the sheet: the challenge, then reward, self check and next steps */
+.challenge { border: 1.5px dashed var(--accent); margin-top: var(--ks-section-gap); }
+.challenge .badge { background: transparent; }
+.sheet-foot {
+  display: grid;
+  grid-template-columns: repeat(var(--ks-columns), minmax(0, 1fr));
+  gap: var(--ks-section-gap);
+  margin-top: var(--ks-section-gap);
+}
+.well-done { display: flex; align-items: center; gap: 10px; }
+.well-done h2 { font-size: var(--ks-section); }
+.well-done p { font-size: var(--ks-small); color: var(--muted); }
+.well-done .star-row { margin-left: auto; white-space: nowrap; }
+.self-check-panel h2 { font-size: var(--ks-section); margin-bottom: 5px; text-align: center; }
+.next-steps h2 { font-size: var(--ks-section); margin-bottom: 5px; }
+/* The Tip / Hint Box reads like the question panels, because that is what it sits beside. */
+.tip-box p { font-size: var(--ks-small); margin-top: 4px; }
+.self-check-panel .instruction { text-align: center; margin-bottom: 5px; }
+.self-check { display: flex; justify-content: space-between; gap: 6px; }
+.self-check-option {
+  flex: 1 1 0;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 5px 2px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: #ffffff;
+}
+.self-check-label { font-size: var(--ks-small); font-weight: 600; }
+.next-steps ul { list-style: none; padding: 0; margin: 0; font-size: var(--ks-small); }
+.next-steps li { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+.tickbox {
+  display: inline-block; width: 11px; height: 11px;
+  border: 1px solid var(--border); border-radius: 3px; background: #ffffff;
+}
+
+/* Page footer */
+.doc-footer {
+  margin-top: 12px;
+  display: flex; justify-content: space-between;
+  font-size: 8pt; color: var(--muted);
+  border-top: 1px solid var(--border); padding-top: 4px;
+}
+.page-break { break-before: page; }
+
+/* Maths (ziamath SVG) and figures */
+.m { display: inline-block; line-height: 0; }
+.m-svg { display: inline; overflow: visible; }
+.m-plain { font-family: "DejaVu Sans Mono", Consolas, monospace; font-size: 9.5pt; }
+.fig { margin: 6px 0 2px; }
+
+/* Where a figure sits beside its question (#243). The kind and the question's shape decide it:
+   a chart is read and takes the width, a word problem reads under its picture, a short sum keeps
+   its drawing alongside. `break-inside: avoid` throughout, because a figure split across a page
+   break is worse than a figure that moved. */
+/* "Beside" is a flex row on the question, not a float: WeasyPrint 70 raises out of its own float
+   layout when the root box height is auto, which takes the whole sheet down rather than nudging
+   one picture. The stem and the figure share the first line; everything else wraps under them. */
+.question.fig-beside .body {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.question.fig-beside .stem { flex: 1 1 55%; min-width: 0; }
+
+.fig[data-place="beside"] {
+  flex: 0 0 32%;
+  max-width: 32%;
+  margin: 0;
+  break-inside: avoid;
+}
+
+.question.fig-beside .body > .options,
+.question.fig-beside .body > .answer-box,
+.question.fig-beside .body > .answer-line,
+.question.fig-beside .body > .answer-lines,
+.question.fig-beside .body > .hint,
+.question.fig-beside .body > .solution { flex: 1 1 100%; }
+
+.fig[data-place="above"] {
+  display: block;
+  max-width: 68%;
+  margin: 2px 0 5px;
+  break-inside: avoid;
+}
+
+.fig[data-place="across"] {
+  display: block;
+  width: 100%;
+  margin: 4px 0 6px;
+  break-inside: avoid;
+}
+
+
+.fig-svg { display: block; }
+figcaption { font-size: 8.5pt; color: var(--muted); }
+.icon { vertical-align: middle; }
+
+
+/* --- the teacher's own pictures (#245) ------------------------------------------------------- */
+
+/* Small, and inside the panel head, so a picture rides with its heading and can never push a
+   question onto the next page. `max-height` in mm because this is print: the pixel size of the
+   file the teacher happened to upload must not decide the layout. */
+.block-picture {
+  flex: 0 0 auto;
+  max-width: 22mm;
+  max-height: 14mm;
+  object-fit: contain;
+  margin-left: auto;
+}
+
+.block-picture[data-align="left"] { order: -1; margin-left: 0; margin-right: 3mm; }
+.block-picture[data-align="centre"] { margin-inline: auto; }
+.block-picture[data-align="right"] { margin-left: auto; }
+
+/* The mascot in the header corner where the title block has no slot for it. It used to be
+   positioned absolutely over that corner, which is the corner the curriculum pill is in: a school
+   that uploaded one lost the year group, key stage and subject behind it. In the flow it takes
+   its own room, so there is nothing left for it to cover (#262). */
+.head-mascot {
+  flex: 0 0 auto;
+  width: 24mm;
+  max-height: 24mm;
+  object-fit: contain;
+}
+
+/* The mascot's four corners (#291). Every one of them is a place in the flow: the top two sit in
+   the header row and the bottom two in a row of their own under the panels, so moving the mascot
+   can never put it on top of a question. `order` and `margin-inline` choose the side without
+   taking the element out of the layout, which is what made it overlap before (#262). */
+.head-mascot[data-corner="top-left"] { order: -1; margin-right: auto; }
+.head-mascot[data-corner="top-right"] { order: 99; margin-left: auto; }
+
+/* The slot beside the title is the other top corner: at the key stages that have one the mascot
+   goes there rather than into the header row, and it still takes the side it was given. */
+.mascot[data-corner="top-left"] { order: -1; }
+.mascot[data-corner="top-right"] { order: 99; }
+
+.mascot-foot {
+  display: flex;
+  margin-top: var(--ks-section-gap);
+}
+
+.mascot-foot[data-corner="bottom-left"] { justify-content: flex-start; }
+.mascot-foot[data-corner="bottom-right"] { justify-content: flex-end; }
+
+.foot-mascot {
+  width: 26mm;
+  max-height: 26mm;
+  object-fit: contain;
+}
+
+/* The space the panel's bottom padding used to give, as a margin that a page break discards. */
+.panel > :last-child {
+  margin-bottom: 7px;
+}
+
+/* --- Options that are pictures, and small generated pictures (#402) -------------------- */
+
+/* Where each option carries its own drawing, the options become a row of pictures with the
+   letter and word beneath. "Which shape is a circle?" above four drawn shapes is the real
+   question; one circle above four words is the answer handed over. */
+.options.options-drawn {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6mm 4mm;
+  align-items: end;
+}
+.options.options-drawn > li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5mm;
+  text-align: center;
+  break-inside: avoid;
+}
+.options.options-drawn .option-fig {
+  display: block;
+}
+.options.options-drawn .option-fig svg {
+  /* A definite width, not `auto`. The sanitiser emits each drawing as a bare `<svg viewBox>`
+     with no width or height attribute, and a root svg with no width defaults to `width: 100%`.
+     Its parent here is a shrink-to-fit box in a centred flex column, so that 100% resolves
+     against a parent whose width depends on the svg — and a browser settles that circle at
+     zero. WeasyPrint sizes from the viewBox instead, which is why the options printed in the
+     PDF and vanished on screen. */
+  width: 24mm;
+  height: auto;
+  max-width: 24mm;
+  max-height: 22mm;
+}
+
+/* A generated picture is a thumbnail beside the question, never a half-page illustration:
+   it is there so a child can see what the question is about and get on with answering it. */
+.fig-picture img {
+  display: block;
+  max-width: 32mm;
+  max-height: 28mm;
+  object-fit: contain;
+}
+.fig-picture[data-place="beside"] img {
+  max-width: 26mm;
+  max-height: 24mm;
+}

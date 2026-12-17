@@ -1,0 +1,21 @@
+.wrap { position: relative; display: inline-flex; }
+.bubble {
+  position: absolute;
+  z-index: var(--z-dropdown);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 16rem;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font-size: var(--text-caption);
+  line-height: 1.4;
+  box-shadow: var(--shadow-card);
+  pointer-events: none;
+  white-space: normal;
+  width: max-content;
+}
+.top { bottom: calc(100% + 0.5rem); }
+.bottom { top: calc(100% + 0.5rem); }
+.trigger { display: inline-flex; }

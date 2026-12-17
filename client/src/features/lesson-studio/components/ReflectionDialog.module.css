@@ -1,0 +1,110 @@
+/* Quick reflection (slide 35). */
+
+.lesson {
+  margin: 0 0 1rem;
+  color: var(--ls-muted);
+}
+
+.lesson strong {
+  color: var(--ls-ink);
+}
+
+.form {
+  display: grid;
+  gap: 1.125rem;
+}
+
+.outcomes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.outcomes legend {
+  margin-bottom: 0.5rem;
+}
+
+.outcome {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius-sm);
+  cursor: pointer;
+}
+
+.outcome input {
+  margin-top: 0.2rem;
+  accent-color: var(--ls-purple);
+}
+
+.outcome span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.outcome small {
+  color: var(--ls-muted);
+  font-size: 0.75rem;
+}
+
+.achieved:has(input:checked) {
+  border-color: var(--ls-green);
+  background: var(--ls-green-soft);
+}
+
+.mostly:has(input:checked) {
+  border-color: var(--ls-blue);
+  background: var(--ls-blue-soft);
+}
+
+.revisit:has(input:checked) {
+  border-color: var(--ls-amber);
+  background: var(--ls-amber-soft);
+}
+
+.notAssessed:has(input:checked) {
+  border-color: var(--ls-line-strong);
+  background: var(--ls-page);
+}
+
+.notes {
+  display: flex;
+  gap: 0.5rem;
+  align-items: flex-start;
+}
+
+.notes textarea {
+  flex: 1;
+}
+
+.use {
+  display: flex;
+  gap: 0.625rem;
+  align-items: flex-start;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-purple-wash);
+  cursor: pointer;
+}
+
+.use input {
+  margin-top: 0.2rem;
+  accent-color: var(--ls-purple);
+}
+
+.use span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.use small {
+  color: var(--ls-muted);
+  font-size: 0.8125rem;
+}

@@ -1,0 +1,23 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  color: #d97706;
+}
+
+.badge[data-tone='red'] {
+  color: #dc2626;
+}
+
+.badge[data-tone='violet'] {
+  color: #6d3fd0;
+}
+
+.badge[data-tone='rose'] {
+  color: #db2777;
+}
+
+.badge[data-tone='green'] {
+  color: #16a34a;
+}

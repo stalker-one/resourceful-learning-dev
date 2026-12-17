@@ -1,0 +1,124 @@
+.row {
+  display: grid;
+  grid-template-columns: 2.35rem minmax(0, 1fr) minmax(6.75rem, 8.25rem) minmax(7.5rem, auto);
+  gap: 0.85rem 1rem;
+  align-items: center;
+  padding: 0.95rem 1.15rem;
+  border-bottom: 1px solid #f0ebf6;
+  background: #fff;
+}
+
+.last {
+  border-bottom: 0;
+}
+
+.marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+  flex: 0 0 auto;
+}
+
+.violet { background: #6d28d9; }
+.blue { background: #2563eb; }
+.indigo { background: #4338ca; }
+.teal { background: #0d9488; }
+.rose { background: #e11d48; }
+
+.copy {
+  min-width: 0;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a7aa8;
+}
+
+.title {
+  margin: 0.12rem 0 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1f1833;
+}
+
+.description {
+  margin: 0.28rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #5c5472;
+}
+
+.thumbWrap {
+  min-width: 0;
+}
+
+.thumb,
+.thumbEmpty {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 0.7rem;
+  object-fit: cover;
+}
+
+.thumbEmpty {
+  background: linear-gradient(145deg, #1b102c, #6d28d9 55%, #120c1f);
+}
+
+.cta,
+.ctaMuted {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  justify-self: end;
+  padding: 0.48rem 0.85rem;
+  border-radius: 999px;
+  background: #f4eefc;
+  color: #5b2d9e;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.cta:hover,
+.cta:focus-visible {
+  background: #5b2d9e;
+  color: #fff;
+}
+
+.ctaMuted {
+  opacity: 0.82;
+}
+
+.ctaSlot {
+  display: none;
+}
+
+@media (max-width: 56rem) {
+  .row {
+    grid-template-columns: 2.35rem minmax(0, 1fr);
+    grid-template-areas:
+      'marker copy'
+      'marker thumb'
+      'marker cta';
+  }
+
+  .marker { grid-area: marker; align-self: start; }
+  .copy { grid-area: copy; }
+  .thumbWrap { grid-area: thumb; max-width: 12rem; }
+  .cta,
+  .ctaMuted { grid-area: cta; justify-self: start; }
+}

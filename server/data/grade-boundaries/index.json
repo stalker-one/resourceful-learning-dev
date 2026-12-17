@@ -1,0 +1,191 @@
+[
+ {
+  "board": "aqa",
+  "qualification": "a-level",
+  "year": 2024,
+  "file": "aqa-a-level-2024.json",
+  "specs": 43
+ },
+ {
+  "board": "aqa",
+  "qualification": "a-level",
+  "year": 2025,
+  "file": "aqa-a-level-2025.json",
+  "specs": 43
+ },
+ {
+  "board": "aqa",
+  "qualification": "a-level",
+  "year": 2026,
+  "file": "aqa-a-level-2026.json",
+  "specs": 43
+ },
+ {
+  "board": "aqa",
+  "qualification": "as",
+  "year": 2024,
+  "file": "aqa-as-2024.json",
+  "specs": 19
+ },
+ {
+  "board": "aqa",
+  "qualification": "as",
+  "year": 2025,
+  "file": "aqa-as-2025.json",
+  "specs": 19
+ },
+ {
+  "board": "aqa",
+  "qualification": "as",
+  "year": 2026,
+  "file": "aqa-as-2026.json",
+  "specs": 19
+ },
+ {
+  "board": "aqa",
+  "qualification": "gcse",
+  "year": 2024,
+  "file": "aqa-gcse-2024.json",
+  "specs": 44
+ },
+ {
+  "board": "aqa",
+  "qualification": "gcse",
+  "year": 2025,
+  "file": "aqa-gcse-2025.json",
+  "specs": 44
+ },
+ {
+  "board": "aqa",
+  "qualification": "gcse",
+  "year": 2026,
+  "file": "aqa-gcse-2026.json",
+  "specs": 44
+ },
+ {
+  "board": "edexcel",
+  "qualification": "a-level",
+  "year": 2024,
+  "file": "edexcel-a-level-2024.json",
+  "specs": 44
+ },
+ {
+  "board": "edexcel",
+  "qualification": "a-level",
+  "year": 2025,
+  "file": "edexcel-a-level-2025.json",
+  "specs": 44
+ },
+ {
+  "board": "edexcel",
+  "qualification": "a-level",
+  "year": 2026,
+  "file": "edexcel-a-level-2026.json",
+  "specs": 44
+ },
+ {
+  "board": "edexcel",
+  "qualification": "as",
+  "year": 2024,
+  "file": "edexcel-as-2024.json",
+  "specs": 17
+ },
+ {
+  "board": "edexcel",
+  "qualification": "as",
+  "year": 2025,
+  "file": "edexcel-as-2025.json",
+  "specs": 17
+ },
+ {
+  "board": "edexcel",
+  "qualification": "as",
+  "year": 2026,
+  "file": "edexcel-as-2026.json",
+  "specs": 17
+ },
+ {
+  "board": "edexcel",
+  "qualification": "gcse",
+  "year": 2024,
+  "file": "edexcel-gcse-2024.json",
+  "specs": 44
+ },
+ {
+  "board": "edexcel",
+  "qualification": "gcse",
+  "year": 2025,
+  "file": "edexcel-gcse-2025.json",
+  "specs": 44
+ },
+ {
+  "board": "edexcel",
+  "qualification": "gcse",
+  "year": 2026,
+  "file": "edexcel-gcse-2026.json",
+  "specs": 44
+ },
+ {
+  "board": "ocr",
+  "qualification": "a-level",
+  "year": 2024,
+  "file": "ocr-a-level-2024.json",
+  "specs": 42
+ },
+ {
+  "board": "ocr",
+  "qualification": "a-level",
+  "year": 2025,
+  "file": "ocr-a-level-2025.json",
+  "specs": 42
+ },
+ {
+  "board": "ocr",
+  "qualification": "a-level",
+  "year": 2026,
+  "file": "ocr-a-level-2026.json",
+  "specs": 42
+ },
+ {
+  "board": "ocr",
+  "qualification": "as",
+  "year": 2024,
+  "file": "ocr-as-2024.json",
+  "specs": 40
+ },
+ {
+  "board": "ocr",
+  "qualification": "as",
+  "year": 2025,
+  "file": "ocr-as-2025.json",
+  "specs": 41
+ },
+ {
+  "board": "ocr",
+  "qualification": "as",
+  "year": 2026,
+  "file": "ocr-as-2026.json",
+  "specs": 38
+ },
+ {
+  "board": "ocr",
+  "qualification": "gcse",
+  "year": 2024,
+  "file": "ocr-gcse-2024.json",
+  "specs": 39
+ },
+ {
+  "board": "ocr",
+  "qualification": "gcse",
+  "year": 2025,
+  "file": "ocr-gcse-2025.json",
+  "specs": 39
+ },
+ {
+  "board": "ocr",
+  "qualification": "gcse",
+  "year": 2026,
+  "file": "ocr-gcse-2026.json",
+  "specs": 39
+ }
+]

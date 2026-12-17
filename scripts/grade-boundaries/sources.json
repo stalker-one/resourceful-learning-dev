@@ -1,0 +1,34 @@
+{
+  "_comment": "The official June grade boundary files the Grade Target calculator is built from (#1205). AQA publishes XLSX; OCR and Pearson publish PDF. Pearson's notional component boundaries are a second PDF. Run import_boundaries.py to download them and rebuild server/data/grade-boundaries/.",
+  "sources": [
+    { "board": "aqa", "year": 2026, "kind": "gcse", "url": "https://www.aqa.org.uk/files/hTNJFBoGAgDdw5T93ZK7lX/daabd039b0cfd704ea83269db8ec78e11dd74da0.xlsx" },
+    { "board": "aqa", "year": 2026, "kind": "a-level", "url": "https://www.aqa.org.uk/files/i4rq3B5hpwlS8u4RfMHzqL/9db4d746b3a8647d1179bcc94fdc4404b148f20b.xlsx" },
+    { "board": "aqa", "year": 2026, "kind": "as", "url": "https://www.aqa.org.uk/files/paCVKfw5La60f7r6i5pQQ9/547f70bf7beb1256c8080d209092872929978fb7.xlsx" },
+    { "board": "aqa", "year": 2025, "kind": "gcse", "url": "https://www.aqa.org.uk/files/9a65092c-0635-45ac-a453-8bd5e86e4ec0/cdb8b20f94f7a6e507ae3d14ac4534c41ba66102.xlsx" },
+    { "board": "aqa", "year": 2025, "kind": "a-level", "url": "https://www.aqa.org.uk/files/4a3b9171-5133-48bd-991a-fe8fe9881ed0/f877372ab4b49b6d65bc13f80fac6eefb689f767.xlsx" },
+    { "board": "aqa", "year": 2025, "kind": "as", "url": "https://www.aqa.org.uk/files/badeedd0-e4db-4a83-abfb-8035c816c895/1ea8ed990d2fe36f5108fe3f9759b3268bc4d19a.xlsx" },
+    { "board": "aqa", "year": 2024, "kind": "gcse", "url": "https://www.aqa.org.uk/files/4eab6e9c-8bac-4f52-baa3-c3020fd50161/ce8ab2ef247a70f2f0fecb3fd997888dcee887c1.xlsx" },
+    { "board": "aqa", "year": 2024, "kind": "a-level", "url": "https://www.aqa.org.uk/files/9fb03751-733c-44a7-9867-143299536f72/69a29598fe7cfc17601fa6cc2c8dae18a0589cc8.xlsx" },
+    { "board": "aqa", "year": 2024, "kind": "as", "url": "https://www.aqa.org.uk/files/582e0e07-9555-44be-8611-b4160decae03/ca4a354524a6ff3c1a9057cad7ce7a6e2cbfa188.xlsx" },
+
+    { "board": "ocr", "year": 2026, "kind": "gcse", "url": "https://www.ocr.org.uk/Images/760866-gcse-grade-boundaries-june-2026.pdf" },
+    { "board": "ocr", "year": 2026, "kind": "gce", "url": "https://www.ocr.org.uk/Images/760861-as-and-a-level-grade-boundaries-june-2026.pdf" },
+    { "board": "ocr", "year": 2025, "kind": "gcse", "url": "https://www.ocr.org.uk/Images/739514-gcse-grade-boundaries-june-2025.pdf" },
+    { "board": "ocr", "year": 2025, "kind": "gce", "url": "https://www.ocr.org.uk/Images/739509-as-and-a-level-grade-boundaries-june-2025.pdf" },
+    { "board": "ocr", "year": 2024, "kind": "gcse", "url": "https://www.ocr.org.uk/Images/714692-gcse-grade-boundaries-june-2024.pdf" },
+    { "board": "ocr", "year": 2024, "kind": "gce", "url": "https://www.ocr.org.uk/Images/714687-as-and-a-level-grade-boundaries-june-2024.pdf" },
+
+    { "board": "edexcel", "year": 2026, "kind": "gcse", "url": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2026-gcse.pdf" },
+    { "board": "edexcel", "year": 2026, "kind": "gcse-components", "url": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2026-notional-component-gcse.pdf" },
+    { "board": "edexcel", "year": 2026, "kind": "gce", "url": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/A-level/grade-boundaries-june-2026-gce.pdf" },
+    { "board": "edexcel", "year": 2026, "kind": "gce-components", "url": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/A-level/grade-boundaries-june-2026-notional-component-gce.pdf" },
+    { "board": "edexcel", "year": 2025, "kind": "gcse", "url": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2025-gcse.pdf" },
+    { "board": "edexcel", "year": 2025, "kind": "gcse-components", "url": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2025-notional-component-gcse.pdf" },
+    { "board": "edexcel", "year": 2025, "kind": "gce", "url": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/A-level/grade-boundaries-june-2025-gce.pdf" },
+    { "board": "edexcel", "year": 2025, "kind": "gce-components", "url": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/A-level/grade-boundaries-june-2025-notional-component-gce.pdf" },
+    { "board": "edexcel", "year": 2024, "kind": "gcse", "url": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2024-gcse.pdf" },
+    { "board": "edexcel", "year": 2024, "kind": "gcse-components", "url": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/GCSE/grade-boundaries-june-2024-notional-component-gcse.pdf" },
+    { "board": "edexcel", "year": 2024, "kind": "gce", "url": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/A-level/grade-boundaries-june-2024-gce.pdf" },
+    { "board": "edexcel", "year": 2024, "kind": "gce-components", "url": "https://qualifications.pearson.com/content/dam/pdf/Support/Grade-boundaries/A-level/grade-boundaries-june-2024-notional-component-gce.pdf" }
+  ]
+}

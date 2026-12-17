@@ -1,0 +1,132 @@
+/*
+ * Answer tiles (#1022).
+ *
+ * Big, square, and far apart: these are pressed by a five-year-old, often on a tablet, so the
+ * target is generous and the picture is the biggest thing on it.
+ */
+
+.tiles {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+  width: 100%;
+  margin-top: 0.75rem;
+}
+
+.tile {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: center;
+  align-content: center;
+  position: relative;
+  min-height: 7.5rem;
+  padding: 0.9rem 0.6rem;
+  border: 3px solid var(--color-border);
+  border-radius: 18px;
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: transform 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.tile:hover:not(:disabled),
+.tile:focus-visible {
+  border-color: var(--fc-theme, var(--color-primary));
+  transform: translateY(-2px);
+}
+
+.picture {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+}
+
+/* The picture, not the word, is what a child who cannot read yet is answering from. */
+.emoji {
+  font-size: 2.75rem;
+  line-height: 1;
+}
+
+.tileVisual {
+  max-width: 5rem;
+  max-height: 3.5rem;
+}
+
+.label {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-ink);
+  text-align: center;
+  line-height: 1.2;
+}
+
+.mark {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  font-size: 1.35rem;
+}
+
+/* --- after they have picked --------------------------------------------- */
+
+/*
+ * The right answer is always shown, including when they missed it. A child who picked the wrong
+ * tile and is shown only that it was wrong has learned nothing.
+ */
+.right {
+  border-color: #16a34a;
+  background: color-mix(in srgb, #16a34a 10%, var(--color-surface));
+}
+
+.right .mark {
+  color: #16a34a;
+}
+
+.wrong {
+  border-color: #dc2626;
+  background: color-mix(in srgb, #dc2626 8%, var(--color-surface));
+}
+
+.wrong .mark {
+  color: #dc2626;
+}
+
+.dimmed {
+  opacity: 0.45;
+}
+
+.tile:disabled {
+  cursor: default;
+  transform: none;
+}
+
+/* One per row on a phone: three 7rem tiles across a 320px screen is three tiny targets. */
+@media (max-width: 30rem) {
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .tile {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    align-items: center;
+    column-gap: 0.9rem;
+    min-height: 0;
+    padding: 0.7rem 0.9rem;
+  }
+
+  .emoji {
+    font-size: 2.1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    transition: none;
+  }
+
+  .tile:hover:not(:disabled),
+  .tile:focus-visible {
+    transform: none;
+  }
+}

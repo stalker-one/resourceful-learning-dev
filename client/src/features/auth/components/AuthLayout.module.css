@@ -1,0 +1,300 @@
+.page {
+  min-height: 100dvh;
+  background: var(--color-surface);
+}
+
+.split {
+  display: grid;
+  min-height: 100dvh;
+}
+
+@media (min-width: 1024px) {
+  .split {
+    grid-template-columns: minmax(22rem, 1.05fr) minmax(24rem, 0.95fr);
+  }
+}
+
+.brand {
+  display: none;
+  position: relative;
+  overflow: hidden;
+  color: var(--color-surface);
+  padding: 3rem 3.25rem;
+  background:
+    radial-gradient(ellipse 70% 55% at 8% 92%, color-mix(in srgb, var(--color-violet) 42%, transparent), transparent 62%),
+    radial-gradient(ellipse 55% 45% at 92% 8%, color-mix(in srgb, var(--color-primary) 50%, transparent), transparent 58%),
+    linear-gradient(165deg, var(--color-ink) 0%, color-mix(in srgb, var(--color-ink) 78%, var(--color-primary)) 48%, var(--color-primary) 100%);
+}
+
+@media (min-width: 1024px) {
+  .brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+}
+
+.orbA,
+.orbB {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+}
+
+.orbA {
+  width: 18rem;
+  height: 18rem;
+  right: -6rem;
+  top: -5rem;
+  background: color-mix(in srgb, var(--color-surface) 12%, transparent);
+}
+
+.orbB {
+  width: 14rem;
+  height: 14rem;
+  left: -4rem;
+  bottom: -3rem;
+  background: color-mix(in srgb, var(--color-violet) 28%, transparent);
+}
+
+.brandInner {
+  position: relative;
+  z-index: 1;
+  max-width: 32rem;
+}
+
+.brandHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.brandLogo {
+  width: 3.5rem;
+  height: 3.5rem;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 16px color-mix(in srgb, var(--color-ink) 20%, transparent));
+}
+
+.brandName {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brandTag {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: color-mix(in srgb, var(--color-surface) 78%, transparent);
+}
+
+.tagline {
+  font-family: var(--font-accent, Caveat, cursive);
+  font-size: 1.85rem;
+  line-height: 1.15;
+  margin: 2rem 0 0;
+  color: color-mix(in srgb, var(--color-surface) 88%, transparent);
+}
+
+.brandTitle {
+  margin: 0.15rem 0 0;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  background: linear-gradient(90deg, var(--color-surface), color-mix(in srgb, var(--color-violet) 40%, var(--color-surface)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.brandCopy {
+  margin-top: 1rem;
+  max-width: 28rem;
+  color: color-mix(in srgb, var(--color-surface) 80%, transparent);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-height: 4.25rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-surface) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-surface) 18%, transparent);
+}
+
+.featureIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  flex-shrink: 0;
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--color-surface) 16%, transparent);
+  font-size: 1.15rem;
+}
+
+.featureLabel,
+.featureHint {
+  display: block;
+}
+
+.featureLabel {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.featureHint {
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  color: color-mix(in srgb, var(--color-surface) 72%, transparent);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 1.5rem 1.25rem 2.5rem;
+  background:
+    linear-gradient(180deg, var(--color-blue-50) 0%, var(--milk, var(--color-surface)) 55%, var(--color-surface) 100%);
+}
+
+@media (min-width: 640px) {
+  .panel {
+    padding: 2.5rem 2.5rem 3rem;
+  }
+}
+
+.panelInner {
+  width: 100%;
+  max-width: 28rem;
+  margin: 0 auto;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.homeLink {
+  display: inline-flex;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.homeLink:hover {
+  text-decoration: underline;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.mobileBrand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 1024px) {
+  .mobileBrand {
+    display: none;
+  }
+}
+
+.mobileLogo {
+  width: 2.75rem;
+  height: 2.75rem;
+  object-fit: contain;
+}
+
+.mobileName {
+  font-weight: 800;
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+}
+
+.card {
+  width: 100%;
+  background: var(--color-surface);
+  border-radius: var(--radius-xl, 1.25rem);
+  box-shadow: var(--shadow-card, 0 18px 40px color-mix(in srgb, var(--color-ink) 8%, transparent));
+  border: 1px solid color-mix(in srgb, var(--color-primary) 10%, var(--color-border, #e2e8f0));
+  padding: 1.5rem 1.25rem 1.35rem;
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 1.85rem 1.75rem 1.6rem;
+  }
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.title {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--color-ink);
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.lead {
+  margin-top: 0.4rem;
+  color: var(--color-ink-muted);
+  font-size: 0.95rem;
+}
+
+.footer {
+  margin-top: 1.25rem;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+  text-align: center;
+}
+
+.footer a,
+.footer button {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.footer a:hover,
+.footer button:hover {
+  text-decoration: underline;
+}
+
+.note {
+  margin: 1.1rem 0 0;
+  text-align: right;
+  font-family: var(--font-accent, Caveat, cursive);
+  font-size: 1.45rem;
+  line-height: 0.95;
+  color: var(--color-primary);
+  transform: rotate(-6deg);
+}

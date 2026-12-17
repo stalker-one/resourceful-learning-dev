@@ -1,0 +1,296 @@
+/* Trophy Gallery (#1069). */
+
+.modal {
+  max-width: 58rem;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.titleRow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #0b1440;
+}
+
+.spark {
+  color: #f5b301;
+  font-size: 1rem;
+}
+
+.subtitle {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-bottom: 1rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.95rem;
+  border: 1.5px solid #e8e5f5;
+  border-radius: 999px;
+  background: #fff;
+  color: #1e293b;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.filter svg {
+  font-size: 1rem;
+}
+
+.filter-maths svg { color: #e9a100; }
+.filter-english svg { color: #e2457b; }
+.filter-science svg { color: #2f6bff; }
+.filter-other svg { color: #6d4dea; }
+
+.filterOn {
+  border-color: transparent;
+  background: linear-gradient(90deg, #8b5cf6 0%, #6d4dea 100%);
+  color: #fff;
+  box-shadow: 0 6px 14px rgb(109 77 234 / 28%);
+}
+
+.filterOn svg {
+  color: #fff;
+}
+
+.sort select {
+  padding: 0.45rem 2rem 0.45rem 0.85rem;
+  border: 1.5px solid #e8e5f5;
+  border-radius: 0.75rem;
+  background: #fff;
+  color: #1e293b;
+  font: inherit;
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.1rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid #ebe7fb;
+  border-radius: 1.2rem;
+  background: linear-gradient(110deg, #f7f5ff 0%, #f2eeff 100%);
+}
+
+@media (min-width: 640px) {
+  .summary {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .summaryNext {
+    padding-left: 1rem;
+    border-left: 1px solid #ddd6fe;
+  }
+}
+
+.summaryPart {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.summaryCopy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 0;
+}
+
+.summaryLabel {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.summaryValue {
+  font-size: 1.6rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #0b1440;
+}
+
+.summaryValue small {
+  font-size: 1rem;
+  color: #64748b;
+}
+
+.nextText {
+  padding-right: 3rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.lockTile {
+  color: #475569;
+}
+
+.ghostTrophy {
+  position: absolute;
+  right: 0;
+  font-size: 3rem;
+  color: #c4b5fd;
+  opacity: 0.6;
+}
+
+.empty {
+  margin: 1rem 0;
+  text-align: center;
+  font-size: 0.9rem;
+  color: #64748b;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.85rem 0.6rem 0.8rem;
+  border: 1px solid #eef1fb;
+  border-radius: 1.1rem;
+  background: #fff;
+  text-align: center;
+  box-shadow: 0 8px 20px rgb(79 70 229 / 7%);
+  transition: transform 150ms ease, box-shadow 150ms ease;
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 26px rgb(79 70 229 / 12%);
+}
+
+.cardLocked {
+  background: #fafafe;
+}
+
+.check {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8b5cf6 0%, #6d4dea 100%);
+  color: #fff;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 10px rgb(109 77 234 / 30%);
+}
+
+.artWrap {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 6.5rem;
+  height: 6.5rem;
+}
+
+.art {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 8px 12px rgb(79 70 229 / 18%));
+}
+
+.badgeLg {
+  width: 5rem;
+  height: 5rem;
+  border-radius: 1.4rem;
+  font-size: 2.6rem;
+}
+
+.cardLocked .art,
+.cardLocked .badgeLg {
+  opacity: 0.45;
+  filter: grayscale(0.85) blur(0.3px);
+}
+
+.lock {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 92%);
+  color: #475569;
+  font-size: 1.1rem;
+  box-shadow: 0 4px 12px rgb(15 23 42 / 15%);
+}
+
+.name {
+  font-size: 0.86rem;
+  font-weight: 900;
+  line-height: 1.2;
+  color: #0b1440;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+
+.chip-maths { background: #fff7e0; color: #b7791f; }
+.chip-english { background: #ffeef4; color: #d6336c; }
+.chip-science { background: #eef4ff; color: #2f6bff; }
+.chip-other { background: #f3efff; color: #6d4dea; }

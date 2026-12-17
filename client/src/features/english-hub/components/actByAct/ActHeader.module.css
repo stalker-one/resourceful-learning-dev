@@ -1,0 +1,254 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  min-height: 8.5rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(120deg, #1a1033 0%, #3b1a4f 55%, #7c2d12 100%);
+  box-shadow: 0 14px 32px rgb(48 20 84 / 18%);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(14 8 28 / 88%) 0%, rgb(14 8 28 / 60%) 42%, rgb(14 8 28 / 6%) 78%);
+}
+
+.copy {
+  position: relative;
+  max-width: 40rem;
+  padding: 1.35rem 1.75rem 1.5rem;
+  color: #fff;
+}
+
+.eyebrow {
+  margin: 0 0 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 82%);
+}
+
+.title {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: #fff;
+}
+
+.subtitle {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 88%);
+}
+
+/* Acts row: stays under the site navbar while the act scrolls (the compact header in the references).
+   Sticky only takes effect once the shell stops clipping with overflow-x: hidden (#929). */
+.bar {
+  position: sticky;
+  top: var(--site-nav-height);
+  z-index: 5;
+  display: flex;
+  align-items: stretch;
+  gap: 0.6rem;
+  padding: 0.6rem;
+  border: 1px solid #ebe5f4;
+  border-radius: 1.1rem;
+  background: rgb(255 255 255 / 92%);
+  box-shadow: 0 8px 22px rgb(48 20 84 / 8%);
+  backdrop-filter: blur(6px);
+}
+
+.tabs {
+  display: flex;
+  flex: 1 1 auto;
+  gap: 0.5rem;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  display: flex;
+  flex: 1 0 8rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #e3dcef;
+  border-radius: 0.8rem;
+  color: #2a2140;
+  text-decoration: none;
+  background: #fff;
+}
+
+.tab:hover {
+  background: #f7f3fc;
+}
+
+.tab:focus-visible {
+  outline: 2px solid #6d3fd0;
+  outline-offset: 2px;
+}
+
+.tabActive,
+.tabActive:hover {
+  border-color: #6d3fd0;
+  color: #fff;
+  background: linear-gradient(135deg, #5b2d9e, #7c4ddf);
+  box-shadow: 0 6px 16px rgb(109 63 208 / 30%);
+}
+
+.mark {
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 1.15rem;
+  color: #b9aed0;
+}
+
+.markDone {
+  color: #16a34a;
+}
+
+.tabActive .mark {
+  color: #fff;
+}
+
+.tabText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.2;
+}
+
+.tabLabel {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.tabTitle {
+  overflow: hidden;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  opacity: 0.85;
+}
+
+.progress {
+  display: flex;
+  flex: 0 0 11.5rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid #ebe5f4;
+  border-radius: 0.8rem;
+  background: #faf8fd;
+}
+
+.progressText {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #1f1534;
+}
+
+.progressBar {
+  display: block;
+  width: 100%;
+  height: 0.4rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: #e9e2f5;
+  appearance: none;
+}
+
+.progressBar::-webkit-progress-bar {
+  border-radius: 999px;
+  background: #e9e2f5;
+}
+
+.progressBar::-webkit-progress-value {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6d3fd0, #8b5cf6);
+}
+
+.progressBar::-moz-progress-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6d3fd0, #8b5cf6);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@container actbyact (width < 52rem) {
+  .bar {
+    flex-direction: column;
+  }
+
+  .tab {
+    flex: 0 0 auto;
+    min-width: 7.25rem;
+  }
+
+  .progress {
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .progressText {
+    flex: 0 0 auto;
+  }
+}
+
+@container actbyact (width <= 40rem) {
+  .hero {
+    min-height: 0;
+    border-radius: 1.1rem;
+  }
+
+  .copy {
+    padding: 1rem 1.1rem 1.1rem;
+  }
+
+  .eyebrow {
+    display: none;
+  }
+
+  .title {
+    font-size: 1.55rem;
+  }
+
+  .subtitle {
+    font-size: 0.82rem;
+  }
+
+  .bar {
+    border-radius: 0.95rem;
+    padding: 0.5rem;
+  }
+}

@@ -1,0 +1,233 @@
+{
+  "id": "sample-ks2",
+  "title": "Adding Fractions",
+  "subtitle": "Adding fractions with the same denominator",
+  "objectives": [
+    "Add fractions with the same denominator and simplify where possible"
+  ],
+  "workedExample": {
+    "problem": "2/7 + 3/7 =",
+    "steps": [
+      "The denominators are the same.",
+      "Add the numerators: 2 + 3 = 5."
+    ],
+    "answer": "5/7"
+  },
+  "sections": [
+    {
+      "id": "A",
+      "title": "Quick Start",
+      "instruction": "Write the missing numbers.",
+      "marksEach": "4 marks",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "short",
+          "stem": "1/8 + 3/8 =",
+          "latex": true,
+          "answer": "4/8",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "1/8+3/8"
+        },
+        {
+          "id": "q2",
+          "type": "short",
+          "stem": "4/6 + 1/6 =",
+          "latex": true,
+          "answer": "5/6",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "4/6+1/6"
+        },
+        {
+          "id": "q3",
+          "type": "short",
+          "stem": "5/10 + 3/10 =",
+          "latex": true,
+          "answer": "8/10",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "5/10+3/10"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Practise",
+      "instruction": "Add the fractions and simplify where possible.",
+      "marksEach": "4 marks",
+      "questions": [
+        {
+          "id": "q4",
+          "type": "short",
+          "stem": "3/5 + 1/5 =",
+          "latex": true,
+          "answer": "4/5",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "3/5+1/5"
+        },
+        {
+          "id": "q5",
+          "type": "short",
+          "stem": "7/8 + 3/8 =",
+          "latex": true,
+          "answer": "10/8 = 1 2/8",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "7/8+3/8"
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "stem": "2/9 + 5/9 =",
+          "latex": true,
+          "answer": "7/9",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "2/9+5/9"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Use It",
+      "instruction": "Look at the diagram and write the fraction.",
+      "marksEach": "4 marks",
+      "questions": [
+        {
+          "id": "q7",
+          "type": "short",
+          "stem": "What fraction of the bar is shaded?",
+          "latex": true,
+          "answer": "3/5",
+          "marks": 2,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "figure": {
+            "kind": "fraction_bar",
+            "params": {
+              "parts": 5,
+              "shaded": 3
+            }
+          },
+          "expression": "3/5"
+        },
+        {
+          "id": "q8",
+          "type": "short",
+          "stem": "What fraction of the circle is shaded?",
+          "latex": true,
+          "answer": "3/8",
+          "marks": 2,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "figure": {
+            "kind": "fraction_circle",
+            "params": {
+              "parts": 8,
+              "shaded": 3
+            }
+          },
+          "expression": "3/8"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Problem Solving",
+      "instruction": "Read the question and show your working.",
+      "marksEach": "4 marks",
+      "questions": [
+        {
+          "id": "q9",
+          "type": "short",
+          "stem": "Amira eats 3/8 of a pizza. Her brother eats 2/8 of the same pizza. What fraction do they eat altogether?",
+          "latex": false,
+          "answer": "5/8",
+          "marks": 2,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "3/8+2/8"
+        },
+        {
+          "id": "q10",
+          "type": "short",
+          "stem": "A jar is 5/12 full. 4/12 more marbles are added. How full is the jar?",
+          "latex": false,
+          "answer": "9/12",
+          "marks": 2,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "5/12+4/12"
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "title": "Challenge",
+      "instruction": "Complete the question.",
+      "marksEach": "3 marks",
+      "questions": [
+        {
+          "id": "q11",
+          "type": "short",
+          "stem": "Mia has 7/10 of a ribbon. She cuts off 2/10. What fraction is left?",
+          "latex": false,
+          "answer": "5/10",
+          "marks": 3,
+          "difficulty": "higher",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "7/10-2/10"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "challengeYourself": "The missing number is the same in both fractions. What is it?",
+    "tip": "Line the digits up by place value before you start, and keep the decimal points under each other."
+  },
+  "meta": {
+    "topic": "Adding fractions",
+    "skill": null,
+    "timeMinutes": 25,
+    "totalMarks": 17,
+    "questionCount": 11,
+    "keyStage": "KS2",
+    "yearGroup": "Year 5",
+    "subject": "Maths",
+    "examBoard": "",
+    "tier": ""
+  },
+  "provenance": {
+    "promptVersion": "sample",
+    "model": "sample",
+    "cacheKey": "sample",
+    "cached": false,
+    "validation": {
+      "rounds": 0,
+      "checks": [
+        "sample"
+      ],
+      "advisory": []
+    }
+  }
+}

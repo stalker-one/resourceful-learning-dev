@@ -1,0 +1,159 @@
+/* The download dialog: choose a template, then check a school template's filled parts. */
+
+.choices {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  color: var(--ls-text);
+  font-size: 0.9375rem;
+}
+
+.group {
+  margin: 0.75rem 0 0.125rem;
+  color: var(--ls-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius-sm);
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--ls-purple);
+  background: var(--ls-purple-wash);
+}
+
+.choice input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--ls-purple);
+}
+
+.choice span {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.choice strong {
+  color: var(--ls-ink);
+  font-size: 0.9375rem;
+}
+
+.choice small {
+  color: var(--ls-muted);
+  font-size: 0.8125rem;
+}
+
+.more {
+  margin: 0.75rem 0 0;
+  color: var(--ls-muted);
+  font-size: 0.875rem;
+}
+
+.check {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.lead {
+  margin: 0;
+  color: var(--ls-text);
+  font-size: 0.9375rem;
+}
+
+.issues {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.values {
+  display: grid;
+  gap: 0.875rem;
+  max-height: 55vh;
+  margin: 0;
+  padding: 0 0.25rem 0 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.value {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.valueLabel {
+  color: var(--ls-ink);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.valueLabel small {
+  color: var(--ls-muted);
+  font-weight: 500;
+}
+
+/* "Step 1 of 2" before the dialog's question, so the download reads as a short process (#1303). */
+.step {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--ls-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* The PDF in the browser's own viewer (#1304). */
+.pdf {
+  width: 100%;
+  height: min(70vh, 52rem);
+  border: 1px solid var(--ls-line);
+  border-radius: 0.75rem;
+  background: #e5e7eb;
+}
+
+/* Slides can't be shown in a browser: the file, named, with what it holds. */
+.slides {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.875rem;
+  align-items: start;
+  padding: 1rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-purple-wash);
+  color: var(--ls-purple);
+  font-size: 1.6rem;
+}
+
+.slides span {
+  display: grid;
+  gap: 0.25rem;
+  font-size: 0.95rem;
+}
+
+.slides strong {
+  color: var(--ls-ink);
+}
+
+.slides small {
+  color: var(--ls-muted);
+}

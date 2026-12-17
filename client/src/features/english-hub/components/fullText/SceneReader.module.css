@@ -1,0 +1,455 @@
+.reader {
+  container: scene / inline-size;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border: 1px solid #ebe5f4;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(48 20 84 / 6%);
+}
+
+.reader[aria-busy='true'] .text {
+  opacity: 0.55;
+}
+
+.top {
+  padding: 1.1rem 1.35rem 0.9rem;
+  border-bottom: 1px solid #f0ebf7;
+}
+
+/* Desktop shows Contents in its own column; phones open it from here (see .contentsBtn below). */
+.contentsBtn {
+  display: none;
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #1f1534;
+}
+
+.pager {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: 0 0 auto;
+  padding: 0.2rem;
+  border: 1px solid #ebe5f4;
+  border-radius: 999px;
+  background: #faf8fd;
+}
+
+.pagerBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  color: #3b2a63;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(48 20 84 / 12%);
+}
+
+.pagerBtn:focus-visible,
+.mode:focus-visible,
+.size:focus-visible,
+.noted:focus-visible,
+.prev:focus-visible,
+.next:focus-visible,
+.contentsBtn:focus-visible {
+  outline: 2px solid #6d3fd0;
+  outline-offset: 2px;
+}
+
+.pagerBtnOff {
+  color: #c9c1d9;
+  box-shadow: none;
+}
+
+.pagerText {
+  padding: 0 0.5rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #3b2a63;
+}
+
+.pagerShort {
+  display: none;
+}
+
+.location {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: #4b4363;
+}
+
+.location svg {
+  color: #5b2d9e;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.modes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.mode {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.95rem;
+  border: 1px solid #e3dcef;
+  border-radius: 0.65rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #3b2a63;
+  background: #fff;
+  cursor: pointer;
+}
+
+.mode:hover {
+  background: #f7f3fc;
+}
+
+.modeActive,
+.modeActive:hover {
+  border-color: #6d3fd0;
+  color: #fff;
+  background: #6d3fd0;
+}
+
+.sizes {
+  display: flex;
+  gap: 0.35rem;
+  flex: 0 0 auto;
+  margin-left: auto;
+}
+
+.size {
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.4rem;
+  border: 1px solid #e3dcef;
+  border-radius: 0.55rem;
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #3b2a63;
+  background: #fff;
+  cursor: pointer;
+}
+
+.size:disabled {
+  color: #c9c1d9;
+  cursor: default;
+}
+
+.text {
+  flex: 1 1 auto;
+  padding: 1.15rem 1.6rem 1.35rem;
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.5;
+  color: #1f1534;
+  transition: opacity 0.15s ease;
+}
+
+.sizeSm {
+  font-size: 0.92rem;
+}
+
+.sizeMd {
+  font-size: 1rem;
+}
+
+.sizeLg {
+  font-size: 1.12rem;
+}
+
+.sizeXl {
+  font-size: 1.26rem;
+}
+
+.direction {
+  margin: 0 0 0.9rem;
+  font-style: italic;
+  color: #3d3456;
+}
+
+.paragraph {
+  margin: 0 0 0.9rem;
+}
+
+.speech {
+  margin: 0 0 0.85rem;
+}
+
+.speaker {
+  margin: 0 0 0.1rem;
+  font-family: Poppins, ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.7em;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #3730a3;
+}
+
+.line {
+  margin: 0;
+  padding-left: 0.85rem;
+}
+
+.lineText {
+  padding: 0.05em 0;
+}
+
+/* Lines with a note: amber until chosen, lavender while their note is open. */
+.noted {
+  display: inline;
+  padding: 0.05em 0.3em;
+  border: 0;
+  border-radius: 0.3em;
+  font: inherit;
+  line-height: inherit;
+  text-align: left;
+  color: inherit;
+  margin: 0 -0.3em;
+  background: #fdecc8;
+  cursor: pointer;
+  box-decoration-break: clone;
+}
+
+.noted:hover {
+  background: #fbe0a6;
+}
+
+.notedSelected,
+.notedSelected:hover {
+  background: #e6dcfb;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.9rem 1.35rem 1.1rem;
+  border-top: 1px solid #f0ebf7;
+}
+
+.prev,
+.next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.6rem;
+  padding: 0.55rem 1.3rem;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.prev {
+  border: 1px solid #e3dcef;
+  color: #3b2a63;
+  background: #fff;
+}
+
+.prev:hover {
+  background: #f7f3fc;
+}
+
+.prev:disabled,
+.prev:disabled:hover {
+  color: #b9aed0;
+  background: #fff;
+  cursor: default;
+}
+
+.next {
+  border: 1px solid #6d3fd0;
+  color: #fff;
+  background: linear-gradient(90deg, #6d3fd0, #7c4ddf);
+  box-shadow: 0 6px 16px rgb(109 63 208 / 28%);
+}
+
+.next:hover {
+  background: #5b2d9e;
+}
+
+/* A narrow card beside Contents and Notes (≈1100–1280px screens): drop the tab icons so
+   Read / Understand / Analyse and A− / A+ stay on one row. */
+@container scene (width < 34rem) {
+  .toolbar,
+  .modes {
+    gap: 0.35rem;
+  }
+
+  .mode {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.76rem;
+  }
+
+  .mode svg {
+    display: none;
+  }
+
+  .size {
+    min-width: 1.8rem;
+    height: 1.8rem;
+  }
+}
+
+/* Phones: Contents button, short pager, full-width modes, sticky Previous / Next (mobile reference). */
+@container fulltext (max-width: 40rem) {
+  .reader {
+    border-radius: 1.1rem;
+  }
+
+  .top {
+    padding: 0.9rem 1rem 0.8rem;
+  }
+
+  .contentsBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.6rem;
+    padding: 0.35rem 0.8rem;
+    border: 1px solid #e3dcef;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: #3b2a63;
+    background: #faf8fd;
+    cursor: pointer;
+  }
+
+  .title {
+    font-size: 1.15rem;
+  }
+
+  .pagerLong {
+    display: none;
+  }
+
+  .pagerShort {
+    display: inline;
+  }
+
+  .sizes {
+    display: none;
+  }
+
+  .modes {
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+  }
+
+  .mode {
+    flex: 1 1 0;
+    padding: 0.5rem 0.35rem;
+  }
+
+  .mode svg {
+    display: inline-block;
+  }
+
+  .text {
+    padding: 1rem 1.1rem 1.25rem;
+  }
+
+  .wideOnly {
+    display: none;
+  }
+
+  .footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    border-radius: 0 0 1.1rem 1.1rem;
+    background: rgb(255 255 255 / 96%);
+    box-shadow: 0 -6px 16px rgb(48 20 84 / 8%);
+  }
+
+  .prev,
+  .next {
+    padding: 0.55rem 1rem;
+  }
+
+  .prev {
+    flex: 0 0 auto;
+    border-color: #efe8fb;
+    background: #f4effc;
+  }
+
+  .next {
+    flex: 1 1 auto;
+    max-width: 13rem;
+  }
+}
+
+/* The note under its line: plain English in Understand, method and effect in Analyse (#1134). */
+.gloss {
+  display: block;
+  margin: 0.3rem 0 0.6rem;
+  padding: 0.45rem 0.7rem;
+  border-left: 3px solid #f5b544;
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: #fff8e8;
+  color: #4a3a1a;
+  font-family: inherit;
+  font-size: 0.86em;
+  line-height: 1.45;
+}
+
+.gloss strong {
+  font-weight: 700;
+}
+
+.glossAnalyse {
+  border-left-color: #8b5cf6;
+  background: #f4efff;
+  color: #3b2a68;
+}
+
+.notedAnalyse {
+  background: #ede4ff;
+}

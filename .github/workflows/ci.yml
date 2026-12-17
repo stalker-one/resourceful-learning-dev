@@ -1,0 +1,136 @@
+# The checks on every pull request (#839, cut down in #1178 because Actions is billed by the minute).
+#
+#   CI           lint, typecheck, build and test, for the services the PR changes, in one job
+#   Secret scan  gitleaks over the working tree and the commits the PR adds
+#
+# `PR policy` (pr-policy.yml) is the third check on a PR into `dev`. A release into `master` adds
+# `Release gate` (release-ci.yml). Nothing runs on a push: the merged commit is the one the PR
+# already checked, so a second run only doubled the bill.
+name: CI
+
+on:
+  pull_request:
+    branches: [dev, master]
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # One job, so one runner to start and one minute rounded up, instead of a detector, a job per
+      # service and an aggregate. A release, or a change to CI itself, checks everything.
+      - name: What changed
+        id: changed
+        run: |
+          files=$(git diff --name-only "${{ github.event.pull_request.base.sha }}...${{ github.event.pull_request.head.sha }}")
+          all=false
+          if [ "${{ github.base_ref }}" = master ] || grep -q '^\.github/workflows/' <<<"$files"; then all=true; fi
+          for service in client server engine; do
+            if [ "$all" = true ] || grep -q "^$service/" <<<"$files"; then run=true; else run=false; fi
+            echo "$service=$run" | tee -a "$GITHUB_OUTPUT"
+          done
+
+      - uses: actions/setup-node@v7
+        if: steps.changed.outputs.client == 'true' || steps.changed.outputs.server == 'true'
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: |
+            client/package-lock.json
+            server/package-lock.json
+      - name: npm that wrote the lock files (see client/Dockerfile)
+        if: steps.changed.outputs.client == 'true' || steps.changed.outputs.server == 'true'
+        run: npm install -g npm@11.6.1
+
+      # `npm run build` is `tsc --noEmit && vite build`, so it is the type check as well. Coverage
+      # slows every test (v8 instruments each module); its floor is checked on a release, where
+      # `npm test` runs it, not on every PR (#1178: the tests were 350 of CI's ~480 seconds).
+      - name: Client
+        if: steps.changed.outputs.client == 'true'
+        working-directory: client
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+          if [ "${{ github.base_ref }}" = master ]; then npm test; else npx vitest run; fi
+
+      # mongodb-memory-server downloads a MongoDB binary into node_modules, which `npm ci` wipes:
+      # keep it outside, cached, instead of fetching it on every run.
+      - uses: actions/cache@v6
+        if: steps.changed.outputs.server == 'true'
+        with:
+          path: /home/runner/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ hashFiles('server/package-lock.json') }}
+      # `npm run build` is `tsc`, the type check.
+      - name: Server
+        if: steps.changed.outputs.server == 'true'
+        working-directory: server
+        env:
+          MONGOMS_DOWNLOAD_DIR: /home/runner/.cache/mongodb-binaries
+        run: |
+          npm ci
+          npm run lint
+          npm run build
+          npm test
+
+      - uses: actions/setup-python@v7
+        if: steps.changed.outputs.engine == 'true'
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: engine/pyproject.toml
+      # The database tests need PostgreSQL with pgvector and the PDF tests need Pango; both skip
+      # themselves without them, and `live` calls real services, so none of those run here.
+      # Not `mypy` yet: strict mode has a backlog of errors on `dev`, tracked in #1180.
+      - name: Engine
+        if: steps.changed.outputs.engine == 'true'
+        working-directory: engine
+        run: |
+          pip install -e ".[dev]"
+          ruff check .
+          pytest -q -m "not live and not db"
+
+  secrets-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      # Pinned with its published sha256, so a tampered or truncated download fails loudly
+      # instead of quietly scanning nothing. Bump the two together.
+      GITLEAKS_VERSION: 8.30.1
+      GITLEAKS_SHA256: 551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      # Deliberately not gitleaks/gitleaks-action@v2. That wrapper is licensed per seat for
+      # organisations; the scanner itself is MIT, so run the binary and keep the gate (#832).
+      - name: Install gitleaks
+        run: |
+          tarball="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          curl -sSfL -o "$RUNNER_TEMP/$tarball" \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/$tarball"
+          echo "$GITLEAKS_SHA256  $RUNNER_TEMP/$tarball" | sha256sum --check --strict
+          mkdir -p "$RUNNER_TEMP/gitleaks"
+          tar -xzf "$RUNNER_TEMP/$tarball" -C "$RUNNER_TEMP/gitleaks" gitleaks
+          echo "$RUNNER_TEMP/gitleaks" >> "$GITHUB_PATH"
+      # The working tree is what we ship. The range catches a secret committed and then removed
+      # inside the same branch, which a tree scan cannot see.
+      - name: Working tree
+        run: gitleaks dir . --config .gitleaks.toml --redact --verbose --no-banner
+      - name: Commits this branch adds
+        run: |
+          gitleaks git . --config .gitleaks.toml --redact --verbose --no-banner \
+            --log-opts="${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"

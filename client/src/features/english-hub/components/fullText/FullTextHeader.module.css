@@ -1,0 +1,153 @@
+.header {
+  position: relative;
+  overflow: hidden;
+  min-height: 9.5rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(120deg, #1a1033 0%, #3b1a4f 55%, #7c2d12 100%);
+  box-shadow: 0 14px 32px rgb(48 20 84 / 18%);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(14 8 28 / 88%) 0%, rgb(14 8 28 / 62%) 38%, rgb(14 8 28 / 8%) 72%);
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  min-height: 9.5rem;
+  padding: 1.35rem 1.75rem;
+}
+
+.copy {
+  min-width: 0;
+  max-width: 34rem;
+  color: #fff;
+}
+
+.eyebrow {
+  margin: 0 0 0.3rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 82%);
+}
+
+.title {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 4vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #fff;
+}
+
+.subtitle {
+  margin: 0.45rem 0 0;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 88%);
+}
+
+.progressCard {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  flex: 0 0 auto;
+  width: 15.5rem;
+  padding: 0.9rem 1.1rem;
+  border-radius: 1.1rem;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 8px 22px rgb(14 8 28 / 25%);
+}
+
+.progressIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 0.75rem;
+  font-size: 1.25rem;
+  color: #5b2d9e;
+  background: #efe8fb;
+}
+
+.progressBody {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.progressText {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1f1534;
+}
+
+.progressBar {
+  display: block;
+  width: 100%;
+  height: 0.45rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: #e9e2f5;
+  appearance: none;
+}
+
+.progressBar::-webkit-progress-bar {
+  border-radius: 999px;
+  background: #e9e2f5;
+}
+
+.progressBar::-webkit-progress-value {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6d3fd0, #8b5cf6);
+}
+
+.progressBar::-moz-progress-bar {
+  border-radius: 999px;
+  background: linear-gradient(90deg, #6d3fd0, #8b5cf6);
+}
+
+/* Phones: a compact title strip, as in the mobile reference. */
+@container fulltext (max-width: 40rem) {
+  .header,
+  .inner {
+    min-height: 5.25rem;
+  }
+
+  .header {
+    border-radius: 1.1rem;
+  }
+
+  .inner {
+    padding: 0.9rem 1.1rem;
+  }
+
+  .eyebrow,
+  .subtitle,
+  .progressCard {
+    display: none;
+  }
+
+  .title {
+    font-size: 1.9rem;
+  }
+}

@@ -1,0 +1,361 @@
+/* My Worksheets: filter bar, rows and pagination. */
+
+.filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.rowMain {
+  /* Takes the room between the cover and the actions. */
+  flex: 1 1 12rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.rowTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 1rem;
+  color: var(--color-ink);
+}
+
+.rowMeta {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.rowError {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-danger);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+/* ---------- My Worksheets to the client design (#191) ---------- */
+
+.pageIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 0.875rem;
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+  color: var(--color-primary);
+  font-size: 1.5rem;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin: 0 0 1.25rem;
+}
+
+.toolbarTitle {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.createCta {
+  background-image: var(--gradient-brand);
+  border-color: transparent;
+  gap: 0.5rem;
+  box-shadow: 0 8px 18px color-mix(in srgb, var(--color-primary) 22%, transparent);
+}
+
+/* The filter bar: each control wears the mark the design gives it. */
+.filter {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.filter > :last-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.filterIcon {
+  display: inline-flex;
+  padding-bottom: 0.6rem;
+  color: var(--color-primary);
+  font-size: 1.125rem;
+}
+
+.filterDot {
+  width: 0.65rem;
+  height: 0.65rem;
+  margin-bottom: 1rem;
+  border-radius: 999px;
+  background: var(--color-success);
+}
+
+.search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  align-self: flex-end;
+}
+
+.search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  outline: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* The second line of a row: the topic it covers, and when it was made. */
+.rowFacts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.15rem 0 0;
+}
+
+.topicChip {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+.rowDate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+/* ---------- the overflow menu ---------- */
+
+.menuWrap {
+  position: relative;
+}
+
+.menuButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid transparent;
+  border-radius: 0.6rem;
+  background: none;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.menuButton:hover {
+  border-color: var(--color-border);
+  color: var(--color-ink);
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  right: 0;
+  z-index: 20;
+  min-width: 11rem;
+  padding: 0.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  box-shadow: 0 12px 28px rgb(15 23 42 / 12%);
+}
+
+.menuItem,
+.menuItemDanger {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.55rem 0.7rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menuItemDanger {
+  color: var(--color-danger);
+}
+
+.menuItem:hover,
+.menuItemDanger:hover {
+  background: color-mix(in srgb, var(--color-ink) 5%, var(--color-surface));
+}
+
+@media (max-width: 48rem) {
+  .filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .search {
+    align-self: stretch;
+  }
+}
+
+/* The four reasons under the banner (#362). */
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  list-style: none;
+  border-radius: var(--radius-xl);
+  background: color-mix(in srgb, var(--color-violet-wash) 55%, var(--color-surface));
+}
+
+.benefit {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  min-width: 0;
+  color: var(--color-ink);
+}
+
+.benefitCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.benefitCopy strong {
+  font-size: var(--text-body-sm);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.benefitText {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-ink-muted);
+}
+
+.benefitIcon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-primary);
+  font-size: 1rem;
+}
+
+@media (max-width: 60rem) {
+  .benefits { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 40rem) {
+  .benefits { grid-template-columns: 1fr; }
+}
+
+/* --- a row becomes a card on a phone (#983) ------------------------------ */
+
+/*
+ * The deck grid has always been cards; the worksheets list was a row that ran off the side of a
+ * phone and took its Open and Download buttons with it. Below 48rem the row stacks into the same
+ * shape: picture, then what it is, then what you can do with it.
+ */
+@media (max-width: 48rem) {
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  .rowMain {
+    flex: 1 1 auto;
+  }
+
+  .actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  /* The two real actions share the width; the overflow menu stays its own size. */
+  .actions > *:not(:last-child) {
+    flex: 1 1 0;
+  }
+}

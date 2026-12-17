@@ -1,0 +1,299 @@
+/*
+ * The deck card (#1051).
+ *
+ * Eight to a row on a wide screen, so each one is narrow and the page reads as a shelf rather
+ * than as five posters. Everything here is sized for that width: the title clamps, the meta line
+ * is one line, and the art is short.
+ */
+
+/* --- the subject colours -------------------------------------------------
+ *
+ * Deeper than the page's own tones. A card is a block of colour the size of a stamp, and the
+ * pale tints the list used before went grey at that size — the whole shelf read as washed out.
+ * `--tone-ink` is what sits *on* the gradient, and is always white here by design: every one of
+ * these is dark enough to carry it.
+ */
+.tone-blue {
+  --tone: #2563eb;
+  --tone-deep: #1e3a8a;
+  --tone-soft: #dbeafe;
+}
+
+.tone-green {
+  --tone: #16a34a;
+  --tone-deep: #14532d;
+  --tone-soft: #dcfce7;
+}
+
+.tone-amber {
+  --tone: #d97706;
+  --tone-deep: #7c2d12;
+  --tone-soft: #fef3c7;
+}
+
+.tone-violet {
+  --tone: #7c3aed;
+  --tone-deep: #4c1d95;
+  --tone-soft: #ede9fe;
+}
+
+.tone-rose {
+  --tone: #e11d48;
+  --tone-deep: #881337;
+  --tone-soft: #ffe4e6;
+}
+
+.tone-teal {
+  --tone: #0d9488;
+  --tone-deep: #134e4a;
+  --tone-soft: #ccfbf1;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  /* Same height whatever the title does, or a row of eight becomes a ragged edge. */
+  height: 100%;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--tone) 22%, #ffffff);
+  border-radius: 16px;
+  background: #ffffff;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 6%);
+  text-align: left;
+  cursor: pointer;
+  transition:
+    transform 140ms ease,
+    box-shadow 140ms ease,
+    border-color 140ms ease;
+}
+
+.card:hover:not(:disabled),
+.card:focus-visible {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--tone) 55%, #ffffff);
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--tone) 22%, transparent);
+}
+
+.card:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+/* --- the picture ---------------------------------------------------------- */
+
+.art {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 5.25rem;
+  overflow: hidden;
+  /*
+   * A gradient, not a flat fill. Two stops of the subject's own colour, lighter at the top left
+   * and deeper at the bottom right, so the panel has a direction and the stamp-sized block still
+   * reads as a picture.
+   */
+  background: linear-gradient(145deg, var(--tone) 0%, var(--tone-deep) 100%);
+  color: #ffffff;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/*
+ * The subject, on the picture.
+ *
+ * Below it, it was one more line of text competing with the title. On it, it is a label on a
+ * coloured block — which is the only way a word is read on a card this narrow.
+ */
+.subject {
+  position: absolute;
+  bottom: 0.4rem;
+  left: 0.4rem;
+  max-width: calc(100% - 0.8rem);
+  padding: 0.12rem 0.45rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--tone-deep);
+  font-size: 0.62rem;
+  font-weight: 800;
+  line-height: 1.5;
+  letter-spacing: 0.01em;
+  text-overflow: ellipsis;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+/* --- the words ------------------------------------------------------------ */
+
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.55rem 0.6rem 0.6rem;
+}
+
+/*
+ * Always two lines (#1051).
+ *
+ * The clamp alone only puts a *ceiling* on it: a one-line title took one line and a two-line
+ * title took two, so the key stage, the progress bar and the button all sat a line higher on
+ * some cards than on others. That is the alignment complaint — the row never looked level.
+ *
+ * `min-height` of exactly two lines reserves the space whether or not it is used, so a short
+ * title leaves the second line empty and everything below it starts at the same height on every
+ * card. Long titles still ellipsis.
+ */
+.title {
+  display: -webkit-box;
+  min-height: calc(0.82rem * 1.25 * 2);
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--color-ink);
+  font-size: 0.82rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+/* One line, always: a deck with no year would otherwise pull the row out of line. */
+.meta {
+  min-height: calc(0.68rem * 1.3);
+  overflow: hidden;
+  color: var(--color-ink-muted);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The action sits at the foot whatever the title did above it. */
+/*
+ * The action wears the subject properly (#1058).
+ *
+ * It was a 12% tint of the subject's colour — close enough to white that a row of eight read as
+ * eight grey buttons, and the subject the art had just announced was lost at the one place a
+ * learner looks before pressing.
+ */
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  margin-top: auto;
+  padding: 0.32rem 0.5rem;
+  border: 1px solid color-mix(in srgb, var(--tone) 35%, #ffffff);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tone) 22%, #ffffff);
+  color: var(--tone-deep);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
+.card:hover:not(:disabled) .action,
+.card:focus-visible .action {
+  background: var(--tone);
+  color: #ffffff;
+}
+
+/* --- progress ------------------------------------------------------------- */
+
+.progress {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bar {
+  flex: 1 1 auto;
+  height: 0.4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink) 10%, #ffffff);
+}
+
+.fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--tone);
+  transition: width 240ms ease;
+}
+
+.percent {
+  flex: 0 0 auto;
+  color: var(--tone-deep);
+  font-size: 0.66rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- the shelf this sits in ----------------------------------------------- */
+
+/*
+ * Eight across, and then fewer. `auto-fill` is not used on purpose: the design asks for exactly
+ * eight on a wide screen, and `minmax` would give nine on a very wide one and break the rhythm
+ * against the rows above and below.
+ */
+.grid {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+
+@media (max-width: 86rem) {
+  .grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 68rem) {
+  .grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 48rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 34rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The youngest get fewer and bigger: eight stamps is not a shelf a six-year-old can use. */
+:global(.page[data-early='true']) .grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+:global(.page[data-early='true']) .art {
+  height: 6.5rem;
+}
+
+:global(.page[data-early='true']) .title {
+  min-height: calc(0.95rem * 1.25 * 2);
+  font-size: 0.95rem;
+}
+
+@media (max-width: 68rem) {
+  :global(.page[data-early='true']) .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  :global(.page[data-early='true']) .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

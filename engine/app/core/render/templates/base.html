@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="{{ page.theme }}" data-kind="{{ page.kind }}"
+      data-key-stage="{{ page.tokens.key_stage }}" data-feel="{{ page.tokens.feel|lower }}">
+<head>
+  <meta charset="utf-8">
+  <title>{{ page.title }}</title>
+  <style>
+{% include "print.css" %}
+{{ page.tokens.css() }}
+{{ page.template_css }}
+{% block styles %}{% endblock %}
+  </style>
+</head>
+<body>
+  <header class="brand-bar">
+    <div class="brand">
+      {% if page.logo_url %}
+      <img class="brand-logo" src="{{ page.logo_url }}" alt="">
+      {% else %}
+      <span class="brand-mark" aria-hidden="true">RL</span>
+      {% endif %}
+      <span class="brand-name">{{ page.brand_name }}</span>
+    </div>
+    <span class="brand-tagline">{{ page.brand_tagline }}</span>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="doc-footer">
+    <span>{{ page.brand_name }} · {{ brand.site }}</span>
+    {% if page.document_id %}<span class="doc-id">Ref {{ page.document_id[:8] }}</span>{% endif %}
+  </footer>
+</body>
+</html>

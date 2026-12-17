@@ -1,0 +1,141 @@
+{
+  "kind": "json",
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "input_tokens": 1420,
+    "output_tokens": 960,
+    "thinking_tokens": 0
+  },
+  "latency_ms": 6500,
+  "value": {
+    "title": "Solving quadratic equations",
+    "subtitle": "Mathematics - GCSE - AQA",
+    "objectives": [
+      "Solve by factorising",
+      "Solve using the formula"
+    ],
+    "workedExample": {
+      "problem": "Solve x^2 - 5x + 6 = 0",
+      "steps": [
+        "Find two numbers with product 6 and sum -5: -2 and -3",
+        "(x - 2)(x - 3) = 0",
+        "So x = 2 or x = 3"
+      ],
+      "answer": "x = 2 or x = 3"
+    },
+    "sections": [
+      {
+        "id": "A",
+        "title": "Retrieval",
+        "instruction": "Answer the following questions.",
+        "marksEach": "1 mark each",
+        "questions": [
+          {
+            "id": "q1",
+            "type": "short",
+            "stem": "Solve x^2 - 7x + 12 = 0",
+            "latex": true,
+            "marks": 1,
+            "difficulty": "foundation",
+            "answer": "x = 3 or x = 4",
+            "solution": [
+              "(x - 3)(x - 4) = 0"
+            ],
+            "topicRef": 431,
+            "expression": "x^2-7x+12=0"
+          },
+          {
+            "id": "q2",
+            "type": "short",
+            "stem": "Solve x^2 + 2x - 15 = 0",
+            "latex": true,
+            "marks": 1,
+            "difficulty": "foundation",
+            "answer": "x = 3 or x = -5",
+            "solution": [
+              "(x - 3)(x + 5) = 0"
+            ],
+            "topicRef": 431,
+            "expression": "x^2+2x-15=0"
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "title": "Core Practice",
+        "instruction": "Solve the following quadratic equations.",
+        "marksEach": "2 marks each",
+        "questions": [
+          {
+            "id": "q3",
+            "type": "short",
+            "stem": "Factorise x^2 - 9",
+            "latex": false,
+            "marks": 2,
+            "difficulty": "foundation",
+            "answer": "(x - 3)(x + 3)",
+            "solution": [
+              "Difference of two squares"
+            ],
+            "topicRef": 431
+          },
+          {
+            "id": "q4",
+            "type": "short",
+            "stem": "Solve 2x^2 - 8x = 0",
+            "latex": true,
+            "marks": 2,
+            "difficulty": "higher",
+            "answer": "x = 0 or x = 4",
+            "solution": [
+              "2x(x - 4) = 0"
+            ],
+            "topicRef": 431,
+            "expression": "2x^2-8x=0"
+          },
+          {
+            "id": "q5",
+            "type": "short",
+            "stem": "A rectangle has area 40 cm^2 and its length is 3 cm more than its width w. Show that w^2 + 3w - 40 = 0 and solve it.",
+            "latex": true,
+            "marks": 2,
+            "difficulty": "higher",
+            "answer": "w = 5 or w = -8",
+            "solution": [
+              "w(w + 3) = 40",
+              "(w + 8)(w - 5) = 0; only w = 5 is a length"
+            ],
+            "topicRef": 431,
+            "expression": "w^2+3w-40=0"
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "title": "Challenge",
+        "instruction": "A harder question to push your understanding.",
+        "marksEach": "3 marks",
+        "questions": [
+          {
+            "id": "q6",
+            "type": "short",
+            "stem": "Solve x^2 - 4x - 1 = 0, giving your answers to 2 decimal places.",
+            "latex": true,
+            "marks": 3,
+            "difficulty": "higher",
+            "answer": "x = 4.24 or x = -0.24",
+            "solution": [
+              "Use the quadratic formula",
+              "x = (4 +/- sqrt(20)) / 2"
+            ],
+            "topicRef": 431,
+            "expression": "x^2-4x-1=0"
+          }
+        ]
+      }
+    ],
+    "footer": {
+      "challengeYourself": "Find a quadratic equation whose roots are 1/2 and -3, with integer coefficients."
+    }
+  }
+}

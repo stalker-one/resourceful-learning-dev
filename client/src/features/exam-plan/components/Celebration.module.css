@@ -1,0 +1,45 @@
+.layer {
+  position: fixed;
+  z-index: var(--z-toast);
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.message {
+  position: absolute;
+  top: calc(var(--site-nav-height) + 1.25rem);
+  left: 50%;
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  margin: 0;
+  padding: 0.9rem 1.4rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(90deg, #15803d, #0f766e);
+  border-radius: var(--radius-full);
+  box-shadow: 0 14px 34px rgb(21 128 61 / 35%);
+  transform: translateX(-50%);
+}
+
+.piece {
+  position: absolute;
+  top: -1rem;
+  left: var(--left);
+  display: none;
+  width: 0.6rem;
+  height: 0.9rem;
+  background: var(--colour);
+  border-radius: 0.15rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .piece { display: block; animation: fall 2.6s var(--delay) linear both; }
+}
+
+@keyframes fall {
+  to {
+    opacity: 0;
+    transform: translate(var(--drift), 100vh) rotate(720deg);
+  }
+}

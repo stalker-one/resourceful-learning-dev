@@ -1,0 +1,166 @@
+/*
+ * The boxes a curriculum is chosen from, shared by every tool (#327).
+ *
+ * The Worksheet Builder drew subject cards with a coloured mark and unit cards you step into;
+ * Test Me drew a row of plain wide rectangles and a dropdown; the Roulette drew pill tabs. Same
+ * decision, three shapes. These are the one shape, taken from the builder because that is the
+ * one the team's design settled on.
+ */
+
+.subjectGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  gap: var(--space-3);
+}
+
+.subjectCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1.25rem var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.subjectCard:hover { border-color: var(--color-primary); }
+.subjectCard:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.subjectCard:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* A chosen card glows in its own subject's colour, not the one house blue every card used to
+   glow in whatever it was about (#320). `--tone-colour` comes from `data-tone` on the card. */
+.subjectCardOn {
+  border-color: var(--tone-colour, var(--color-primary));
+  box-shadow: inset 0 0 0 1px var(--tone-colour, var(--color-primary));
+  background: color-mix(in srgb, var(--tone-colour, var(--color-primary)) 10%, var(--color-surface));
+}
+
+.subjectIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--tone-colour, var(--color-primary)) 14%, var(--color-surface));
+  color: var(--tone-colour, var(--color-primary));
+  font-size: 1.5rem;
+}
+
+.subjectName {
+  font-size: 0.9375rem;
+  text-align: center;
+}
+
+/* ---------- units and topics ---------- */
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: var(--space-3);
+}
+
+.topicCard,
+.unitCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: 0.9rem var(--space-4);
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.topicCard {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.topicCard:hover,
+.unitCard:hover { border-color: var(--color-primary); }
+
+.topicCard:focus-visible,
+.unitCard:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.topicCardOn {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+}
+
+.topicName { font-weight: 600; }
+
+.topicUnit {
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+.unitChevron {
+  flex: 0 0 auto;
+  color: var(--color-ink-muted);
+}
+
+/* The way back out of a unit, to the units of the subject it belongs to. */
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  align-self: flex-start;
+  margin-bottom: var(--space-3);
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.backLink:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* The small caps heading a group of cards carries when it is not inside a numbered block. */
+.legend {
+  margin: 0 0 var(--space-2);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* A subject a One Subject plan does not cover (#562): still legible, plainly not a choice. */
+.subjectCardLocked {
+  background: var(--color-surface-muted);
+}
+
+.subjectCardLocked:disabled {
+  opacity: 0.8;
+}
+
+.subjectCardLocked .subjectIcon {
+  filter: saturate(0.4);
+}
+
+.subjectLocked {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}

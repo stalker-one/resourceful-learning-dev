@@ -1,0 +1,595 @@
+/* Templates (slides 33, 37-39): built-in cards, uploaded rows, and the upload, check, sample and save steps. */
+
+.message {
+  margin: 0 0 1rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-green-soft);
+  color: var(--ls-green);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.hint {
+  margin: 0;
+  color: var(--ls-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Built-in layouts */
+
+.builtIns {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.builtIn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 1rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius);
+  background: var(--ls-card);
+}
+
+.builtInChosen {
+  border-color: var(--ls-purple);
+  box-shadow: 0 0 0 3px var(--ls-purple-soft);
+}
+
+/* The layout's sections, in place of a picture (#1262). */
+.sections {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 0.375rem;
+  min-height: 5rem;
+  margin: 0 0 0.5rem;
+  padding: 0.75rem;
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-purple-wash);
+}
+
+.section,
+.sectionMore {
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+.section {
+  background: var(--ls-card);
+  color: var(--ls-text);
+  box-shadow: inset 0 0 0 1px var(--ls-line-strong);
+}
+
+.sectionMore {
+  color: var(--ls-purple-strong);
+  font-weight: 600;
+}
+
+.category {
+  color: var(--ls-purple);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.name {
+  color: var(--ls-ink);
+  font-size: 1rem;
+}
+
+.description {
+  flex: 1;
+  margin: 0;
+  color: var(--ls-text);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.cardActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+/* Uploaded templates */
+
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 0.75rem 0;
+}
+
+.row + .row {
+  border-top: 1px solid var(--ls-line);
+}
+
+.kind {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-blue-soft);
+  color: var(--ls-blue);
+  font-size: 1.25rem;
+}
+
+.rowText {
+  display: grid;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.rowName {
+  overflow: hidden;
+  color: var(--ls-ink);
+  font-weight: 700;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowName:hover {
+  text-decoration: underline;
+}
+
+.rowMeta {
+  color: var(--ls-muted);
+  font-size: 0.8125rem;
+}
+
+.rowChips,
+.rowActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* Steps */
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.375rem 0.75rem 0.375rem 0.375rem;
+  border-radius: 999px;
+  background: var(--ls-card);
+  color: var(--ls-muted);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.stepNumber {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--ls-line);
+  color: var(--ls-text);
+  font-size: 0.75rem;
+}
+
+.stepNow {
+  color: var(--ls-purple);
+}
+
+.stepNow .stepNumber {
+  background: var(--ls-purple);
+  color: #fff;
+}
+
+.stepDone .stepNumber {
+  background: var(--ls-green-soft);
+  color: var(--ls-green);
+}
+
+/* Upload */
+
+.drop {
+  display: grid;
+  gap: 0.375rem;
+  justify-items: center;
+  padding: 2rem 1rem;
+  border: 2px dashed var(--ls-line-strong);
+  border-radius: var(--ls-radius);
+  background: var(--ls-purple-wash);
+  color: var(--ls-text);
+  text-align: center;
+  cursor: pointer;
+}
+
+.drop:hover,
+.drop:focus-within {
+  border-color: var(--ls-purple);
+}
+
+.drop svg {
+  width: 2.25rem;
+  height: 2.25rem;
+  color: var(--ls-purple);
+}
+
+.drop span {
+  color: var(--ls-muted);
+  font-size: 0.875rem;
+}
+
+.reading {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 1.5rem 1rem;
+  border-radius: var(--ls-radius);
+  background: var(--ls-purple-wash);
+}
+
+.reading p {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  color: var(--ls-text);
+  font-size: 0.875rem;
+}
+
+.points {
+  display: grid;
+  gap: 0.375rem;
+  margin: 1rem 0 0;
+  padding-left: 1.25rem;
+  color: var(--ls-text);
+  font-size: 0.875rem;
+}
+
+/* Review */
+
+.summary {
+  margin: 0 0 0.5rem;
+  color: var(--ls-text);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.counts {
+  margin: 0 0 1rem;
+  color: var(--ls-muted);
+  font-size: 0.875rem;
+}
+
+.counts strong {
+  color: var(--ls-ink);
+}
+
+.toggle {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  color: var(--ls-text);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--ls-purple);
+}
+
+.slots {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  gap: 1rem;
+  padding: 0.875rem 0;
+}
+
+.slot + .slot {
+  border-top: 1px solid var(--ls-line);
+}
+
+.slotFixed {
+  opacity: 0.75;
+}
+
+.slotText {
+  display: grid;
+  gap: 0.25rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.slotWhere {
+  color: var(--ls-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.slotOriginal {
+  color: var(--ls-ink);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.slotEmpty {
+  color: var(--ls-muted);
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+.check {
+  justify-self: start;
+}
+
+.slotControls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 0.5rem;
+  align-content: start;
+}
+
+.control {
+  display: grid;
+  gap: 0.25rem;
+  color: var(--ls-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.control select {
+  color: var(--ls-ink);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+}
+
+.footerSpacer {
+  flex: 1;
+}
+
+/* Sample */
+
+.sampleBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: end;
+  margin-bottom: 1rem;
+}
+
+.samplePick {
+  flex: 1;
+  min-width: 14rem;
+  margin: 0;
+}
+
+.issues {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.compare {
+  margin-top: 1rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius-sm);
+  overflow: hidden;
+}
+
+.compareHead,
+.compareRow {
+  display: grid;
+  grid-template-columns: minmax(8rem, 0.7fr) minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: 0.75rem;
+  padding: 0.625rem 0.875rem;
+}
+
+.compareHead {
+  background: var(--ls-purple-wash);
+  color: var(--ls-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.compareRow {
+  border-top: 1px solid var(--ls-line);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.comparePart {
+  color: var(--ls-ink);
+  font-weight: 700;
+}
+
+.comparePart small {
+  color: var(--ls-muted);
+  font-weight: 500;
+}
+
+.compareOld {
+  color: var(--ls-muted);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+.compareNew {
+  display: grid;
+  gap: 0.375rem;
+  align-content: start;
+  color: var(--ls-ink);
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+
+/* Save */
+
+.options {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 760px) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .rowChips,
+  .rowActions {
+    grid-column: 2;
+    justify-content: flex-start;
+  }
+
+  .slot {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .compareHead {
+    display: none;
+  }
+
+  .compareRow {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+}
+
+/* Example plan (#1262) */
+.example {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.exampleName {
+  display: grid;
+  gap: 0.125rem;
+  margin: 0;
+  color: var(--ls-ink);
+}
+
+.exampleName span {
+  color: var(--ls-muted);
+  font-size: 0.8125rem;
+}
+
+.exampleText {
+  max-height: 12rem;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-page);
+  color: var(--ls-text);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+/* --- four sections (#1267) ----------------------------------------------------------------- */
+
+.cardHint {
+  margin: -0.25rem 0 0.875rem;
+  color: var(--ls-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.inlineLink {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ls-purple);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.subGroup {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--ls-line);
+}
+
+.subTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  margin: 0 0 0.5rem;
+  color: var(--ls-ink);
+  font-size: 0.95rem;
+}
+
+/* A SOL template's columns: what fills each, and which stay empty. */
+.columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.375rem;
+}
+
+.column {
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--ls-purple-wash);
+  color: var(--ls-purple);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.columnEmpty {
+  background: var(--ls-page);
+  color: var(--ls-muted);
+  font-weight: 500;
+}

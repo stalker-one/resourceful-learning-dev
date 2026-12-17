@@ -1,0 +1,83 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.15rem;
+}
+
+.head svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+  color: #6d28d9;
+}
+
+.head h2 {
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #1f1833;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.item,
+.itemOpen {
+  border: 1px solid #ddd0f5;
+  border-radius: 1.15rem;
+  background: linear-gradient(180deg, #f7f2ff 0%, #fff 46%);
+  box-shadow: 0 8px 20px rgb(43 16 72 / 4%);
+}
+
+.itemOpen {
+  border-color: #c4b0eb;
+  background: linear-gradient(180deg, #efe6ff 0%, #fff 50%);
+}
+
+.toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  width: 100%;
+  margin: 0;
+  padding: 0.95rem 1.05rem;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: #1f1833;
+  text-align: left;
+  cursor: pointer;
+}
+
+.toggle svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: 0 0 auto;
+  color: #8a7aa8;
+  transition: transform 0.16s ease;
+}
+
+.itemOpen .toggle svg {
+  transform: rotate(180deg);
+}
+
+.answer {
+  margin: 0;
+  padding: 0 1.05rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: #5c5472;
+}

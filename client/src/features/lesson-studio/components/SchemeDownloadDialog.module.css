@@ -1,0 +1,42 @@
+/* #1267: download a scheme of learning as Word. */
+.choices {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 0.25rem;
+  color: var(--ls-ink);
+  font-weight: 700;
+}
+
+.choice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.625rem;
+  align-items: start;
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius-sm);
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--ls-purple);
+  background: var(--ls-purple-wash);
+}
+
+.choice input {
+  margin-top: 0.2rem;
+}
+
+.hint {
+  display: block;
+  margin: 0;
+  color: var(--ls-muted);
+  font-size: 0.8rem;
+  line-height: 1.45;
+}

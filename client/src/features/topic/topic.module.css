@@ -1,0 +1,20 @@
+@keyframes bounce-slow {
+  0%, 100% { transform: translateY(-10%); }
+  50% { transform: translateY(0); }
+}
+:global(.animate-bounce-slow) {
+  animation: bounce-slow 4s infinite ease-in-out;
+}
+:global(.custom-scrollbar-h)::-webkit-scrollbar {
+  height: 4px;
+}
+:global(.custom-scrollbar-h)::-webkit-scrollbar-track {
+  background: transparent;
+}
+:global(.custom-scrollbar-h)::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.15);
+  border-radius: 9999px;
+}
+:global(.custom-scrollbar-h)::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.25);
+}

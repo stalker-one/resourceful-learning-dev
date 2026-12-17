@@ -1,0 +1,14 @@
+{
+  "kind": "json",
+  "model": "gemini-2.5-flash",
+  "usage": {"input_tokens": 412, "output_tokens": 96, "thinking_tokens": 40},
+  "latency_ms": 1830,
+  "value": {
+    "title": "Fractions of amounts",
+    "questions": [
+      {"prompt": "Find 3/4 of 24", "answer": "18", "marks": 1},
+      {"prompt": "Find 2/5 of 45", "answer": "18", "marks": 1},
+      {"prompt": "Find 5/8 of 64", "answer": "40", "marks": 1}
+    ]
+  }
+}

@@ -1,0 +1,262 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr);
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.what {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.whatArt {
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-height: 9rem;
+  border-radius: 0.9rem;
+  font-size: 1.4rem;
+}
+
+.ideas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.4rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.idea {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 0.75rem;
+  border: 1px solid #ebe5f4;
+  border-radius: 0.95rem;
+  background: #fbf9fe;
+}
+
+.ideaTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #2e1a5c;
+}
+
+.ideaNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  color: #fff;
+  background: #6d3fd0;
+}
+
+.ideaText {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: #3d3456;
+}
+
+.ideaArt {
+  overflow: hidden;
+  margin-top: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 0.7rem;
+  font-size: 1.1rem;
+}
+
+.ideaArrow {
+  position: absolute;
+  top: 45%;
+  right: -1.2rem;
+  font-size: 1rem;
+  color: #6d3fd0;
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.9rem;
+  background: #f4effc;
+}
+
+.questionLabel {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #2e1a5c;
+}
+
+.questionLabel svg {
+  font-size: 1.3rem;
+  color: #6d3fd0;
+}
+
+.questionText {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 1px solid #d9cdf2;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.92rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: #2a2140;
+}
+
+.links {
+  display: grid;
+  grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.linkList {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  height: 100%;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #e3dcef;
+  border-radius: 0.9rem;
+  color: #2a2140;
+  text-decoration: none;
+  background: #faf8fd;
+}
+
+a.link:hover {
+  background: #f1ebfb;
+}
+
+.link:focus-visible {
+  outline: 2px solid #6d3fd0;
+  outline-offset: 2px;
+}
+
+.linkOff {
+  opacity: 0.75;
+}
+
+.linkIcon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 1.3rem;
+  color: #5b2d9e;
+}
+
+.linkText {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.linkTitle {
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.linkDetail {
+  font-size: 0.68rem;
+  color: #6b6380;
+}
+
+.soon {
+  flex: 0 0 auto;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #6b6380;
+  background: #ece8f3;
+}
+
+@container themes (width < 64rem) {
+  .links {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@container themes (width < 60rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .whatArt {
+    min-height: 0;
+    aspect-ratio: 16 / 6;
+  }
+}
+
+@container themes (width < 46rem) {
+  .linkList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container themes (width <= 40rem) {
+  .ideas {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .ideaArrow {
+    display: none;
+  }
+
+  .ideaArt {
+    aspect-ratio: 16 / 6;
+  }
+
+  .question {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+  }
+
+  .questionText {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@container themes (width <= 26rem) {
+  .linkList {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,287 @@
+.editor {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+  /* The card sets the height. One bounded row, so the columns below scroll inside the card
+     instead of growing past it and pushing the step controls out of reach (#260). */
+  grid-template-rows: minmax(0, 1fr);
+  min-height: 0;
+}
+
+@media (min-width: 60rem) {
+  .editor {
+    /* Palette then arrangement, as the design has them side by side. */
+    grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.25fr);
+  }
+}
+
+/* Each pane scrolls itself, so a palette of twelve blocks can be reached and a long block's
+   settings do not push the layout off the bottom of the card (#245). */
+.palette,
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  /* Room for the scrollbar so it never sits on top of the + buttons. */
+  padding-right: 0.25rem;
+}
+
+/* Stacked on a narrow screen the card is not bounded either, so neither is this: it grows and the
+   page scrolls, which is the only thing that works on a phone. */
+@media (max-width: 68rem) {
+  .editor {
+    grid-template-rows: none;
+  }
+
+  .palette,
+  .layout {
+    overflow: visible;
+  }
+}
+
+.heading {
+  margin: 0 0 0.15rem;
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+.hint {
+  margin: 0 0 0.6rem;
+  color: var(--color-ink-muted);
+  font-size: var(--text-small);
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.6rem;
+}
+
+.tab {
+  padding: 0.25rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+.tabOn {
+  border-color: transparent;
+  background: var(--color-primary, #2f6bb3);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.paletteList,
+.placed {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.paletteItem {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.6rem;
+  background: var(--color-surface);
+  text-align: left;
+  cursor: pointer;
+}
+
+.paletteItem:hover {
+  border-color: var(--color-primary, #2f6bb3);
+  background: var(--color-surface-muted);
+}
+
+.paletteText {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.paletteWhat {
+  color: var(--color-ink-muted);
+  font-size: var(--text-small);
+}
+
+/* How many of this block are already on the sheet; a block may be placed more than once (#264). */
+.count {
+  flex: 0 0 auto;
+  min-width: 1.25rem;
+  padding: 0 0.3rem;
+  border-radius: 999px;
+  background: var(--color-surface-muted);
+  color: var(--color-ink-muted);
+  font-size: var(--text-small);
+  font-weight: 700;
+  text-align: center;
+}
+
+.empty {
+  padding: 0.6rem;
+  color: var(--color-ink-muted);
+  font-size: var(--text-small);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.45rem 0.55rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.6rem;
+  background: var(--color-surface);
+}
+
+/* A hidden block stays in the list so it can be brought back, but it should not look active. */
+.hidden {
+  opacity: 0.6;
+}
+
+.rowOn {
+  border-color: var(--color-primary, #2f6bb3);
+  box-shadow: inset 0 0 0 1px var(--color-primary, #2f6bb3);
+}
+
+.rank {
+  flex: 0 0 auto;
+  width: 1.4rem;
+  height: 1.4rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-primary, #2f6bb3);
+  color: #ffffff;
+  font-size: var(--text-small);
+  font-weight: 700;
+}
+
+/* The block's name is the way into its settings, so the whole strip is the target. */
+.rowOpen {
+  flex: 1 1 8rem;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.25rem 0.35rem;
+  border: 0;
+  border-radius: 0.45rem;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rowOpen:hover { background: var(--color-surface-muted); }
+.rowOpen:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 1px; }
+
+.rowText {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rowTitle {
+  font-size: var(--text-body-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowWhat {
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hiddenMark { color: var(--color-ink-muted); }
+
+.rowActions {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 0.05rem;
+}
+
+
+/* --- a block is recognisable by its colour, not just its name (#245) ------------------------- */
+
+/* The strip down the left of a row, and the dot in the palette: the group's colour. The three
+   groups match the palette tabs, so "that orange one" is a Support block wherever you see it. */
+/* The block's face: its icon on a tint of its group's colour, as the design has it. */
+.icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.5rem;
+  background: color-mix(in srgb, var(--block-tone, #2f6bb3) 14%, #ffffff);
+  color: var(--block-tone, #2f6bb3);
+  font-size: 1rem;
+}
+
+/* Drag to reorder, as the design asks; the arrows do the same for the keyboard. */
+.grip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  color: var(--color-ink-muted);
+  font-size: 1.05rem;
+  cursor: grab;
+}
+
+.row { cursor: grab; }
+.row:active { cursor: grabbing; }
+
+.dragging {
+  opacity: 0.45;
+  border-style: dashed;
+}
+
+.row {
+  border-left: 4px solid var(--block-tone, var(--color-border));
+}
+
+.rank {
+  background: var(--block-tone, var(--color-primary));
+}
+
+.paletteItem {
+  border-left: 4px solid var(--block-tone, var(--color-border));
+}
+
+.paletteItem:hover {
+  border-color: var(--color-border);
+  border-left-color: var(--block-tone, var(--color-primary));
+  background: var(--color-surface-muted);
+}
+
+.tone-questions { --block-tone: #2f6bb3; }
+.tone-support { --block-tone: #e8590c; }
+.tone-fun { --block-tone: #2f9e44; }
+
+
+/* Anything that rides with the layout column, below the blocks (#245). */
+.extra {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}

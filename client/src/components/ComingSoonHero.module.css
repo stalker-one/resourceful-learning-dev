@@ -1,0 +1,52 @@
+.section {
+  min-height: 60vh;
+  padding: 7rem 1.5rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-surface, #fff);
+}
+
+.inner {
+  width: 100%;
+  max-width: 56rem;
+  text-align: center;
+}
+
+.banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.25rem;
+  box-shadow:
+    0 24px 48px color-mix(in srgb, var(--color-ink, #1e293b) 8%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--color-ink, #1e293b) 6%, transparent);
+}
+
+.description {
+  margin: 1.25rem auto 0;
+  max-width: 32rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: color-mix(in srgb, var(--color-ink, #1e293b) 70%, transparent);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.compact {
+  min-height: auto;
+  padding: 0;
+  background: transparent;
+}
+
+.compact .banner {
+  border-radius: 1rem;
+  box-shadow: none;
+}

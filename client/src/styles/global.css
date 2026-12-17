@@ -1,0 +1,380 @@
+@import '../ui/tokens.css';
+@import './fonts.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Sideways overflow is clipped, not hidden: `hidden` makes the element a scroll container, and a
+   scroll container that never scrolls pins every `position: sticky` descendant in place (#929).
+   `hidden` stays first as the fallback for browsers without `clip` (Safari < 16). */
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-milk text-ink font-sans font-normal antialiased;
+    overflow-x: hidden;
+    overflow-x: clip;
+  }
+  /* Phone screens were clipping lines: a grid or flex child sized itself to its
+     text, then the page cut the overflow off. Let every line wrap instead. */
+  @media (max-width: 767px) {
+    #main {
+      overflow-wrap: break-word;
+    }
+    #main :where(.grid > *, .flex > *) {
+      min-width: 0;
+    }
+    #main :where(.truncate, .whitespace-nowrap) {
+      white-space: normal;
+      overflow: visible;
+      text-overflow: clip;
+    }
+    #main :where(img, video, canvas) {
+      max-width: 100%;
+    }
+    #main :where(table) {
+      display: block;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply relative overflow-hidden bg-primary text-on-primary font-normal px-6 py-3 rounded-md
+    shadow-glow transition-all duration-base ease-standard
+    inline-flex items-center justify-center border border-transparent
+    hover:shadow-glow-strong hover:-translate-y-0.5
+    active:translate-y-px;
+  }
+
+  .btn-primary::before {
+    @apply content-[''] absolute top-0 -left-full w-full h-full
+    bg-gradient-to-r from-transparent via-on-primary/30 to-transparent opacity-70
+    transition-all duration-slow ease-standard z-base;
+  }
+
+  .btn-primary:hover::before {
+    @apply left-full;
+  }
+
+  .btn-primary > * {
+    @apply relative z-raised;
+  }
+
+  .btn-secondary {
+    @apply relative overflow-hidden bg-transparent text-on-primary font-normal px-6 py-3 rounded-md
+    border border-primary/40 transition-all duration-base ease-standard
+    inline-flex items-center justify-center backdrop-blur-sm
+    hover:border-primary hover:bg-primary/10 hover:shadow-glow
+    active:bg-primary/20;
+  }
+
+  .btn-secondary::after {
+    @apply content-[''] absolute bottom-0 left-0 w-0 h-0.5
+    bg-primary transition-all duration-base ease-out;
+  }
+
+  .btn-secondary:hover::after {
+    @apply w-full;
+  }
+
+  .btn-ghost {
+    @apply relative overflow-hidden bg-transparent text-on-primary font-normal px-6 py-3 rounded-md
+    border-2 border-dashed border-on-primary/20 transition-all duration-base
+    inline-flex items-center justify-center
+    hover:border-solid hover:border-on-primary/40 hover:bg-on-primary/5
+    active:bg-on-primary/10;
+  }
+
+  .btn-ghost:hover {
+    @apply shadow-glow;
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl font-bold text-ink mb-6;
+  }
+
+  .section-subtitle {
+    @apply text-ink/70 text-lg mb-8;
+  }
+
+  .card {
+    @apply bg-surface rounded-lg p-6 hover:shadow-card-hover border border-ink/10 transition-shadow duration-base;
+    box-shadow: var(--shadow-card);
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    background-image: var(--gradient-brand);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+  }
+}
+
+.app { min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; overflow-x: clip; }
+.main-content { padding-top: var(--size-nav); flex: 1; }
+#root { overflow-x: hidden; overflow-x: clip; }
+
+/* Homepage hero (#348) — desktop fills the viewport; mobile grows with the copy. */
+.hero-screen {
+  width: 100%;
+  margin-top: var(--size-nav);
+  height: calc(100svh - var(--size-nav));
+  min-height: calc(100svh - var(--size-nav));
+  max-height: calc(100svh - var(--size-nav));
+}
+
+@media (max-width: 1023px) {
+  .hero-screen {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    align-items: flex-start;
+  }
+}
+
+/*
+ * The artwork / video. Desktop: full-bleed background under the copy (#391).
+ * Mobile: small top-right portrait — a full-bleed cover made the copy unreadable (#348).
+ */
+.hero-media {
+  position: absolute;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--color-hero-night);
+}
+
+@media (min-width: 1024px) {
+  .hero-media {
+    inset: 0;
+  }
+}
+
+@media (max-width: 1023px) {
+  .hero-media {
+    top: 0;
+    right: 0;
+    width: min(15.75rem, 54vw);
+    height: 13rem;
+  }
+
+  .hero-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to left, transparent 38%, var(--color-hero-night) 96%),
+      linear-gradient(to bottom, transparent 42%, var(--color-hero-night) 100%);
+  }
+}
+
+.hero-media-frame {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  transform: none;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+@media (max-width: 1023px) {
+  .hero-media-frame {
+    object-position: 80% 8%;
+  }
+}
+
+@media (min-width: 1024px) {
+  .hero-media-frame {
+    /* Bias slightly right so the boy and city stay in the open film, not under the wash. */
+    object-position: 58% center;
+  }
+}
+
+/* Headline sits beside the mobile portrait, not under it. */
+@media (max-width: 1023px) {
+  /* The hero copy sits on moving film, so each line carries its own shadow. One class rather
+   than an arbitrary rgba on every element, and it is mixed from the hero's own night. */
+.hero-copy-shadow {
+  text-shadow: 0 2px 14px color-mix(in srgb, var(--color-hero-night) 55%, transparent);
+}
+
+.hero-copy-shadow-lg {
+  text-shadow: 0 4px 24px color-mix(in srgb, var(--color-hero-night) 55%, transparent);
+}
+
+.hero-copy-lead {
+    max-width: calc(100% - min(14.5rem, 50vw) + 1.25rem);
+  }
+}
+
+.hero-cards-stack {
+  overflow: visible;
+}
+
+/* Laptops / smaller desktops only — large screens keep original card size */
+@media (min-width: 1024px) and (max-width: 1535px) {
+  .hero-cards-stack {
+    max-width: 16.75rem;
+    gap: 0.55rem;
+  }
+
+  .hero-card-link {
+    min-height: 5.25rem !important;
+    padding: 0.7rem 0.95rem !important;
+  }
+
+  .hero-card-link .hero-card-icon {
+    font-size: 1.7rem !important;
+  }
+
+  .hero-card-link .hero-card-title {
+    font-size: 0.9rem !important;
+  }
+
+  .hero-card-link .hero-card-desc {
+    font-size: 0.7rem !important;
+    line-height: 1.3;
+  }
+}
+
+.hero-headline-gradient {
+  -webkit-text-fill-color: transparent;
+  letter-spacing: 0.02em;
+  padding-right: 0.04em;
+}
+
+/* Desktop: soft scrim over the full-bleed film so the headline stays readable. */
+.hero-copy-wash {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-hero-night) 88%, transparent) 0%,
+      color-mix(in srgb, var(--color-hero-night) 72%, transparent) 22%,
+      color-mix(in srgb, var(--color-hero-night) 40%, transparent) 42%,
+      color-mix(in srgb, var(--color-hero-night) 12%, transparent) 62%,
+      transparent 78%
+    );
+}
+
+@media (max-width: 1023px) {
+  .hero-copy-wash,
+  .hero-text-scrim {
+    display: none;
+  }
+}
+
+.hero-text-scrim {
+  pointer-events: none;
+  position: absolute;
+  inset: -1.5rem -2.25rem -2.25rem -2.5rem;
+  border-radius: 2.5rem;
+  background: radial-gradient(
+    ellipse at 16% 38%,
+    color-mix(in srgb, var(--color-hero-night) 55%, transparent) 0%,
+    color-mix(in srgb, var(--color-hero-night) 22%, transparent) 48%,
+    transparent 74%
+  );
+  filter: blur(20px);
+}
+
+/* ============================================================
+   Playful marketing decorations (kid-friendly adventure theme)
+   ============================================================ */
+@keyframes rl-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-16px) rotate(6deg); }
+}
+@keyframes rl-float-slow {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  50% { transform: translateY(-22px) translateX(10px); }
+}
+@keyframes rl-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes rl-blob {
+  0%, 100% { border-radius: 42% 58% 63% 37% / 42% 45% 55% 58%; }
+  50% { border-radius: 58% 42% 40% 60% / 55% 58% 42% 45%; }
+}
+@keyframes rl-rise {
+  0% { opacity: 0; transform: translateY(24px) scale(0.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes rl-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.rl-float { animation: rl-float 6s var(--ease-standard) infinite; }
+.rl-float-slow { animation: rl-float-slow 9s var(--ease-standard) infinite; }
+.rl-twinkle { animation: rl-twinkle 3.2s var(--ease-standard) infinite; }
+.rl-blob { animation: rl-blob 12s var(--ease-standard) infinite; }
+
+.rl-glass {
+  background: var(--color-glass-dark);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid color-mix(in srgb, var(--color-on-primary) 14%, transparent);
+  box-shadow: var(--shadow-glass), inset 0 1px 0 color-mix(in srgb, var(--color-on-primary) 10%, transparent);
+}
+
+.rl-glass-light {
+  background: var(--color-glass);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid color-mix(in srgb, var(--color-surface) 90%, transparent);
+  box-shadow: var(--shadow-glass), inset 0 1px 0 var(--color-surface);
+}
+
+/* Keyboard focus is always visible; components may refine the ring but never remove it. */
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-float, .rl-float-slow, .rl-twinkle, .rl-blob { animation: none; }
+}
+
+/*
+ * The six tones a subject can wear (#320).
+ *
+ * Each tool used to carry its own copy of this mapping, so "green" meant one thing in the
+ * Roulette and had to be re-declared to mean it in Test Me. One declaration here, and anything
+ * with `data-tone` picks up `--tone-colour` — a tinted icon, a chosen card's border, a chip.
+ */
+[data-tone='blue'] { --tone-colour: var(--color-primary); }
+[data-tone='green'] { --tone-colour: var(--color-success); }
+[data-tone='amber'] { --tone-colour: var(--color-warn); }
+[data-tone='violet'] { --tone-colour: var(--color-violet); }
+[data-tone='rose'] { --tone-colour: var(--color-danger); }
+[data-tone='teal'] { --tone-colour: var(--color-teal); }

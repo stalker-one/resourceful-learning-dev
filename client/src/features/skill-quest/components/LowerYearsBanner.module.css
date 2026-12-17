@@ -1,0 +1,182 @@
+/* Cartoon learners strip above Skill Quest for EYFS–KS3 (#379). */
+
+.band {
+  width: min(100% - 2rem, 1360px);
+  margin: 0 auto 0.35rem;
+}
+
+.banner {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-banner-sky);
+}
+
+.hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.inner {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  width: min(64%, 36rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/*
+ * Busy KS2 adventure / KS3 classroom art — soft local wash on the copy only so the
+ * centred title stays readable (#403, #434). Full-bleed film underneath stays clear.
+ */
+.ks2 .copy,
+.ks3 .copy {
+  width: min(70%, 38rem);
+  padding: 0.85rem 1.1rem;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  box-shadow: 0 0.35rem 1.25rem rgb(15 23 42 / 8%);
+}
+
+.eyebrow {
+  margin: 0 0 0.2rem;
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.45rem, 1rem + 1.8vw, 2.55rem);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--color-ink);
+}
+
+.learn { color: var(--color-primary); }
+.practise { color: var(--color-warn); }
+.achieve { color: var(--color-success); }
+
+.subtitle {
+  margin: 0.4rem 0 0;
+  max-width: 36rem;
+  font-size: clamp(0.72rem, 0.62rem + 0.4vw, 0.95rem);
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-ink);
+}
+
+.features {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.65rem 1.4rem;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feature {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  min-width: 7rem;
+  text-align: left;
+}
+
+.featureIcon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  color: var(--color-primary);
+  font-size: 1.15rem;
+  margin-top: 0.05rem;
+}
+
+.feature strong {
+  display: block;
+  font-size: var(--text-caption);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.feature span span {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+.sign {
+  position: absolute;
+  left: 4.6%;
+  top: 30%;
+  width: 9.2%;
+  margin: 0;
+  font-family: var(--font-accent);
+  font-size: clamp(0.72rem, 0.45rem + 0.85vw, 1.15rem);
+  font-weight: 700;
+  line-height: 1.12;
+  color: var(--color-ink);
+  text-align: center;
+  transform: rotate(-7deg);
+  pointer-events: none;
+}
+
+.posts {
+  position: absolute;
+  right: 2.8%;
+  top: 29%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.55vw;
+  width: 9.4%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: none;
+}
+
+.posts li {
+  font-size: clamp(0.62rem, 0.4rem + 0.65vw, 0.92rem);
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--color-on-primary);
+  text-align: center;
+  text-shadow: 0 1px 0 rgb(15 23 42 / 15%);
+}
+
+.maths { transform: rotate(-6deg); }
+.english { transform: rotate(3deg); }
+.science { transform: rotate(-4deg); }
+
+@media (max-width: 56rem) {
+  .sign,
+  .posts { display: none; }
+  .copy { width: min(88%, 36rem); }
+  .ks2 .copy,
+  .ks3 .copy { width: min(92%, 36rem); padding: 0.65rem 0.85rem; }
+  .features { gap: 0.45rem 0.9rem; }
+}
+
+@media (max-width: 40rem) {
+  .subtitle { display: none; }
+  .features { display: none; }
+}

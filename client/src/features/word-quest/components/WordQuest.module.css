@@ -1,0 +1,254 @@
+.page {
+  margin: 0 auto;
+  max-width: 42rem;
+}
+
+.sky,
+.arena {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--color-surface) 18%, transparent) 0 0.12rem, transparent 0.18rem),
+    radial-gradient(circle at 78% 22%, color-mix(in srgb, var(--color-surface) 22%, transparent) 0 0.08rem, transparent 0.14rem),
+    radial-gradient(circle at 62% 8%, color-mix(in srgb, var(--color-surface) 16%, transparent) 0 0.1rem, transparent 0.16rem),
+    radial-gradient(ellipse 40% 28% at 80% 88%, color-mix(in srgb, var(--color-violet) 35%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 36% at 8% 92%, color-mix(in srgb, var(--color-primary) 40%, transparent), transparent 70%),
+    linear-gradient(165deg, color-mix(in srgb, var(--color-violet) 35%, var(--color-ink)) 0%, var(--color-primary) 48%, var(--color-violet) 100%);
+}
+
+/* Full-bleed night sky: setup under the learner shell, the game board under the focused shell. */
+.sky,
+.arena {
+  min-height: 100dvh;
+  padding: calc(var(--site-nav-height) + 1.5rem) var(--space-page) 3rem;
+  color: var(--color-surface);
+}
+.arenaInner {
+  margin: 0 auto;
+  max-width: 42rem;
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+  color: var(--color-ink);
+}
+
+.sky .title,
+.arena .title {
+  color: var(--color-surface);
+}
+
+.kicker {
+  margin: 0.35rem 0 1.25rem;
+  color: var(--color-ink-muted);
+  font-size: 1.05rem;
+}
+
+.sky .kicker,
+.sky .legend {
+  color: color-mix(in srgb, var(--color-surface) 88%, transparent);
+}
+
+.legend {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+}
+
+.step {
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin: 0 0 0.35rem;
+}
+
+.chip,
+.key,
+.primary,
+.secondary,
+.hint {
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.95rem;
+  font-size: 0.9rem;
+}
+
+.chip,
+.secondary,
+.key {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.chipOn {
+  border-color: var(--color-primary);
+  background: var(--color-blue-50);
+}
+
+.primary,
+.hint {
+  border: 0;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-violet));
+  color: var(--color-surface);
+}
+
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.badge,
+.context {
+  border-radius: 999px;
+  padding: 0.28rem 0.7rem;
+  font-size: 0.8rem;
+  background: color-mix(in srgb, var(--color-surface) 16%, transparent);
+}
+
+.progress {
+  font-weight: 700;
+}
+
+.clue {
+  margin: 0.5rem 0 1.25rem;
+  font-size: 1.15rem;
+  text-align: center;
+}
+
+.tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 3.5rem;
+  margin: 0 0 1.5rem;
+}
+
+.tile {
+  width: 2.2rem;
+  height: 2.8rem;
+  border-radius: 0.45rem;
+  display: grid;
+  place-items: center;
+  font-size: 1.25rem;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+  color: var(--color-ink);
+}
+
+.tileBlank {
+  background: color-mix(in srgb, var(--color-surface) 18%, transparent);
+  color: transparent;
+}
+
+.keyboard {
+  display: grid;
+  grid-template-columns: repeat(13, minmax(0, 1fr));
+  gap: 0.35rem;
+  max-width: 42rem;
+  margin: 0 auto 1.25rem;
+}
+
+.key {
+  padding: 0.55rem 0;
+}
+
+.keyOn {
+  background: color-mix(in srgb, var(--color-success) 14%, transparent);
+  border-color: var(--color-success);
+  color: var(--color-success);
+}
+
+.keyMiss {
+  background: color-mix(in srgb, var(--color-ink) 28%, transparent);
+  border-color: transparent;
+  color: color-mix(in srgb, var(--color-surface) 55%, transparent);
+}
+
+.core {
+  margin: 0 0 1rem;
+}
+
+.pips {
+  display: flex;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+.pip {
+  width: 1.1rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-surface) 22%, transparent);
+}
+
+.pipOn {
+  background: var(--color-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.banner,
+.summary {
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-surface) 95%, transparent);
+  color: var(--color-ink);
+  padding: 1rem 1.1rem;
+  margin: 1rem auto;
+  max-width: 36rem;
+}
+
+.status {
+  min-height: 1.4rem;
+  text-align: center;
+  margin: 0 0 0.75rem;
+}
+
+.error {
+  color: color-mix(in srgb, var(--color-danger) 35%, var(--color-surface));
+}
+
+.page .error {
+  color: var(--color-danger);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 640px) {
+  .keyboard {
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile {
+    transition: none;
+  }
+}

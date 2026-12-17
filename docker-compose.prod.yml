@@ -1,0 +1,66 @@
+# Production overrides: images built on the host, restart policies, resource limits, and the
+# client published on loopback only — the host nginx reverse proxy (infra/nginx/) is the public
+# face and owns TLS. Nothing else is reachable from outside the compose network.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build
+#
+# `make prod-up` wraps that. Never selected by .env: production is always a deliberate command.
+
+x-restart: &restart
+  restart: unless-stopped
+
+services:
+  postgres:
+    <<: *restart
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+
+  redis:
+    <<: *restart
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
+  engine:
+    <<: *restart
+    environment:
+      ENGINE_ENV: production
+    deploy:
+      resources:
+        limits:
+          memory: 1g
+          cpus: "1.0"
+
+  server:
+    <<: *restart
+    build:
+      target: prod
+    environment:
+      NODE_ENV: production
+      CLIENT_URI: ${CLIENT_URI:?public origin, e.g. https://learning.example.co.uk}
+    deploy:
+      resources:
+        limits:
+          memory: 768m
+          cpus: "1.0"
+
+  client:
+    <<: *restart
+    build:
+      target: prod
+      # `VITE_*` values are baked in at build time, and a Docker build cannot see the host's
+      # `.env` on its own — without this line the measurement id in `.env` is simply absent from
+      # the bundle, however many times the image is rebuilt (#702).
+      args:
+        VITE_GA_MEASUREMENT_ID: ${VITE_GA_MEASUREMENT_ID:-}
+    # nginx inside the container serves the bundle and proxies /api and /uploads to the server.
+    # Loopback only: the host nginx server block proxies the public hostname here.
+    ports:
+      - "127.0.0.1:${CLIENT_PORT:-8080}:80"
+    deploy:
+      resources:
+        limits:
+          memory: 128m

@@ -1,0 +1,4 @@
+.sm { width: 2.25rem; }
+.md { width: 2.75rem; }
+.lg { width: 3.25rem; }
+.icon { display: inline-flex; font-size: 1.25em; line-height: 1; }

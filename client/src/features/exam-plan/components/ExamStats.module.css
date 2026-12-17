@@ -1,0 +1,101 @@
+/* The progress cards, to the client's design (#1155): pale and outlined, one colour each. */
+.stats { margin-bottom: var(--space-6); }
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.cheer {
+  margin: 0 0 var(--space-4);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.1rem;
+  padding: 1rem 1.25rem;
+  background: var(--wash);
+  border: 1.5px solid var(--edge);
+  border-radius: 0.9rem;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--tone) 8%, transparent);
+  transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard);
+}
+
+.blue { --tone: #1d74d8; --edge: #a9d2f7; --wash: #eff7ff; --chip: #dceeff; --track: #cfe4f8; }
+.violet { --tone: #7c4fd0; --edge: #d3c2f3; --wash: #f6f1ff; --chip: #e9dffb; --track: #dccff5; }
+.green { --tone: #1b8f55; --edge: #b5e0c8; --wash: #effbf4; --chip: #d9f3e4; --track: #c5e8d3; }
+.red { --tone: #d9434f; --edge: #f6c0c4; --wash: #fff3f3; --chip: #ffe0e1; --track: #f8cccf; }
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  font-size: 1.75rem;
+  color: var(--tone);
+  background: var(--chip);
+  border-radius: 0.8rem;
+}
+
+.body {
+  display: grid;
+  flex: 1;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.label { font-size: 0.9rem; font-weight: 600; color: var(--color-ink); overflow-wrap: anywhere; }
+.value { font-size: 1.6rem; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; color: #0f1f4b; }
+
+.bar {
+  height: 0.35rem;
+  margin-top: 0.4rem;
+  overflow: hidden;
+  background: var(--track);
+  border-radius: var(--radius-full);
+}
+
+.bar > span {
+  display: block;
+  width: var(--value);
+  height: 100%;
+  background: var(--tone);
+  border-radius: inherit;
+  transition: width var(--duration-slow) var(--ease-out);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tile:hover { transform: translateY(-3px); box-shadow: 0 10px 22px color-mix(in srgb, var(--tone) 16%, transparent); }
+}
+
+@media (max-width: 75rem) {
+  .tiles { grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+}
+
+@media (max-width: 40rem) {
+  .tiles { gap: var(--space-3); }
+  .tile { gap: 0.6rem; padding: 0.8rem; }
+  .icon { width: 2.4rem; height: 2.4rem; font-size: 1.25rem; align-self: flex-start; }
+  .label { font-size: 0.78rem; }
+  .value { font-size: 1.25rem; }
+}

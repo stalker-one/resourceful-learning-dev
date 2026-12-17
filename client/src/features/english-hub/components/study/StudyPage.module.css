@@ -1,0 +1,27 @@
+/*
+ * Page root for Context, Key Quotations, Essay Plans and Extract Walkthrough (#926). The article
+ * sidebar can collapse, so these pages size from their own width: `@container study`.
+ */
+.root {
+  container: study / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.status {
+  margin: 2rem auto;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

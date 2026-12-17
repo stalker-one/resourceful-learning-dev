@@ -1,0 +1,11 @@
+# Review routing: the developer who does NOT own a directory reviews changes to it.
+# Ownership (who writes the code) is by directory: client/ = @haseeb-io670; server/, engine/, infra = @Aliyan-12.
+# GitHub never requests the PR author, so listing the reviewer here routes every PR to the other track.
+*                       @Aliyan-12 @haseeb-io670
+/client/                @Aliyan-12
+/server/                @haseeb-io670
+/engine/                @haseeb-io670
+/infra/                 @haseeb-io670
+/docker-compose*.yml    @haseeb-io670
+/.github/               @haseeb-io670
+/docs/                  @Aliyan-12 @haseeb-io670

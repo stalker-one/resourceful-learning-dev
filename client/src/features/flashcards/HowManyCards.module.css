@@ -1,0 +1,194 @@
+/*
+ * How many cards (#1008).
+ *
+ * The number is the thing being chosen, so the number is the thing you see: large, first, and
+ * tinted with the tile's own colour the way every other choice on the platform is tinted.
+ */
+
+.root {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+/* Named for assistive technology only: the step heading right above says the same words. */
+.legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.suggestion {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  color: var(--color-primary-strong, var(--color-primary));
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tiles {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+/* Each tile carries its own colour, the way the worksheet form's tiles do. */
+.tile {
+  position: relative;
+  display: grid;
+  gap: 0.2rem;
+  justify-items: center;
+  padding: 1rem 0.75rem 0.9rem;
+  border: 2px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  cursor: pointer;
+  text-align: center;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.tile[data-tone='teal'] {
+  --tile-colour: #0d9488;
+}
+.tile[data-tone='blue'] {
+  --tile-colour: #2563eb;
+}
+.tile[data-tone='violet'] {
+  --tile-colour: #7c3aed;
+}
+
+.tile:hover,
+.tile:focus-visible {
+  border-color: var(--tile-colour);
+}
+
+.tileOn {
+  border-color: var(--tile-colour);
+  background: color-mix(in srgb, var(--tile-colour) 8%, var(--color-surface));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tile-colour) 18%, transparent);
+}
+
+.count {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--tile-colour);
+}
+
+.icon {
+  display: inline-flex;
+  font-size: 1.1rem;
+}
+
+.name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--color-ink);
+}
+
+.minutes {
+  font-size: 0.78rem;
+  color: var(--color-ink-muted);
+}
+
+.flag {
+  margin-top: 0.3rem;
+  padding: 0.12rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--tile-colour) 14%, var(--color-surface));
+  color: var(--tile-colour);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  border-radius: 10px;
+  background: var(--color-surface-muted);
+  color: var(--color-ink-muted);
+  font-size: 0.82rem;
+}
+
+/* Three across is unreadable on a phone; one each, full width, in the order they were listed. */
+@media (max-width: 34rem) {
+  .tiles {
+    grid-template-columns: 1fr;
+  }
+
+  .tile {
+    grid-template-columns: auto 1fr;
+    justify-items: start;
+    align-items: center;
+    column-gap: 0.75rem;
+    padding: 0.8rem 0.9rem;
+    text-align: left;
+  }
+
+  .count {
+    grid-row: 1 / span 2;
+  }
+
+  .flag {
+    grid-column: 2;
+    margin-top: 0.2rem;
+  }
+}
+
+.root:disabled .tile {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/*
+ * The group's name, on the screen (#1055).
+ *
+ * `.legend` above keeps the screen-reader-only treatment for anywhere that still wants it; this
+ * is the visible one. A `legend` is laid out oddly by default inside a flex head, so it is
+ * floated out of that flow with `float: left; width: 100%` — the standard dodge.
+ */
+.legendShown {
+  float: left;
+  width: 100%;
+  padding: 0;
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+}
+
+.legendBlurb {
+  display: block;
+  margin-top: 0.1rem;
+  color: color-mix(in srgb, var(--color-ink) 70%, #ffffff);
+  font-size: 0.85rem;
+  font-weight: 600;
+}

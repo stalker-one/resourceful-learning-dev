@@ -1,0 +1,254 @@
+.stepper {
+  display: flex;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.step {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius-sm);
+  background: #fff;
+  color: var(--ls-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.stepOn {
+  border-color: var(--ls-purple);
+  background: var(--ls-purple-wash);
+  color: var(--ls-purple-strong);
+}
+
+.stepDone {
+  color: var(--ls-ink);
+}
+
+.stepNumber {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--ls-purple-soft);
+  color: var(--ls-purple-strong);
+  font-size: 0.8rem;
+}
+
+.stepOn .stepNumber,
+.stepDone .stepNumber {
+  background: var(--ls-purple);
+  color: #fff;
+}
+
+.gap {
+  margin-bottom: 1rem;
+}
+
+.gapTop {
+  margin-top: 1.25rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1.25rem;
+}
+
+.describe {
+  background: linear-gradient(180deg, var(--ls-purple-wash), #fff 40%);
+}
+
+.lead {
+  margin: 0 0 0.75rem;
+  color: var(--ls-muted);
+  font-size: 0.875rem;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.row input {
+  flex: 1;
+  min-width: 8rem;
+}
+
+.attainment {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.attainmentCard {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--ls-line-strong);
+  border-radius: var(--ls-radius-sm);
+  color: var(--ls-ink);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.attainmentCard:has(input:checked) {
+  border-color: var(--ls-purple);
+  background: var(--ls-purple-wash);
+}
+
+.attainmentCard input {
+  accent-color: var(--ls-purple);
+}
+
+.review {
+  margin-top: 1rem;
+}
+
+.table {
+  width: 100%;
+  margin-top: 0.75rem;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.table caption {
+  padding-bottom: 0.5rem;
+  color: var(--ls-ink);
+  font-weight: 700;
+  text-align: left;
+}
+
+.table th,
+.table td {
+  padding: 0.5rem 0.375rem;
+  border-bottom: 1px solid var(--ls-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table th {
+  color: var(--ls-muted);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+}
+
+.table input[type='checkbox'] {
+  accent-color: var(--ls-purple);
+}
+
+.detail {
+  display: block;
+  color: var(--ls-muted);
+  font-size: 0.8rem;
+}
+
+.quote {
+  color: var(--ls-muted);
+  font-style: italic;
+}
+
+.groups {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0 0 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.groupRow {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr auto;
+  gap: 0.5rem;
+}
+
+.groupTick {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-right: 0.5rem;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.paste {
+  margin-top: 0.75rem;
+  padding: 0.75rem;
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-purple-wash);
+}
+
+.paste summary {
+  color: var(--ls-purple-strong);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.spacer {
+  flex: 1;
+}
+
+@media (max-width: 1023px) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .stepper {
+    flex-direction: column;
+  }
+
+  .step:not(.stepOn) {
+    display: none;
+  }
+
+  .groupRow {
+    grid-template-columns: 1fr auto;
+  }
+
+  .groupRow input:nth-child(2) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+}
+
+/* The AI review table: fixed columns so a long quote wraps inside the card, never past it. */
+.reviewTable {
+  table-layout: fixed;
+}
+
+.reviewTable th:nth-child(1) {
+  width: 2.5rem;
+}
+
+.reviewTable th:nth-child(2) {
+  width: 22%;
+}
+
+.reviewTable td {
+  overflow-wrap: anywhere;
+}

@@ -1,0 +1,176 @@
+{
+  "kind": "json",
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "input_tokens": 520,
+    "output_tokens": 1480,
+    "thinking_tokens": 0
+  },
+  "latency_ms": 9100,
+  "value": {
+    "questions": [
+      {
+        "id": "q1",
+        "type": "short",
+        "stem": "What is the value of the digit 7 in 4,723,005?",
+        "answer": "700,000",
+        "expression": "700000",
+        "marks": 1,
+        "difficulty": "foundation",
+        "explanation": "The 7 sits in the hundred-thousands column, so it is worth 7 x 100,000.",
+        "topicRef": 1001
+      },
+      {
+        "id": "q2",
+        "type": "short",
+        "stem": "Write four hundred and seventy-two thousand, one hundred and six in figures.",
+        "answer": "472,106",
+        "expression": "472106",
+        "marks": 1,
+        "difficulty": "higher",
+        "explanation": "Each word names a column: 472 thousands, then 106.",
+        "topicRef": 1001
+      },
+      {
+        "id": "q3",
+        "type": "short",
+        "stem": "Round 6,349,871 to the nearest million.",
+        "answer": "6,000,000",
+        "expression": "6000000",
+        "marks": 1,
+        "difficulty": "foundation",
+        "explanation": "The hundred-thousands digit is 3, so the millions digit stays the same.",
+        "topicRef": 1001
+      },
+      {
+        "id": "q4",
+        "type": "short",
+        "stem": "A stadium holds 74,500 people and another holds 12,850 more. How many does the second hold?",
+        "answer": "87,350",
+        "expression": "74500+12850",
+        "marks": 1,
+        "difficulty": "higher",
+        "explanation": "Add the difference to the first total.",
+        "topicRef": 1001
+      },
+      {
+        "id": "q5",
+        "type": "short",
+        "stem": "What is 3,681,204 rounded to the nearest thousand?",
+        "answer": "3,681,000",
+        "expression": "3681000",
+        "marks": 1,
+        "difficulty": "foundation",
+        "explanation": "The hundreds digit is 2, so the thousands digit stays the same.",
+        "topicRef": 1001
+      },
+      {
+        "id": "q6",
+        "type": "short",
+        "stem": "Using the digits 9, 7, 5, 3, 1 and 0 once each, what is the largest even number?",
+        "answer": "975,310",
+        "expression": "975310",
+        "marks": 1,
+        "difficulty": "higher",
+        "explanation": "Put the digits in descending order and finish with the only even one.",
+        "topicRef": 1001
+      },
+      {
+        "id": "q7",
+        "type": "short",
+        "stem": "What is the value of the digit 8 in 3,681,204?",
+        "answer": "80,000",
+        "expression": "8*10000",
+        "marks": 1,
+        "difficulty": "foundation",
+        "explanation": "The 8 is in the ten-thousands column.",
+        "topicRef": 1001
+      },
+      {
+        "id": "q8",
+        "type": "mcq",
+        "stem": "Which number is the largest?",
+        "options": [
+          "2,050,000",
+          "2,500,000",
+          "2,005,000",
+          "2,055,000"
+        ],
+        "correctIndex": 1,
+        "answer": "2,500,000",
+        "marks": 1,
+        "difficulty": "higher",
+        "explanation": "Compare the hundred-thousands digits once the millions match.",
+        "topicRef": 1001
+      },
+      {
+        "id": "q9",
+        "type": "mcq",
+        "stem": "In 9,034,127, which digit is in the thousands place?",
+        "options": [
+          "9",
+          "0",
+          "3",
+          "4"
+        ],
+        "correctIndex": 3,
+        "answer": "4",
+        "marks": 1,
+        "difficulty": "foundation",
+        "explanation": "Counting from the right: units, tens, hundreds, thousands.",
+        "topicRef": 1001
+      },
+      {
+        "id": "q10",
+        "type": "mcq",
+        "stem": "Which number rounds to 5,000,000 to the nearest million?",
+        "options": [
+          "4,449,000",
+          "5,501,000",
+          "4,712,000",
+          "3,980,000"
+        ],
+        "correctIndex": 2,
+        "answer": "4,712,000",
+        "marks": 1,
+        "difficulty": "higher",
+        "explanation": "Only 4,712,000 is within half a million of 5,000,000.",
+        "topicRef": 1001
+      },
+      {
+        "id": "q11",
+        "type": "mcq",
+        "stem": "How many thousands are there in 65,000?",
+        "options": [
+          "6",
+          "65",
+          "650",
+          "6,500"
+        ],
+        "correctIndex": 1,
+        "answer": "65",
+        "marks": 1,
+        "difficulty": "foundation",
+        "explanation": "65,000 is 65 lots of 1,000.",
+        "topicRef": 1001
+      },
+      {
+        "id": "q12",
+        "type": "mcq",
+        "stem": "Which shows 3,000,000 + 40,000 + 200 + 7?",
+        "options": [
+          "3,040,207",
+          "3,004,027",
+          "3,400,207",
+          "3,040,027"
+        ],
+        "correctIndex": 0,
+        "answer": "3,040,207",
+        "marks": 1,
+        "difficulty": "higher",
+        "explanation": "Write each part in its own column and add them together.",
+        "topicRef": 1001
+      }
+    ]
+  }
+}

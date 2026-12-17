@@ -1,0 +1,5 @@
+---
+description: Repository workflow rules
+alwaysApply: true
+---
+Follow AGENTS.md and CONTRIBUTING.md. Work from a GitHub issue; branch from dev as feat|fix|chore/<issue#>-<slug>; commit messages are exactly one line `type(scope): summary` with no body, footers, trailers or AI attribution; PRs target dev and include `Closes #N`; features are standalone modules (client/src/features, server/src/modules, engine/app/tools) registered via registries and feature flags; TypeScript for new JS-side code; Tailwind + CSS Modules only; never commit secrets; work only on issues assigned to your developer, in sprint order — never on the other developer's issues.

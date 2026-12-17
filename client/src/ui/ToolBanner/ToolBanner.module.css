@@ -1,0 +1,481 @@
+/*
+ * The band every tool page opens with (#320, #346).
+ *
+ * Before this, each tool drew its own header: the worksheet list had an icon and a button, the
+ * builder had a round back button and a step bar, Test Me had a hero image, the Roulette had a
+ * tinted panel. Same job, four shapes. This is the one shape — the way back, a short stacked
+ * name on the artwork, and the thing you came to do. What the tool is for sits under the
+ * picture, so the art can stay bright.
+ */
+.band {
+  margin-bottom: var(--space-5);
+}
+
+.banner {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: var(--size-tool-banner);
+  padding: var(--space-5) var(--space-6);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--gradient-brand-soft);
+}
+
+/* The way back sits above the title, where every tool now puts it. */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+
+.back:hover { color: var(--color-primary); }
+.back:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+}
+
+.heading {
+  min-width: 0;
+  flex: 1 1 16rem;
+}
+
+/* On a picture a light wash sits behind the words so the books do not show through. */
+.copy {
+  max-width: 19rem;
+}
+
+.eyebrow {
+  margin: 0 0 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+/* Short name on two lines: "Revision" then "Roulette", "My" then "Worksheets". */
+.titleStack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  font-size: clamp(2rem, 1.4rem + 2vw, 3rem);
+  line-height: 1.02;
+}
+
+.titleStack .accent { display: block; }
+
+/* The accent word in a tool's name — "Revision *Roulette*", "Test Me in *5*". */
+.accent { color: var(--color-primary); }
+
+/* Reasons to use the tool, under the artwork. */
+.about {
+  margin-top: var(--space-4);
+}
+
+/* One line about the tool, under the stacked title on the picture. */
+.subtitle {
+  margin: 0.65rem 0 0;
+  max-width: 22rem;
+  font-size: var(--text-body);
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-ink);
+}
+
+/* Whatever the page puts in the middle: a step bar, a wheel, a row of facts. */
+.middle {
+  flex: 1 1 18rem;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+/* The picture, then the action — in that order, which is what the design asks for. */
+.end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin-left: auto;
+}
+
+.art {
+  flex: 0 0 auto;
+  width: clamp(5rem, 11vw, 8.5rem);
+  height: auto;
+  /* Decoration must never be the reason a toolbar wraps onto two lines. */
+  pointer-events: none;
+}
+
+/* The strip of reasons to use the tool. Under the banner with the description (#346). */
+.footer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: var(--space-2) var(--space-4);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*
+ * The tool's own artwork is the banner (#360).
+ *
+ * The JPGs are wide strips with the subject at the top. `cover` on a short box cropped the
+ * head off. The image is laid in at its own aspect ratio (`width: 100%; height: auto`) so the
+ * band grows to show the whole picture; the title and subtitle sit on top of it.
+ */
+.pictured {
+  display: grid;
+  grid-template-columns: 1fr;
+  min-height: 0;
+  padding: 0;
+  gap: 0;
+  background: #fff;
+}
+
+.hero {
+  grid-area: 1 / 1;
+  align-self: start;
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+}
+
+/*
+ * Picture and words share one grid cell rather than the words being absolutely positioned on
+ * top (#970).
+ *
+ * `position: absolute` took the copy out of the flow, so the band was exactly as tall as the
+ * picture and `overflow: hidden` cut off whatever did not fit. On a phone the picture is about
+ * 150px tall and the contents — back chip, title, subtitle, button — closer to 300, so the
+ * action was always the part that disappeared: on Flashcards that is "Make new cards", and a
+ * learner on a phone could not generate a deck at all.
+ *
+ * Stacked in one grid cell they still overlap, but the row grows to whichever is taller, so
+ * nothing is ever clipped at any width.
+ */
+.pictured .inner {
+  grid-area: 1 / 1;
+  z-index: 1;
+  padding: var(--space-5) var(--space-6);
+  /* Back link stays at the top; the title and tip sit in the middle of the picture. */
+  justify-content: flex-start;
+}
+
+.pictured .row {
+  flex: 1 1 auto;
+  align-items: center;
+  min-height: 0;
+}
+
+.pictured .heading {
+  flex: 0 1 auto;
+}
+
+/*
+ * A light left-to-right fade, not a white card. A filled sheet covered the boy's face;
+ * this wash stays on the books and disappears before the character.
+ */
+.pictured .copy {
+  max-width: 19rem;
+  padding: var(--space-2) 2.25rem var(--space-2) var(--space-2);
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--color-surface) 80%, transparent) 0%,
+    color-mix(in srgb, var(--color-surface) 45%, transparent) 62%,
+    transparent 100%
+  );
+}
+
+.pictured .title,
+.pictured .titleStack {
+  font-size: clamp(1.65rem, 1.3rem + 1.2vw, 2.25rem);
+  text-shadow: 0 0 0.85rem color-mix(in srgb, var(--color-surface) 90%, transparent);
+}
+
+.pictured .subtitle {
+  margin-top: 0.45rem;
+  max-width: 18rem;
+  font-size: var(--text-body);
+  font-weight: 600;
+  text-shadow: 0 0 0.85rem color-mix(in srgb, var(--color-surface) 90%, transparent);
+}
+
+/*
+ * Clear left panel for type — no wash (#469). Inset from the left art and the bottom edge
+ * so "Revision / Roulette" sits in the open panel, not clipped (#475).
+ */
+.clearCopy .inner {
+  padding-left: clamp(2.25rem, 5.5vw, 4.5rem);
+  padding-bottom: clamp(2.75rem, 6.5vw, 4.5rem);
+}
+
+.clearCopy .copy {
+  max-width: 30rem;
+  padding: var(--space-2) var(--space-3) var(--space-2) 0;
+  background: none;
+}
+
+.clearCopy .title,
+.clearCopy .titleStack,
+.clearCopy .subtitle {
+  text-shadow: none;
+}
+
+/* Past Papers–scale type on clear banners (#473 / #475). */
+.clearCopy .title,
+.clearCopy .titleStack {
+  font-size: clamp(2.25rem, 1.5rem + 2.4vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.clearCopy .subtitle {
+  margin-top: 0.85rem;
+  max-width: 28rem;
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
+  line-height: 1.4;
+}
+
+/*
+ * A chip, not a glow. The old text-shadow on dark artwork made "Back to Tools & Games"
+ * look smeared (#375). A surface pill stays sharp and still readable on the picture.
+ */
+.pictured .back {
+  align-self: flex-start;
+  width: max-content;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-shadow: none;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 14%);
+}
+
+/*
+ * A panel under the middle slot, for pages that ask for one (#326).
+ *
+ * The builder's step bar is three small words joined by hairlines. Against the brand wash it was
+ * readable; against the tool's own artwork, now that the artwork reads as a picture, it was not.
+ * This gives it a sheet of its own to sit on, frosted enough that the picture still shows through.
+ */
+.middleCard {
+  flex: 0 1 24rem;
+  padding: var(--space-3) var(--space-5);
+  border: 1px solid color-mix(in srgb, var(--color-border) 75%, transparent);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  box-shadow: var(--shadow-card);
+  backdrop-filter: blur(6px);
+}
+
+@media (max-width: 60rem) {
+  .middleCard { flex: 1 1 100%; }
+}
+
+/* --- narrow screens ------------------------------------------------------
+ *
+ * Every responsive rule lives at the foot of the file, after the base ones it overrides.
+ * A media query carries no extra specificity, so a `.pictured .inner` written higher up was
+ * quietly beaten by the `.pictured .inner` written below it and the band never changed shape on
+ * a phone at all (#970). Order is the only thing holding these up; nothing goes above here.
+ */
+
+@media (max-width: 60rem) {
+  .banner { padding: var(--space-4); }
+  .pictured .inner { padding: var(--space-4); }
+  .end { margin-left: 0; width: 100%; justify-content: space-between; }
+  .art { width: 5rem; }
+}
+
+/*
+ * A phone gets the band in three pieces, in reading order: picture, words, then the thing you
+ * came to do — the way the Worksheet Builder puts its CTA under the step card rather than
+ * squeezing it into the header (#970). Nothing sits on the artwork below 48rem: a 19rem
+ * copy panel washed over a screen barely wider than itself is unreadable however light the
+ * wash is, and a small tablet in portrait is no better off than a phone.
+ */
+@media (max-width: 48rem) {
+  .art { display: none; }
+
+  /* A plain banner holds only its words here; 18.5rem of it would be empty. */
+  .banner { min-height: 0; }
+
+  .row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-3);
+  }
+
+  /*
+   * `flex-basis` changes axis with the container. The desktop row sizes its three parts by
+   * width — 16rem of heading, 18rem of middle — and stacking the row turns each of those into a
+   * *height*, so the title sat in a 16rem box with a third of it empty and the step bar was
+   * pushed out of the band sideways. Stacked, every part is as tall as its contents.
+   */
+  .heading,
+  .middle,
+  .end {
+    flex: 0 0 auto;
+    width: 100%;
+  }
+
+  .pictured .inner {
+    grid-area: 2 / 1;
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+
+  /* No longer over the picture, so the wash and the glow behind the type have nothing to do. */
+  .pictured .copy,
+  .clearCopy .copy {
+    max-width: none;
+    padding: 0;
+    background: none;
+  }
+
+  .pictured .back {
+    box-shadow: none;
+    background: none;
+    padding: 0;
+  }
+
+  .title,
+  .titleStack,
+  .pictured .title,
+  .pictured .titleStack,
+  .clearCopy .title,
+  .clearCopy .titleStack {
+    font-size: clamp(1.45rem, 1.15rem + 1.6vw, 1.9rem);
+    line-height: 1.12;
+    text-shadow: none;
+  }
+
+  .eyebrow { font-size: 0.68rem; }
+  .back { font-size: 0.78rem; }
+
+  .subtitle,
+  .pictured .subtitle,
+  .clearCopy .subtitle {
+    margin-top: 0.5rem;
+    max-width: none;
+    font-size: var(--text-body-sm);
+    text-shadow: none;
+  }
+
+  .clearCopy .inner {
+    padding-left: var(--space-4);
+    padding-right: var(--space-4);
+    padding-bottom: var(--space-5);
+  }
+
+  /* The action is a full-width tap target at the foot of the band, not a chip in a corner. */
+  .end {
+    margin-left: 0;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+
+  .end > * {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .middleCard {
+    flex: 0 0 auto;
+    width: 100%;
+    padding: var(--space-3);
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+    gap: var(--space-2);
+  }
+}
+
+/*
+ * One height for every tool (#1194): a 4:1 strip from a tablet up, the shorter band My Exam
+ * Planner had alone since #1155. Every tool picture is about 3:1, so the strip fills with it,
+ * kept to the right where the artwork is, and loses a little sky and desk above and below. The
+ * words and the action share its grid cell, so a band that needs more room for them grows
+ * rather than clipping (#970). Below 48rem the band stacks, as it always has.
+ */
+@media (min-width: 48.01rem) {
+  .pictured {
+    padding: 0;
+  }
+
+  .pictured::before {
+    content: '';
+    grid-area: 1 / 1;
+    padding-top: 25%;
+  }
+
+  .pictured .hero {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+  }
+
+  .pictured .inner,
+  .clearCopy .inner {
+    gap: var(--space-2);
+    padding-block: var(--space-3);
+  }
+
+  .pictured .title,
+  .pictured .titleStack,
+  .clearCopy .title,
+  .clearCopy .titleStack {
+    font-size: clamp(1.75rem, 1.1rem + 1.7vw, 2.75rem);
+  }
+
+  .pictured .subtitle,
+  .clearCopy .subtitle {
+    margin-top: 0.4rem;
+    max-width: 24rem;
+    font-size: clamp(0.95rem, 0.8rem + 0.4vw, 1.15rem);
+  }
+}
+
+@media (min-width: 48.01rem) and (max-width: 61.99rem) {
+  .pictured .subtitle,
+  .clearCopy .subtitle {
+    max-width: 17rem;
+  }
+}

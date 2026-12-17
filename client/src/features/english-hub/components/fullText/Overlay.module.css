@@ -1,0 +1,68 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(20 12 38 / 45%);
+  animation: fade 0.18s ease-out;
+}
+
+.panel {
+  position: absolute;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: #fff;
+  outline: none;
+}
+
+.sheet {
+  right: 0;
+  bottom: 0;
+  left: 0;
+  max-height: 78vh;
+  padding: 1.1rem 1.15rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  border-radius: 1.4rem 1.4rem 0 0;
+  box-shadow: 0 -12px 32px rgb(20 12 38 / 20%);
+  animation: rise 0.22s ease-out;
+}
+
+.drawer {
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(22rem, 88vw);
+  padding: 1rem 0.9rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  border-radius: 1.25rem 0 0 1.25rem;
+  box-shadow: -12px 0 32px rgb(20 12 38 / 20%);
+  animation: slide 0.22s ease-out;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes slide {
+  from {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop,
+  .sheet,
+  .drawer {
+    animation: none;
+  }
+}

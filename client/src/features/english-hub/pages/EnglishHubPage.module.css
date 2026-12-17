@@ -1,0 +1,43 @@
+.page {
+  min-height: 100%;
+  /* Clear the fixed site navbar — same contract as other public tool pages. */
+  padding: calc(var(--site-nav-height) + 1.25rem) 0 3rem;
+  background:
+    radial-gradient(ellipse at top left, rgba(124, 58, 237, 0.06), transparent 45%),
+    radial-gradient(ellipse at top right, rgba(236, 72, 153, 0.05), transparent 40%),
+    #faf8fc;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  width: min(100% - 2rem, 1180px);
+  margin: 0 auto;
+}
+
+.filters {
+  margin-top: 0.15rem;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.muted {
+  margin: 0.5rem 0 0;
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+
+.banner {
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid #f5d0a8;
+  border-radius: 0.85rem;
+  background: #fff7ed;
+  color: #9a3412;
+  font-size: 0.9rem;
+}

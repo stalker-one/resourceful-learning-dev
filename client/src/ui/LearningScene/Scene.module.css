@@ -1,0 +1,327 @@
+/*
+ * The world behind the card (#972).
+ *
+ * One stylesheet, three levels (`data-level`) and six subject tones. The tone sets two custom
+ * properties and everything downstream — sky, hills, mascot, emblem — mixes from them, so adding
+ * a subject colour is two lines rather than a new scene.
+ *
+ * Nothing here is interactive and nothing here is information: `pointer-events: none` throughout,
+ * and the element itself is `aria-hidden` in the component.
+ */
+
+.scene {
+  position: absolute;
+  /*
+   * Under the site header, not behind it. The page box starts at the top of the window with the
+   * nav's height as padding, so `inset: 0` put the sun and the clouds behind an opaque bar.
+   */
+  top: var(--site-nav-height, 4rem);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  border-radius: inherit;
+}
+
+/* --- the six subject colours, from ui/subjectTone ------------------------ */
+
+.tone-blue { --scene: #3b82f6; --scene-deep: #1d4ed8; }
+.tone-green { --scene: #22a06b; --scene-deep: #15803d; }
+.tone-amber { --scene: #e8a33d; --scene-deep: #b45309; }
+.tone-violet { --scene: #7c5cfc; --scene-deep: #5b21b6; }
+.tone-rose { --scene: #ec4899; --scene-deep: #be185d; }
+.tone-teal { --scene: #14b8a6; --scene-deep: #0f766e; }
+
+/*
+ * KS1 and KS2: a sky to sit under.
+ *
+ * The sky takes its hue from the subject rather than always being cornflower blue, so a Biology
+ * deck is studied under a green-tinged sky and a Chemistry deck under a pink one — which is the
+ * cheapest possible way of making twelve subjects look like twelve places.
+ */
+.scene[data-level='junior'] {
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--scene) 26%, #ffffff) 0%,
+      color-mix(in srgb, var(--scene) 12%, #ffffff) 46%,
+      #ffffff 72%
+    );
+}
+
+/* KS3: the same idea with the volume right down — a wash, not a sky. */
+.scene[data-level='lower'] {
+  background: linear-gradient(180deg, color-mix(in srgb, var(--scene) 9%, #ffffff) 0%, #ffffff 60%);
+}
+
+/* The exam years: a tint on the floor and nothing else. */
+.scene[data-level='calm'] {
+  background: linear-gradient(180deg, #ffffff 0%, color-mix(in srgb, var(--scene) 5%, #ffffff) 100%);
+}
+
+/* --- hills --------------------------------------------------------------- */
+
+.hills {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(9rem, 26vh, 17rem);
+}
+
+/*
+ * Grass, tinted by the subject rather than made of it.
+ *
+ * Hills in the subject's own colour under a sky in the same colour is one flat wash — a blue
+ * page for maths, a pink one for chemistry. Green ground under a tinted sky is what the mock-up
+ * draws and what the eye reads as *outside*; the tint is enough to tell two subjects apart
+ * without pretending the grass is pink.
+ */
+.hillFar {
+  fill: color-mix(in srgb, var(--scene) 16%, #c7ecaa);
+}
+
+.hillNear {
+  fill: color-mix(in srgb, var(--scene) 20%, #93d471);
+}
+
+.scene[data-level='lower'] .hills {
+  height: clamp(6rem, 16vh, 10rem);
+  opacity: 0.45;
+}
+
+/* --- sky furniture ------------------------------------------------------- */
+
+/* Below the study bar, not behind it: the row of chips owns the top of this screen. */
+.clouds {
+  position: absolute;
+  top: clamp(3rem, 9vh, 5rem);
+  right: 0;
+  left: 0;
+  width: 100%;
+  height: clamp(5rem, 14vh, 8rem);
+}
+
+.cloud {
+  fill: #ffffff;
+  opacity: 0.85;
+}
+
+.cloud:nth-of-type(1) {
+  animation: drift 34s ease-in-out infinite alternate;
+}
+
+.cloud:nth-of-type(2) {
+  animation: drift 46s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+  from { transform: translateX(-2%); }
+  to { transform: translateX(3%); }
+}
+
+.sun {
+  position: absolute;
+  top: clamp(3.25rem, 10vh, 5.5rem);
+  right: clamp(0.5rem, 4vw, 3rem);
+  width: clamp(3rem, 7vw, 4.5rem);
+  height: auto;
+}
+
+.sunBody {
+  fill: #ffd84d;
+}
+
+.rays {
+  stroke: #ffd84d;
+  stroke-width: 5;
+  stroke-linecap: round;
+  fill: none;
+}
+
+/* --- the props ----------------------------------------------------------- */
+
+.sign {
+  position: absolute;
+  bottom: clamp(2rem, 9vh, 6rem);
+  left: clamp(0.5rem, 3vw, 3rem);
+  width: clamp(5.5rem, 12vw, 9rem);
+  height: auto;
+}
+
+.post { fill: #c9924d; }
+.board { fill: #e8b873; }
+.boardInner { fill: #f6dfae; }
+
+.signText {
+  fill: #7a4a16;
+  font-size: 24px;
+  font-weight: 800;
+  text-anchor: middle;
+  letter-spacing: -0.01em;
+}
+
+.mascot {
+  position: absolute;
+  right: clamp(0.5rem, 3vw, 3.5rem);
+  bottom: clamp(1.5rem, 7vh, 4.5rem);
+  width: clamp(5.5rem, 13vw, 10rem);
+  height: auto;
+  animation: bob 4.5s ease-in-out infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.shadow { fill: rgb(15 23 42 / 10%); }
+.body {
+  fill: color-mix(in srgb, var(--scene) 82%, #ffffff);
+  stroke: var(--scene-deep);
+  stroke-width: 4;
+}
+.arm {
+  stroke: var(--scene-deep);
+  stroke-width: 7;
+  stroke-linecap: round;
+  fill: none;
+}
+.hand { fill: color-mix(in srgb, var(--scene) 82%, #ffffff); stroke: var(--scene-deep); stroke-width: 3; }
+.eye { fill: #1f2937; }
+.glint { fill: #ffffff; }
+.smile { fill: none; stroke: #1f2937; stroke-width: 4; stroke-linecap: round; }
+.cheek { fill: #ff8fb1; opacity: 0.55; }
+
+/* --- the subject's emblem ------------------------------------------------ */
+
+.emblem {
+  --emblem-ink: var(--scene-deep);
+}
+
+.key { fill: #ffffff; }
+.keyAlt { fill: color-mix(in srgb, #ffffff 70%, var(--scene)); }
+
+.signGlyph {
+  fill: var(--scene-deep);
+  font-size: 13px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+.leaf { fill: #ffffff; }
+.vein { stroke: var(--scene-deep); stroke-width: 2; stroke-linecap: round; fill: none; }
+.glass { fill: #ffffff; opacity: 0.9; }
+.rim { stroke: var(--scene-deep); stroke-width: 3; stroke-linecap: round; fill: none; }
+.bubble { fill: color-mix(in srgb, var(--scene) 55%, #ffffff); }
+.nucleus { fill: #ffffff; }
+.orbit { fill: none; stroke: #ffffff; stroke-width: 2.5; }
+.page { fill: #ffffff; }
+.spine { stroke: var(--scene-deep); stroke-width: 2.5; stroke-linecap: round; }
+.globe { fill: color-mix(in srgb, #ffffff 80%, var(--scene)); }
+
+.letter {
+  fill: var(--scene-deep);
+  font-size: 16px;
+  font-weight: 800;
+  text-anchor: middle;
+}
+
+/*
+ * KS3 gets the emblem alone, big and faint, where KS1 and KS2 get a character holding it. Old
+ * enough that a mascot is embarrassing, young enough that a blank page is bleak.
+ */
+.watermark {
+  position: absolute;
+  right: clamp(1rem, 6vw, 5rem);
+  bottom: clamp(1rem, 8vh, 5rem);
+  width: clamp(5rem, 14vw, 11rem);
+  height: auto;
+  opacity: 0.16;
+}
+
+.watermark .key,
+.watermark .keyAlt,
+.watermark .leaf,
+.watermark .glass,
+.watermark .page,
+.watermark .globe,
+.watermark .nucleus {
+  fill: var(--scene-deep);
+}
+
+.watermark .orbit {
+  stroke: var(--scene-deep);
+}
+
+/*
+ * Motion is decoration here and nothing else — the clouds and the bob say nothing the card does
+ * not. Both stop, rather than slow, when the machine asks for less movement.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .cloud,
+  .mascot {
+    animation: none;
+  }
+}
+
+@media (max-width: 48rem) {
+  /* A phone has room for the place or the card, not both. The card wins. */
+  .sign,
+  .sun {
+    display: none;
+  }
+
+  .mascot {
+    width: 4.5rem;
+    opacity: 0.85;
+  }
+}
+
+/*
+ * The painted scene (#1021).
+ *
+ * Over the drawing, under everything else. The drawn scene stays in the tree so a missing or
+ * slow file leaves a finished-looking screen rather than a white rectangle, and `object-fit`
+ * takes the square the image model returns and crops it to whatever shape the page is.
+ */
+.painted {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /*
+   * Anchored to the top (#1029), so the card lands inside the frame drawn into the artwork.
+   *
+   * The frame's centre sits at about 47% of the image height (measured: 0.46 at KS1, 0.53 at
+   * KS2). On a short, wide window `cover` scales to the width and crops the height, and taking
+   * a band 65% down pushed the frame ~140px above where the real card sits. From the top the
+   * two line up within single-digit pixels; on a taller window there is no vertical crop at all
+   * and this value does nothing either way.
+   */
+  object-position: left top;
+  pointer-events: none;
+  user-select: none;
+}
+
+/*
+ * On a phone, anchor the crop to the bottom-left (#1029).
+ *
+ * `cover` on a wide image in a tall narrow viewport crops the sides hard, and centring it kept
+ * exactly the part the art is *designed* to leave empty — so the scene arrived as a blank wash
+ * with the character, the props and the colour all cropped away. The bottom-left is where the
+ * child and the subject's props are drawn, and it is what the team's phone mock-up shows.
+ *
+ * It is also no longer faded: the card has its own solid background and a heavy border, so the
+ * scene does not need to be held back to keep the question readable.
+ */
+@media (max-width: 40rem) {
+  .painted {
+    object-position: left bottom;
+  }
+}

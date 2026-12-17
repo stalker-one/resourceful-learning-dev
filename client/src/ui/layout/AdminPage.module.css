@@ -1,0 +1,59 @@
+.page { min-width: 0; }
+
+.band {
+  background: var(--gradient-brand-soft);
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-border);
+}
+.bandInner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  max-width: var(--size-page-max);
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-page);
+}
+.heading { min-width: 0; }
+.title { margin: 0; font-size: var(--text-display-sm); font-weight: 700; letter-spacing: -0.01em; }
+.description { margin: 0.25rem 0 0; font-size: var(--text-body-sm); color: var(--color-ink-muted); }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+
+.content {
+  max-width: var(--size-page-max);
+  margin-inline: auto;
+  padding: var(--space-5) var(--space-page) var(--space-8);
+}
+
+/* A workbench page (the template builder) uses the shell's full width. It does NOT try to own
+   the viewport height: the admin shell already scrolls, and a `100dvh` page nested inside it
+   left a dead band under short panes and clipped tall ones. Each pane bounds and scrolls
+   itself instead (#245). */
+.pageFill {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.eyebrow {
+  margin-bottom: 0.3rem;
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+/* A list or a workbench uses the shell's width; only reading columns keep the 72rem cap. */
+.bandWide,
+.contentWide {
+  max-width: none;
+}
+
+.contentFill {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding-block: var(--space-4);
+}
+
+.pageFill .bandInner {
+  padding-block: var(--space-4);
+}

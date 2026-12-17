@@ -1,0 +1,7 @@
+.toc { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; margin: 0 0 var(--space-6); font-size: var(--text-body-sm); }
+.toc a { color: var(--color-primary-strong); text-decoration: none; }
+.toc a:hover { text-decoration: underline; }
+.section { padding: var(--space-6) 0; border-top: 1px solid var(--color-border); }
+.demo { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-5); }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); }
+.stack { display: flex; flex-direction: column; gap: var(--space-4); }

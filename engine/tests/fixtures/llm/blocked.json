@@ -1,0 +1,6 @@
+{
+  "kind": "error",
+  "code": "LLM_BLOCKED",
+  "message": "The request was blocked by the model's safety settings",
+  "details": {"stage": "prompt", "reason": "SAFETY"}
+}

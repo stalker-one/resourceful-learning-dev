@@ -1,0 +1,157 @@
+.group {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(var(--columns, 2), minmax(0, 1fr));
+}
+
+/* Two- and three-column tiles cramped on phones (#509); stack so labels and hints can wrap. */
+@media (max-width: 40rem) {
+  .group {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .option {
+    align-items: flex-start;
+  }
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: 3.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: border-color var(--duration-fast) var(--ease-standard), background-color var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard), transform var(--duration-fast) var(--ease-standard);
+}
+.option:hover:not(:disabled) { border-color: var(--color-primary); transform: translateY(-1px); }
+.option:focus-visible { outline: 3px solid color-mix(in srgb, var(--color-focus) 45%, transparent); outline-offset: 2px; }
+.option:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+/*
+ * A chosen card takes its own colour. Every selection in every tool used to glow the same blue,
+ * whatever it was about, which made a page of choices read as one undifferentiated block. With
+ * `data-tone` on the option the card wears its subject's colour; without one it falls back to
+ * the brand blue, so nothing that has no colour of its own changes (#320).
+ */
+.selected {
+  border-color: var(--tone-colour, var(--color-primary));
+  background: color-mix(in srgb, var(--tone-colour, var(--color-primary)) 10%, var(--color-surface));
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 1px var(--tone-colour, var(--color-primary));
+}
+
+.selected .icon { color: var(--tone-colour, var(--color-primary)); }
+.centered { justify-content: center; text-align: center; }
+.icon { display: inline-flex; font-size: 1.25rem; color: var(--color-primary); flex: none; }
+.text { display: flex; flex-direction: column; min-width: 0; }
+.label { font-weight: 600; font-size: var(--text-body-sm); line-height: 1.35; }
+.description {
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.selected .description { color: var(--color-ink-muted); }
+.legend { font-weight: 600; margin-bottom: var(--space-2); }
+.hint { margin: 0 0 var(--space-3); font-size: var(--text-body-sm); color: var(--color-ink-muted); }
+.fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+@media (prefers-reduced-motion: reduce) { .option { transition: none; } .option:hover:not(:disabled) { transform: none; } }
+
+/*
+ * An option's own colour (#981).
+ *
+ * `tone` has been a prop since #320, but the custom property it reads was only ever defined in
+ * `worksheet-builder/Wizard.module.css` — as a bare `[data-tone]`, which leaks out of a CSS
+ * module and happened to reach these tiles on that one page. Every other tool asked for a tone
+ * and got the house blue. Defined here, scoped to the tile, it works wherever the kit is used.
+ */
+.option[data-tone='blue'] { --tone-colour: var(--color-primary); }
+.option[data-tone='green'] { --tone-colour: var(--color-success); }
+.option[data-tone='amber'] { --tone-colour: var(--color-warn); }
+.option[data-tone='violet'] { --tone-colour: var(--color-violet); }
+.option[data-tone='rose'] { --tone-colour: var(--color-danger); }
+.option[data-tone='teal'] { --tone-colour: var(--color-secondary); }
+
+/* The glyph wears its colour at rest too, not only once chosen: that is what makes a column of
+   tiles readable at a glance rather than a column of identical blue marks. */
+.option .icon { color: var(--tone-colour, var(--color-primary)); }
+
+/* --- what is wrong with this group (#981) -------------------------------- */
+
+/*
+ * The message belongs under the thing it is about, not in a card at the foot of the page. The
+ * ring is what carries it at a glance; the words are what carry it to a screen reader, which is
+ * why both are here rather than only the colour.
+ */
+.groupInvalid {
+  border-radius: var(--radius-lg);
+  outline: 2px solid color-mix(in srgb, var(--color-danger) 55%, transparent);
+  outline-offset: 6px;
+}
+
+.error {
+  display: block;
+  margin: 0.85rem 0 0;
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  color: var(--color-danger);
+}
+
+.required {
+  color: var(--color-danger);
+}
+
+/*
+ * Compact: a row of groups rather than a page of them (#1114).
+ *
+ * Worksheet Builder now asks Length, Difficulty and Question style side by side, so a third of
+ * the width holds three boxes. Smaller padding, no description, and a tick in place of the
+ * option's own icon — see the note at the markup for why.
+ */
+.option.compact {
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: 0.45rem 0.5rem;
+  text-align: center;
+}
+
+/*
+ * The tick does not take a column (#1116).
+ *
+ * Inline it sat beside the label and took width off it, so at a third of a panel "Standard" was
+ * clipped to "Standar", "Smart mix" broke across two lines and "Exam-style" wrapped at its
+ * hyphen while its neighbours did not. Taking it out of the flow gives the label the whole box,
+ * and the box keeps the same height whether it is ticked or not.
+ */
+.option.compact .icon {
+  position: absolute;
+  top: 0.3rem;
+  left: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--tone-colour, var(--color-primary));
+}
+
+.option.compact .text {
+  min-width: 0;
+  align-items: center;
+}
+
+/*
+ * Small enough that the longest label in the product — "Foundation" — fits one line in a third
+ * of a panel, and wrapping where it cannot rather than spilling out of the box.
+ */
+.option.compact .label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}

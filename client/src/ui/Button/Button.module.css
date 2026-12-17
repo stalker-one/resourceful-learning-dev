@@ -1,0 +1,92 @@
+.button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  white-space: nowrap;
+  text-decoration: none;
+  transition:
+    transform var(--duration-fast) var(--ease-standard),
+    box-shadow var(--duration-base) var(--ease-standard),
+    background-color var(--duration-fast) var(--ease-standard),
+    color var(--duration-fast) var(--ease-standard),
+    border-color var(--duration-fast) var(--ease-standard);
+}
+
+.button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--color-focus) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.button:disabled,
+.button[aria-disabled='true'] {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+  transform: none;
+}
+
+/* Sizes */
+.sm { padding: 0.375rem 0.875rem; font-size: var(--text-body-sm); min-height: 2.25rem; }
+.md { padding: 0.625rem 1.25rem; font-size: var(--text-body); min-height: 2.75rem; }
+.lg { padding: 0.875rem 1.75rem; font-size: 1.0625rem; min-height: 3.25rem; border-radius: var(--radius-lg); }
+
+/* Variants */
+.primary {
+  color: var(--color-on-primary);
+  background-image: var(--gradient-cta);
+  box-shadow: var(--shadow-glow);
+}
+.primary:hover:not(:disabled) { box-shadow: var(--shadow-glow-strong); transform: translateY(-1px); }
+.primary:active:not(:disabled) { transform: translateY(1px); }
+
+.secondary {
+  color: var(--color-primary-strong);
+  background: var(--color-surface);
+  border-color: var(--color-border-strong);
+}
+.secondary:hover:not(:disabled) { background: var(--color-blue-50); border-color: var(--color-primary); }
+
+.ghost {
+  color: var(--color-ink);
+  background: transparent;
+}
+.ghost:hover:not(:disabled) { background: var(--color-surface-muted); }
+
+.danger {
+  color: var(--color-on-primary);
+  background: var(--color-danger);
+}
+.danger:hover:not(:disabled) { background: color-mix(in srgb, var(--color-danger) 88%, black); }
+
+.block { display: flex; width: 100%; }
+
+.spinner {
+  width: 1em;
+  height: 1em;
+  border-radius: var(--radius-full);
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.8s linear infinite;
+}
+
+.iconOnly {
+  padding: 0;
+  aspect-ratio: 1;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button { transition: none; }
+  .spinner { animation-duration: 1.6s; }
+}

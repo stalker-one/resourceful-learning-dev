@@ -1,0 +1,52 @@
+/* The settings for the one block you clicked (#242). */
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.title {
+  margin: 0;
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.what {
+  margin: 0.15rem 0 0;
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.groupTitle {
+  margin: 0;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.note {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: 0.6rem;
+  background: var(--color-surface-muted);
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}

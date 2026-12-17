@@ -1,0 +1,29 @@
+/*
+ * The coloured mark on an option tile (#981).
+ *
+ * The tint and the glyph are the same hue, so the mark reads as one object rather than an icon
+ * sitting on a coloured square. `--tone-colour` is set by `data-tone` below and is the same set of
+ * six `SegmentedChoice` uses for a chosen tile, so an option's mark and its chosen state agree.
+ */
+.tileIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--tone-colour, var(--color-primary)) 14%, #ffffff);
+  color: var(--tone-colour, var(--color-primary));
+  font-size: 1.25rem;
+}
+
+/* Scoped to the mark. A bare `[data-tone]` in a CSS module is not scoped at all — it leaks to
+   every element on the page carrying that attribute, which is how this set came to be defined in
+   one tool's stylesheet and silently relied on by three others (#981). */
+.tileIcon[data-tone='blue'] { --tone-colour: var(--color-primary); }
+.tileIcon[data-tone='green'] { --tone-colour: var(--color-success); }
+.tileIcon[data-tone='amber'] { --tone-colour: var(--color-warn); }
+.tileIcon[data-tone='violet'] { --tone-colour: var(--color-violet); }
+.tileIcon[data-tone='rose'] { --tone-colour: var(--color-danger); }
+.tileIcon[data-tone='teal'] { --tone-colour: var(--color-secondary); }

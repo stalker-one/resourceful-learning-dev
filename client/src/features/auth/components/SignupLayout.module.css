@@ -1,0 +1,230 @@
+.page {
+  min-height: 100vh;
+  background: var(--color-surface);
+}
+
+.split {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+@media (min-width: 1024px) {
+  .split {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  }
+}
+
+.brand {
+  display: none;
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  color: #fff;
+}
+
+@media (min-width: 1024px) {
+  .brand {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 2.5rem 2.75rem 3rem;
+  }
+}
+
+.brandPhoto {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+.brandOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(15 23 42 / 0.55) 0%, rgb(15 23 42 / 0.82) 55%, rgb(30 27 75 / 0.92) 100%);
+}
+
+.brandContent {
+  position: relative;
+  z-index: 1;
+  max-width: 32rem;
+}
+
+.brandHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+}
+
+.brandLogo {
+  width: 3.25rem;
+  height: 3.25rem;
+  object-fit: contain;
+}
+
+.brandName {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.brandTagline {
+  margin: 0.15rem 0 0;
+  font-size: 0.8rem;
+  color: rgb(255 255 255 / 0.85);
+}
+
+.headline {
+  margin: 0;
+  font-size: clamp(1.85rem, 3vw, 2.65rem);
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+}
+
+.headlineAccent {
+  color: #c4b5fd;
+}
+
+.lead {
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgb(255 255 255 / 0.88);
+  max-width: 28rem;
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 1.75rem;
+  max-width: 26rem;
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.12);
+  border: 1px solid rgb(255 255 255 / 0.18);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.benefitIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.2);
+  font-size: 0.95rem;
+}
+
+.scribble {
+  margin-top: 1.5rem;
+  font-family: Caveat, cursive;
+  font-size: 1.35rem;
+  color: #fde68a;
+  transform: rotate(-4deg);
+}
+
+.panel {
+  order: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 1.25rem 1.25rem 2.5rem;
+}
+
+@media (min-width: 1024px) {
+  .panel {
+    order: unset;
+    justify-content: center;
+    padding: 2rem 2.5rem 3rem;
+  }
+}
+
+.panelInner {
+  width: 100%;
+  max-width: 26.5rem;
+  margin: 0 auto;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.homeLink {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.homeLink:hover {
+  text-decoration: underline;
+}
+
+.schoolLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid color-mix(in srgb, var(--color-primary) 35%, transparent);
+  background: color-mix(in srgb, var(--color-primary) 8%, transparent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.schoolLink:hover {
+  background: color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.subtitle {
+  margin: 0.4rem 0 0;
+  font-size: 0.92rem;
+  color: var(--color-ink-muted);
+}
+
+.freeNote {
+  margin: 0.75rem 0 0;
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+  line-height: 1.45;
+}
+
+.footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.footer a {
+  font-weight: 700;
+  color: var(--color-primary);
+}

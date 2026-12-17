@@ -1,0 +1,733 @@
+/* Worksheet Builder wizard: page chrome only — controls come from the shared UI kit. */
+
+.page {
+  margin: 0 auto;
+  max-width: var(--size-page-max);
+  padding: calc(var(--site-nav-height) + 1.5rem) var(--space-page) 3rem;
+}
+
+/* Clear left panel; bump title/subtitle to match Test Me / Roulette (#479). */
+.toolBanner :global(h1) {
+  font-size: clamp(2.35rem, 1.6rem + 2.6vw, 3.6rem);
+}
+
+.toolBanner :global(p) {
+  font-size: clamp(1.1rem, 1rem + 0.55vw, 1.4rem);
+  max-width: 28rem;
+}
+
+/* Main column plus a rail that grows a little with the page, the same shape Test Me and the
+   Roulette use — one layout across the three tools rather than three near-misses (#302). */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(18rem, 22vw, 24rem);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.rail {
+  position: sticky;
+  top: calc(var(--site-nav-height) + 1rem);
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.875rem;
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.subtitle {
+  margin: 0.25rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.9375rem;
+}
+
+.stepCard,
+.progressCard,
+.errorBox {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.stepHead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stepTitle {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--color-ink);
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+}
+
+.includes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  gap: 0.75rem 1.5rem;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+}
+
+.notes {
+  margin: 0.75rem 0 0;
+  color: var(--color-ink-muted);
+  font-style: italic;
+}
+
+.hint,
+.quotaInfo {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.quotaInfo {
+  text-align: center;
+}
+
+.progressStage {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.errorBox {
+  border-color: color-mix(in srgb, var(--color-danger) 35%, var(--color-border));
+  background: color-mix(in srgb, var(--color-danger) 5%, var(--color-surface));
+}
+
+.errorTitle {
+  margin: 0;
+  font-size: 1.0625rem;
+  color: var(--color-ink);
+}
+
+.errorMessage {
+  margin: 0;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rail {
+    position: static;
+  }
+}
+
+/* ---------- header (#190): back control, step indicator, My Worksheets ---------- */
+
+.header {
+  align-items: center;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 1.125rem;
+  text-decoration: none;
+}
+
+.back:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.headerText {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+/* The accent word in a tool's name — "Worksheet *Builder*", "My *Worksheets*" — the way every
+   tool heads its pages (#308). */
+.titleWord {
+  color: var(--color-primary);
+}
+
+/* The way back out of the tool, as a text link. The round button above belongs to the wizard,
+   where it means "a step back"; everywhere else this is the one the other tools use. */
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-bottom: var(--space-3);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  text-decoration: none;
+}
+
+.backLink:hover { color: var(--color-primary); }
+
+/* Which tool a page belongs to, above its own title. */
+.eyebrow {
+  margin: 0 0 0.25rem;
+  font-size: var(--text-caption);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+.backLink:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.headerStepper {
+  flex: 1 1 20rem;
+  min-width: 0;
+}
+
+.headerAside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.myWorksheets {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.myWorksheets:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* ---------- step one: three numbered blocks ---------- */
+
+.blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.blockHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.blockNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.blockText {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.blockTitle {
+  margin: 0;
+  font-size: 1.0625rem;
+  color: var(--color-ink);
+}
+
+.search {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex: 1 1 16rem;
+  max-width: 24rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+}
+
+.search input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: none;
+  color: var(--color-ink);
+  font: inherit;
+  outline: none;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.chipRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Key stage and year, side by side and spread across the card. Two small decisions that belong
+   together (#320) — but capped at 34rem they huddled in the left third and left the rest of a
+   full-width card empty (#326). */
+.stageRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+@media (max-width: 40rem) {
+  .stageRow { grid-template-columns: minmax(0, 1fr); }
+}
+
+.chip {
+  padding: 0.65rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.chip:hover {
+  border-color: var(--color-primary);
+}
+
+.chipOn {
+  border-color: var(--color-primary);
+  box-shadow: inset 0 0 0 1px var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 8%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+/* ---------- the right rail's running summary ---------- */
+
+.selectionCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+.railTitle {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.selectionHeadline {
+  margin: 0.35rem 0 0;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.selectionDetail {
+  margin: 0;
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+/* ---------- the generation screen (#190) ---------- */
+
+.buildingHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+}
+
+.buildingIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.875rem;
+  background: color-mix(in srgb, var(--color-primary) 12%, var(--color-surface));
+  color: var(--color-primary);
+  font-size: 1.375rem;
+}
+
+.buildingTitle {
+  margin: 0;
+  font-size: 1.375rem;
+  color: var(--color-ink);
+}
+
+.buildingWhat {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0.2rem 0 0;
+  color: var(--color-ink-muted);
+}
+
+.buildingBand {
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink) 6%, #ffffff);
+  font-size: var(--text-small);
+  text-transform: capitalize;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  position: relative;
+  text-align: center;
+}
+
+/* The line joining one step to the one before; it fills in once that step is behind us. */
+.step::before {
+  content: "";
+  position: absolute;
+  top: 1.375rem;
+  left: calc(-50% + 1.5rem);
+  width: calc(100% - 3rem);
+  height: 2px;
+  background: var(--color-border);
+}
+
+.step:first-child::before {
+  display: none;
+}
+
+.stepDone::before,
+.stepNow::before {
+  background: var(--color-success);
+}
+
+.stepMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 2px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-size: 1.25rem;
+}
+
+.stepDone .stepMark {
+  border-color: var(--color-success);
+  background: color-mix(in srgb, var(--color-success) 12%, var(--color-surface));
+  color: var(--color-success);
+}
+
+.stepNow .stepMark {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  color: var(--color-primary);
+}
+
+.stepLabel {
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+.stepNow .stepLabel {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.progressStage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.progressDetail {
+  font-size: 0.875rem;
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 48rem) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .step::before {
+    display: none;
+  }
+
+  .headerAside {
+    align-items: flex-start;
+  }
+
+  .quotaInfo {
+    text-align: left;
+  }
+}
+
+/* ---------- colourful option tiles (#190) ---------- */
+
+/*
+ * One rule for every coloured mark on this tool: a tinted square with the colour the meaning
+ * carries. `data-tone` rather than six class names so a component can pass the tone straight
+ * through from its data.
+ */
+/* The mark itself and its six colours now live in `ui/TileIcon`, scoped to the mark (#981). */
+
+/* A switch with a coloured mark beside it: mark, then the words, then the switch on the right. */
+.includeRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.includeToggle {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  align-items: center;
+  min-width: 0;
+}
+
+.includes {
+  gap: 1rem 1.5rem;
+}
+
+/* "Anything specific?" keeps the same shape as the switches above it. */
+.notesBlock {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.notesBlock > :last-child {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.notesIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-top: 1.5rem;
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--color-violet) 14%, #ffffff);
+  color: var(--color-violet);
+  font-size: 1.25rem;
+}
+
+.estimateLine {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+/* The step's own call to action, in the brand gradient the design uses. */
+.cta {
+  background-image: var(--gradient-brand);
+  border-color: transparent;
+}
+
+/* --- a block that still needs an answer (#981) --------------------------- */
+
+/*
+ * The refusal sits on the block, under its own heading. It used to be a card at the foot of the
+ * page — four hundred pixels below the picker it was about, and off-screen entirely on a phone.
+ */
+.blockInvalid {
+  border-color: color-mix(in srgb, var(--color-danger) 45%, var(--color-border));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-danger) 10%, transparent);
+}
+
+.blockError {
+  margin: 0.35rem 0 0;
+  font-size: var(--text-body-sm);
+  font-weight: 700;
+  color: var(--color-danger);
+}
+
+/* Focused only because the step was refused — the ring would be noise otherwise. */
+.stepTitle:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+/* --- one page (#1114) ------------------------------------------------------ */
+
+/*
+ * Length, Difficulty and Question style side by side, matching the three panels the curriculum
+ * picker above them uses — so the page reads as one shape rather than two stacked ideas.
+ */
+.optionRow {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+}
+
+@media (max-width: 62rem) {
+  .optionRow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* The fold. Closed it is one line; open it is the four toggles and the notes box. */
+.extras {
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+}
+
+.extrasSummary {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.7rem 0.9rem;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* The default triangle, replaced by a chevron that turns — Safari needs the -webkit rule. */
+.extrasSummary::-webkit-details-marker {
+  display: none;
+}
+
+.extrasSummary::after {
+  margin-left: auto;
+  color: var(--color-ink-muted);
+  content: '⌄';
+  font-size: 1.1rem;
+  line-height: 1;
+  transition: transform 150ms ease;
+}
+
+.extras[open] .extrasSummary::after {
+  transform: rotate(180deg);
+}
+
+.extrasTitle {
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.extrasState {
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.extras > :not(summary) {
+  margin: 0 0.9rem 0.9rem;
+}

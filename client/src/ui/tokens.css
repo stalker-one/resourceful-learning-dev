@@ -1,0 +1,171 @@
+:root {
+  /* Colour */
+  --color-ink: #0b1220;
+  --color-ink-muted: #475569;
+  --color-primary: #2f6bb3;
+  --color-primary-strong: #255a9c;
+  --color-violet: #6d5efc;
+  --color-violet-soft: #8b7cff;
+  --color-secondary: #f8d654;
+  --color-mint: #7bcfa4;
+  --color-lavender: #cab8ec;
+  --color-milk: #fbfbf8;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f8fbff;
+  --color-blue-50: #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-success: #16a34a;
+  --color-warn: #d97706;
+  --color-danger: #dc2626;
+  --color-border: #d7e3f4;
+  --color-border-strong: #b8c9e0;
+  --color-glass: rgba(255, 255, 255, 0.82);
+  --color-glass-dark: rgba(15, 23, 42, 0.72);
+  --color-on-primary: #ffffff;
+  --color-on-ink: #ffffff;
+  --color-focus: #2f6bb3;
+  --color-violet-wash: #f3e8ff;
+  /* The four neon hues the home hero's cards glow in. They are the hero's own language —
+     bright on a dark band — not the flat UI palette, so they are their own tokens and every
+     border, shadow and tint on those cards is mixed from them (#356). */
+  --color-glow-sky: #38bdf8;
+  --color-glow-mint: #34d399;
+  --color-glow-violet: #c084fc;
+  --color-glow-amber: #fbbf24;
+  /* Soft sky behind the EYFS–KS3 Skill Quest strip (#379). Brighter neon sky is --color-glow-sky. */
+  --color-banner-sky: #8ec8f0;
+  /* The teal of the six-tone set. The other five map to palette colours; this one had no
+     token at all and sat as a literal in global.css. */
+  --color-teal: #0e9aa7;
+  /* The night behind the home hero. The film fades into it on the left and along the foot,
+     so the headline holds its contrast over any frame of the video (#348). */
+  --color-hero-night: #0b1230;
+  /* The tint an aside takes — a tip, a note beside a form — so it reads as an aside
+     rather than as another field. */
+  --color-amber-wash: #fffbeb;
+  --color-amber-edge: #fde68a;
+
+  /* Gradients */
+  --gradient-brand: linear-gradient(90deg, var(--color-primary) 0%, var(--color-violet) 100%);
+  --gradient-brand-soft: linear-gradient(135deg, var(--color-blue-50) 0%, var(--color-violet-wash) 100%);
+  --gradient-cta: linear-gradient(90deg, var(--color-primary) 0%, var(--color-violet) 100%);
+
+  /* Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 12px 40px color-mix(in srgb, var(--color-ink) 8%, transparent);
+  --shadow-card-hover: 0 18px 48px color-mix(in srgb, var(--color-ink) 12%, transparent);
+  --shadow-glow: 0 8px 24px color-mix(in srgb, var(--color-primary) 35%, transparent);
+  --shadow-glow-strong: 0 12px 32px color-mix(in srgb, var(--color-violet) 40%, transparent);
+  --shadow-glass: 0 20px 55px color-mix(in srgb, var(--color-primary) 18%, transparent);
+
+  /* Typography */
+  --font-sans: 'Poppins', ui-sans-serif, system-ui, sans-serif;
+  --font-accent: 'Caveat', ui-serif, cursive;
+  --text-display: 3rem;
+  --text-display-md: 2.5rem;
+  --text-display-sm: 2rem;
+  --text-body: 1rem;
+  --text-body-sm: 0.875rem;
+  --text-caption: 0.75rem;
+  --leading-display: 1.1;
+  --leading-body: 1.6;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-page: 1.5rem;
+
+  /* Z-index */
+  --z-base: 0;
+  --z-raised: 10;
+  --z-dropdown: 20;
+  --z-sticky: 30;
+  --z-nav: 40;
+  --z-modal: 50;
+  --z-toast: 60;
+  --z-max: 999;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 300ms;
+  --duration-slow: 500ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.4, 0, 1, 1);
+
+  /* Layout */
+  --size-nav: 64px;
+  --site-nav-height: var(--size-nav);
+  /*
+   * How wide a tool page is allowed to get. One measure for every tool: Test Me, Revision
+   * Roulette and the Worksheet Builder each capped their own page at a different width, so the
+   * same browser showed three different layouts and left a wide empty margin down both sides of
+   * all of them. A tool is a workspace — topic grids, a side rail, a wheel — and it should use
+   * the screen it is given. The cap only bites on an ultrawide monitor, where a line of text
+   * running the full 2560px would be unreadable.
+   */
+  --size-page-max: 120rem;
+  /* How tall a tool's banner is. Every tool uses the same one, so moving between them does
+     not move the page under the reader. The artwork fills it; the description sits under. */
+  --size-tool-banner: 18.5rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --size-nav: 72px;
+    /* Now that a tool fills the page, the gutter is what keeps it off the edge of the screen. */
+    --space-page: 2rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  :root {
+    --space-page: 3rem;
+  }
+}
+
+@media (min-width: 768px) {
+  :root {
+    /* Matches the compact marketing logo (#334). The 80px mark was forcing a 96px bar. */
+    --size-nav: 72px;
+  }
+}
+
+[data-theme="dark"] {
+  --color-ink: #f1f5f9;
+  --color-ink-muted: #94a3b8;
+  --color-milk: #0b1220;
+  --color-surface: #121a2b;
+  --color-surface-muted: #162033;
+  --color-blue-50: #152033;
+  --color-blue-100: #1b2a44;
+  --color-border: #2a3a55;
+  --color-border-strong: #3d5273;
+  --color-glass: rgba(18, 26, 43, 0.82);
+  --color-glass-dark: rgba(8, 12, 22, 0.8);
+  --color-on-ink: #0b1220;
+  --color-focus: #8b7cff;
+  --color-violet-wash: #2a1f4d;
+  --color-amber-wash: #3a2f14;
+  --color-amber-edge: #6b5420;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "_note": "Recorded 2026-09-19 from hub.resourcefullearning.co.uk (ids and titles are real samples, tree trimmed). Every list is served as {\"data\": [...]}; key stages and years are plain strings.",
+  "keystages": ["KS3", "KS4"],
+  "years": {
+    "KS3": ["Year 7", "Year 8"],
+    "KS4": ["GCSE"]
+  },
+  "subjects": {
+    "KS3|Year 7": [
+      {"id": 13, "name": "Biology"},
+      {"id": 9, "name": "Maths"}
+    ],
+    "KS3|Year 8": [
+      {"id": 9, "name": "Maths"}
+    ],
+    "KS4|GCSE": [
+      {"id": 13, "name": "Biology"},
+      {"id": 15, "name": "Mathematics"}
+    ]
+  },
+  "units": {
+    "13|KS3|Year 7": [
+      {"id": 173, "title": "UNIT 1: Cells", "unitNumber": 1},
+      {"id": 174, "title": "UNIT 2: Ecosystems", "unitNumber": 1}
+    ],
+    "9|KS3|Year 7": [
+      {"id": 300, "title": "UNIT 1: Number and place value", "unitNumber": 1}
+    ],
+    "9|KS3|Year 8": [
+      {"id": 300, "title": "UNIT 1: Number and place value", "unitNumber": 1}
+    ],
+    "13|KS4|GCSE": [
+      {"id": 225, "title": "UNIT 1: Breathing and respiration", "unitNumber": 1}
+    ],
+    "15|KS4|GCSE": [
+      {"id": 88, "title": "Algebra: quadratics", "unitNumber": 1}
+    ]
+  },
+  "topics": {
+    "173": [
+      {"id": 827, "title": "1. The common processes of all living organisms"},
+      {"id": 828, "title": "2. Observing cells with a light microscope"}
+    ],
+    "174": [
+      {"id": 840, "title": "1. Food chains and food webs"}
+    ],
+    "300": [
+      {"id": 1001, "title": "1. Place value in large numbers"}
+    ],
+    "225": [
+      {"id": 1101, "title": "1. The human gas exchange system"}
+    ],
+    "88": [
+      {"id": 431, "title": "Quadratic equations", "objectives": ["Solve by factorising", "Solve using the formula"]},
+      {"id": 432, "title": "Completing the square", "objectives": [{"text": "Write a quadratic in completed-square form"}]}
+    ]
+  }
+}

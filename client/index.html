@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/logos/logo-new.png" />
+    <!-- Home-screen icon and app name when the site is added to a phone (#1228) -->
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/icons/app/apple-touch-icon.png" />
+    <meta name="apple-mobile-web-app-title" content="Resourceful" />
+    <meta name="application-name" content="Resourceful Learning" />
+    <meta name="theme-color" content="#001333" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Resourceful Learning </title>
+    <meta name="description" content="Resourceful Learning " />
+    <meta name="keywords" content="Resourceful Learning, UK" />
+    <!-- Preload hero video for instant start -->
+    <link rel="preload" as="video" href="/images/hero-video.mp4" type="video/mp4" />
+    <link rel="preload" as="image" href="/images/new%20images/new-hero.png" />
+    <!-- Allow embedding videos (YouTube/Vimeo) and Google Docs/Drive slides under CSP -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https:; style-src 'self' 'unsafe-inline' https:; font-src 'self' data: https://fonts.gstatic.com https://fonts.googleapis.com; script-src 'self' 'unsafe-inline' 'unsafe-eval' https: https://www.youtube.com https://www.youtube-nocookie.com https://s.ytimg.com; frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://docs.google.com https://drive.google.com https://accounts.google.com; child-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://docs.google.com https://drive.google.com https://accounts.google.com; connect-src 'self' http://localhost:5002 https:; media-src 'self' blob: data: https:;" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

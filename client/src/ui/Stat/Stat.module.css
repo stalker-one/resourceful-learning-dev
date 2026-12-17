@@ -1,0 +1,24 @@
+.stat { display: flex; align-items: center; gap: var(--space-4); }
+.center { flex-direction: column; text-align: center; }
+.icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 3rem;
+  height: 3rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-blue-50);
+  color: var(--color-primary);
+  font-size: 1.5rem;
+}
+.body { min-width: 0; }
+.valueRow { display: flex; align-items: baseline; gap: 0.375rem; }
+.value { font-size: var(--text-display-sm); font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+.brand .value { color: var(--color-primary-strong); }
+.success .value { color: var(--color-success); }
+.warn .value { color: var(--color-warn); }
+.danger .value { color: var(--color-danger); }
+.neutral .value { color: var(--color-ink); }
+.unit { font-size: var(--text-body); font-weight: 600; color: var(--color-ink); }
+.label { margin-top: 0.25rem; font-size: var(--text-body-sm); color: var(--color-ink-muted); }
+.hint { margin-top: 0.25rem; font-family: var(--font-accent); font-size: 1.125rem; color: var(--color-violet); }

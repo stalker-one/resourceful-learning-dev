@@ -1,0 +1,228 @@
+/*
+ * The builder workbench (#241, reworked in #245).
+ *
+ * Each pane bounds itself to the window and scrolls its own content. The page used to try to be
+ * exactly `100dvh` tall, which fought the admin shell's own scrolling: short steps left a dead
+ * band under the panes and the block palette simply ran off the bottom with no way to reach it.
+ * `max-height` plus `overflow-y: auto` does the job the viewport trick was meant to do, and
+ * degrades on its own when the content is short.
+ */
+.workbench {
+  display: grid;
+  gap: var(--space-4);
+  align-items: start;
+  /* Settings, then the sheet you are making. */
+  grid-template-columns: minmax(0, 1fr) minmax(0, 26rem);
+}
+
+/* Step 2 is the three-pane one the design shows: blocks | layout | live preview. */
+.workbenchLayout {
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 23rem);
+}
+
+.pane {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+  /* Room for the shell's bar, the page band and the step rail. */
+  max-height: calc(100dvh - 15rem);
+  min-height: 22rem;
+  overflow-y: auto;
+}
+
+/* The block editor is itself two panes, each scrolling on its own, so this card clips rather than
+   scrolls. That makes it the one card where the step controls can be pushed out of sight — so it
+   is a column: the editor takes whatever is left and scrolls inside, and Back / Next keep their
+   place at the foot where they stay reachable (#260). */
+.paneFlush {
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4);
+  max-height: calc(100dvh - 15rem);
+  min-height: 22rem;
+  overflow: hidden;
+}
+
+/* Everything above the controls shares the room that is left. */
+.paneFlush > *:not(.steps) {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.paneFlush > .steps {
+  flex: 0 0 auto;
+}
+
+.paneTitle {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-body);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.paneHint {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+.fields {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  align-items: start;
+}
+
+.switches {
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+
+.section + .section {
+  margin-top: var(--space-6);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
+}
+
+.sectionTitle {
+  margin: 0 0 var(--space-3);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+/* Preview pane: the page itself fills what is left under its heading. */
+.previewHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.previewBody {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.colour {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+}
+
+.colourRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Back / Next, so the five steps can be walked without hunting for the rail (#245). */
+.steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+/* The last step's actions, where Next would be. */
+.stepsEnd {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* The way back to the list. It was plain small text and read as a label (#271). */
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--color-primary, #2f6bb3);
+  text-decoration: none;
+}
+
+.backLink:hover { text-decoration: underline; }
+.backLink:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.stepsWhere {
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+/* Review step: what this template changes, against the key stage it inherits from. */
+.changes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.change {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: 0.6rem;
+  background: var(--color-surface);
+}
+
+.changeName { font-weight: 600; }
+
+.changeValue {
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+  text-align: right;
+}
+
+.untouched {
+  padding: var(--space-5);
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+
+.status {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+.statusError { color: var(--color-danger, #b42318); }
+
+.file { display: none; }
+
+.footerActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border);
+}
+
+/* Below a laptop the preview goes under the settings and the page scrolls normally — a phone
+   cannot show a sheet and its settings side by side, and pretending otherwise helps nobody. */
+@media (max-width: 68rem) {
+  .workbench,
+  .workbenchLayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pane,
+  .paneFlush {
+    max-height: none;
+    overflow: visible;
+  }
+}

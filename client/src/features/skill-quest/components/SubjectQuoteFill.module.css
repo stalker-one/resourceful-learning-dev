@@ -1,0 +1,48 @@
+/* Fills leftover subject-grid cells on the four-column hub row (#525). */
+.quote {
+  box-sizing: border-box;
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  align-self: stretch;
+  min-height: 10rem;
+  height: 100%;
+  padding: 1.1rem 1.15rem;
+  border-radius: 1rem;
+  border: 2px solid color-mix(in srgb, var(--color-primary) 18%, white);
+  background:
+    radial-gradient(circle at 18% 20%, color-mix(in srgb, var(--color-primary) 16%, transparent), transparent 42%),
+    linear-gradient(160deg, #dbeafe 0%, #e0f2fe 48%, #eef2ff 100%);
+  color: var(--color-ink);
+  pointer-events: none;
+}
+
+@media (min-width: 1280px) {
+  .quote {
+    display: flex;
+  }
+}
+
+.mark {
+  margin: 0 0 0.45rem;
+  font-size: 1.75rem;
+  line-height: 1;
+  color: color-mix(in srgb, var(--color-primary) 70%, var(--color-ink));
+}
+
+.text {
+  margin: 0;
+  font-family: var(--font-accent);
+  font-size: clamp(1.15rem, 1.5vw, 1.45rem);
+  line-height: 1.2;
+  color: var(--color-ink);
+}
+
+.attr {
+  margin: 0.55rem 0 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}

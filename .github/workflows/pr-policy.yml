@@ -1,0 +1,115 @@
+# One status for every policy question about a pull request: its title, its commit messages, the
+# issue it closes, who owns that issue, where it is allowed to point, and the absence of any
+# AI/tool attribution. The commit check used to be its own job in `CI`; two statuses for one
+# question was one too many (#839).
+name: PR policy
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened]
+    branches: [dev, master]
+
+concurrency:
+  group: pr-policy-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  # `contents`, for the checkout the commit-message step needs: an explicit permissions block
+  # defaults every scope it does not name to none, and the job had no checkout before.
+  contents: read
+  pull-requests: read
+  issues: read
+
+jobs:
+  pr-policy:
+    # Named for the status branch protection requires (#1178).
+    name: PR policy
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      # Bots write their own commit bodies and we cannot change them: Dependabot ships a "Bumps
+      # [x] from a to b" paragraph, an `updated-dependencies:` block and a sign-off trailer, all
+      # of which this policy forbids. The checks below already exempt `*[bot]` authors, so this
+      # step has to agree or no dependency update could ever go green. Commits written by people
+      # are policed exactly as before.
+      # Not on a release PR either. `dev` into `master` carries every commit since the last tag
+      # — 561 of them this time — and each was already policed on the way into `dev`. Re-reading
+      # that history at release time can only fail: GitHub writes its own two-line body on a
+      # squash merge, and none of it is ours to change afterwards. The title and `Closes #N`
+      # rules below already skip a release for the same reason.
+      - name: Commit messages (one line, no attribution)
+        if: ${{ !endsWith(github.event.pull_request.user.login, '[bot]') && !(github.event.pull_request.base.ref == 'master' && github.event.pull_request.head.ref == 'dev') }}
+        run: |
+          chmod +x scripts/check-commit-msg.sh
+          scripts/check-commit-msg.sh --range "${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}"
+
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const pr = context.payload.pull_request;
+            const title = pr.title || '';
+            const body = pr.body || '';
+            const author = pr.user?.login || '';
+            const isBot = author.endsWith('[bot]');
+            const isRelease = pr.base.ref === 'master' && pr.head.ref === 'dev';
+            const errors = [];
+
+            const titleRe = /^(feat|fix|chore|docs|refactor|test|ci|perf|style|build|revert)(\([a-z0-9][a-z0-9._-]*\))?!?: [^ ].{0,69}$/;
+            if (!isRelease && !titleRe.test(title)) {
+              errors.push(`Title must be a single-line conventional summary "type(scope): summary" (max 72 chars). Got: "${title}"`);
+            }
+
+            const forbidden = /(co-authored-by|signed-off-by|generated[- ]with|generated[- ]by|claude|anthropic|chatgpt|copilot|claude-session|session_[0-9a-z]|noreply@anthropic|🤖)/i;
+            if (forbidden.test(title) || forbidden.test(body)) {
+              errors.push('PR title/body must not contain AI/tool attribution (Co-Authored-By, "Generated with", session links, etc.).');
+            }
+
+            const issueRe = /(close[sd]?|fix(e[sd])?|resolve[sd]?)\s+#\d+/i;
+            if (!isBot && !isRelease && !issueRe.test(body)) {
+              errors.push('PR body must reference its issue with "Closes #<n>" (or Fixes/Resolves).');
+            }
+
+            // Ownership: the PR author must be an assignee of the linked issue(s).
+            const linked = [...body.matchAll(/(?:close[sd]?|fix(?:e[sd])?|resolve[sd]?)\s+#(\d+)/gi)].map(m => Number(m[1]));
+            if (!isBot && !isRelease && linked.length) {
+              const { owner, repo } = context.repo;
+              for (const n of linked) {
+                let issue;
+                try { issue = (await github.rest.issues.get({ owner, repo, issue_number: n })).data; }
+                catch { errors.push(`Linked issue #${n} does not exist.`); continue; }
+                if (issue.pull_request) { errors.push(`#${n} is a pull request, not an issue.`); continue; }
+                const assignees = (issue.assignees || []).map(a => a.login);
+                if (!assignees.includes(author)) {
+                  errors.push(`Issue #${n} is assigned to [${assignees.join(", ") || "nobody"}], not to @${author}. Only the assignee may open a PR for an issue (docs/workflow/ownership-and-sprints.md).`);
+                }
+                // Sprint order: warn if an earlier open milestone still has the author's open issues.
+                if (issue.milestone) {
+                  const milestones = (await github.rest.issues.listMilestones({ owner, repo, state: "open", per_page: 100 })).data
+                    .filter(m => /^Sprint \d+/.test(m.title))
+                    .sort((a, b) => Number(a.title.match(/\d+/)[0]) - Number(b.title.match(/\d+/)[0]));
+                  for (const m of milestones) {
+                    if (m.number === issue.milestone.number) break;
+                    const mine = (await github.rest.issues.listForRepo({ owner, repo, state: "open", milestone: String(m.number), assignee: author, per_page: 100 })).data
+                      .filter(i => !i.pull_request && i.number !== n && !(i.labels || []).some(l => l.name === "blocked"));
+                    if (mine.length) {
+                      core.warning(`Sprint order: "${m.title}" still has ${mine.length} open issue(s) assigned to @${author} (e.g. #${mine[0].number}). Finish or mark them blocked before working on #${n} (${issue.milestone.title}).`);
+                      break;
+                    }
+                  }
+                }
+              }
+            }
+
+            if (pr.base.ref === 'master' && !isRelease && !pr.head.ref.startsWith('hotfix/')) {
+              errors.push('Only release PRs from dev, or hotfix/* branches, may target master.');
+            }
+
+            if (errors.length) {
+              core.setFailed(errors.join('\n'));
+            } else {
+              core.info('PR policy OK');
+            }

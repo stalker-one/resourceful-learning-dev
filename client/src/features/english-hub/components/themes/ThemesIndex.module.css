@@ -1,0 +1,283 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.5rem;
+  background: linear-gradient(120deg, #1a1033 0%, #3b1a4f 55%, #7c2d12 100%);
+  box-shadow: 0 14px 32px rgb(48 20 84 / 18%);
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(14 8 28 / 90%) 0%, rgb(14 8 28 / 60%) 50%, rgb(14 8 28 / 10%) 85%);
+}
+
+.inner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.45rem;
+  padding: 1.5rem 1.75rem;
+  color: #fff;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(255 255 255 / 82%);
+}
+
+.title {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: #fff;
+}
+
+.title em {
+  color: #f5c76b;
+}
+
+.lead {
+  max-width: 26rem;
+  margin: 0;
+  padding-left: 0.85rem;
+  border-left: 3px solid #8b5cf6;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: rgb(255 255 255 / 90%);
+}
+
+.progress {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.35rem 0 0;
+  padding: 0.3rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgb(255 255 255 / 14%);
+}
+
+.progress svg {
+  color: #4ade80;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #ebe5f4;
+  border-radius: 1.1rem;
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(48 20 84 / 6%);
+}
+
+.art {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  font-size: 1.3rem;
+}
+
+.done {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.85rem 0.95rem 0.95rem;
+}
+
+.cardTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1f1534;
+}
+
+.cardIcon {
+  font-size: 1.25rem;
+}
+
+.summary {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #4b4363;
+}
+
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.people li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #3b1f73;
+  background: #f4effc;
+}
+
+.people svg {
+  font-size: 0.9rem;
+  color: #6d3fd0;
+}
+
+.explore {
+  margin-top: auto;
+  padding: 0.5rem 1rem;
+  font-size: 0.8rem;
+}
+
+.start {
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e3dcef;
+  border-radius: 1.1rem;
+  background: linear-gradient(120deg, #fff, #f6f2fc);
+}
+
+.startIcon {
+  font-size: 1.9rem;
+  color: #dc2626;
+}
+
+.startTitle {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2e1a5c;
+}
+
+.startText {
+  margin: 0;
+  padding-left: 1rem;
+  border-left: 1px solid #e3dcef;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  color: #3d3456;
+}
+
+.startActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.startActions svg:first-child {
+  color: inherit;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@container themes (width < 64rem) {
+  .start {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .startText,
+  .startActions {
+    grid-column: 1 / -1;
+  }
+
+  .startText {
+    padding-left: 0;
+    border-left: 0;
+  }
+}
+
+@container themes (width < 60rem) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container themes (width < 46rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container themes (width <= 30rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .art {
+    aspect-ratio: 16 / 7;
+  }
+
+  .inner {
+    padding: 1.15rem;
+  }
+
+  .hero {
+    border-radius: 1.1rem;
+  }
+
+  .startActions > * {
+    flex: 1 1 100%;
+  }
+}

@@ -1,0 +1,1599 @@
+/* Revision Roulette (#198), on the client's screens in
+   docs/design/2026-09-24-client/revision-roulette.jpg: an overview with two ways in, a wheel the
+   learner builds from their own topics, a dark spin stage, the pick, and what to do next. */
+
+.page {
+  max-width: none;
+  margin: 0;
+  /* A clear step of page between the fixed nav and the pictured banner, and the gutter every
+     tool page has (#1194). */
+  padding: calc(var(--site-nav-height, 4rem) + var(--space-5)) var(--space-page) 4rem;
+}
+
+/*
+ * The same column as every other tool page (#1194): the page itself runs edge to edge so its
+ * scene can, and what sits on it stops where theirs does (`--size-page-max` less the gutters).
+ */
+.page > *:not([data-level]) {
+  width: 100%;
+  max-width: calc(var(--size-page-max) - 2 * var(--space-page));
+  margin-inline: auto;
+}
+
+
+.hint {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--text-body-sm);
+}
+
+/* ---------- Wheel ---------- */
+
+.wheelWrap {
+  position: relative;
+  z-index: 2;
+  width: min(22rem, 100%);
+  margin: 0 auto;
+  padding: 0.85rem 0.55rem 0.55rem;
+  filter: drop-shadow(0 18px 28px rgb(15 23 42 / 14%));
+}
+
+.wheelGlow {
+  position: absolute;
+  inset: -1.25rem;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 42%, rgb(255 255 255 / 85%) 0%, transparent 52%),
+    radial-gradient(circle at 30% 25%, rgb(251 191 36 / 22%) 0%, transparent 45%),
+    radial-gradient(circle at 72% 68%, rgb(96 165 250 / 28%) 0%, transparent 48%),
+    radial-gradient(circle, rgb(167 139 250 / 20%) 0%, transparent 68%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* A soft top-light sheen over the flat wedges for a clean glossy finish (#559). It sits above
+   the wheel and does not rotate, so the highlight stays at the top while the wheel spins. */
+.wheelSheen {
+  position: absolute;
+  inset: 0.85rem 0.55rem 0.55rem;
+  z-index: 1;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 70% 55% at 50% 30%,
+    rgb(255 255 255 / 30%) 0%,
+    rgb(255 255 255 / 8%) 42%,
+    transparent 68%
+  );
+}
+
+/*
+ * Tip points into the winning segment at 12 o'clock (#459). White fill like the mock, with a
+ * sky stroke and shadow so it still reads against the white rim.
+ */
+.pointer {
+  position: absolute;
+  top: 0.15rem;
+  left: 50%;
+  width: 1.85rem;
+  height: 1.4rem;
+  transform: translateX(-50%);
+  z-index: var(--z-raised);
+  overflow: visible;
+  fill: #ffffff;
+  stroke: #93c5fd;
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 3px 6px rgb(15 23 42 / 28%));
+  pointer-events: none;
+}
+
+.wheel {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-full);
+  box-shadow:
+    0 0 0 6px #ffffff,
+    0 0 0 10px #0f172a,
+    0 20px 40px rgb(15 23 42 / 22%),
+    0 4px 12px rgb(15 23 42 / 12%);
+  /* The rotation itself is set inline by the page — the one dynamic value the kit allows. */
+  transition: transform 3.2s cubic-bezier(0.17, 0.67, 0.21, 1);
+}
+
+.hub {
+  position: absolute;
+  left: 50%;
+  top: calc(50% + 0.15rem);
+  width: 26%;
+  z-index: 2;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+/* The RL logo (our favicon) on a white disc in the middle of the wheel (#559). */
+.hubBadge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 16%;
+  box-sizing: border-box;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow:
+    0 0 0 5px rgb(255 255 255 / 92%),
+    0 10px 22px rgb(15 23 42 / 22%);
+}
+
+.hubLogo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Same easing as .wheel so counter-rotated labels stay screen-upright while spinning (#456). */
+.sliceLabelCounter {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: transform 3.2s cubic-bezier(0.17, 0.67, 0.21, 1);
+}
+
+.wheelDisc {
+  fill: #ffffff;
+}
+
+.wheelRim {
+  fill: none;
+  stroke: #0f172a;
+  stroke-width: 3.6;
+}
+
+.sliceLabel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.18em;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0.1rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: center;
+  color: #ffffff;
+  line-height: 1.12;
+  pointer-events: none;
+  font-family: inherit;
+}
+
+.sliceIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.65em;
+  line-height: 1;
+  color: #ffffff;
+  filter: drop-shadow(0 1px 2px rgb(15 23 42 / 32%));
+}
+
+/* Full topic name, wrapped on whole words and clamped to a couple of lines so a long name ends
+   in a single ellipsis instead of being clipped mid-word on every line. Bold white type with a
+   firm shadow reads prominently on the flat colours (#559). */
+.sliceTopic {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--slice-lines, 2);
+  line-clamp: var(--slice-lines, 2);
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 0.92em;
+  font-weight: 800;
+  line-height: 1.12;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
+  text-shadow: 0 1px 3px rgb(15 23 42 / 38%);
+}
+
+.wheelInstant,
+.wheelInstant .sliceLabelCounter {
+  transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wheel,
+  .sliceLabelCounter {
+    transition: none;
+  }
+}
+
+/* ---------- Overview ---------- */
+
+.hero {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 1.75rem;
+  border-radius: 1.5rem;
+  background: linear-gradient(120deg, #eef2ff 0%, #f6f1ff 55%, #eefaff 100%);
+}
+
+.heroText {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.heroTitle {
+  margin: 0 0 0.35rem;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.05;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.heroAccent {
+  color: var(--color-primary);
+}
+
+.heroLead {
+  margin: 0;
+  font-size: 1.0625rem;
+  color: var(--color-ink-muted);
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: 0.85rem 1rem;
+  border-radius: 1.15rem;
+  color: var(--color-ink);
+  background: color-mix(in srgb, var(--tone, var(--color-primary)) 14%, var(--color-surface));
+}
+
+.benefit[data-tone='blue'] { --tone: var(--color-primary); }
+.benefit[data-tone='violet'] { --tone: var(--color-violet); }
+.benefit[data-tone='rose'] { --tone: #db2777; }
+.benefit[data-tone='green'] { --tone: var(--color-success); }
+
+.benefitCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.benefitCopy strong {
+  font-size: var(--text-body-sm);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.benefitText {
+  font-size: var(--text-caption);
+  font-weight: 500;
+  line-height: 1.35;
+  color: var(--color-ink-muted);
+}
+
+.benefitIcon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--tone, var(--color-primary)) 16%, var(--color-surface));
+  color: var(--tone, var(--color-primary));
+  font-size: 1.1rem;
+}
+
+.heroWheel {
+  flex: 0 0 auto;
+  width: clamp(9rem, 26vw, 15rem);
+}
+
+.heroWheel .wheelWrap {
+  width: 100%;
+  padding: 0.35rem;
+}
+
+.heroWheel .wheelGlow {
+  inset: -0.15rem;
+}
+
+.ways {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 1rem;
+}
+
+.way {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--color-border);
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+}
+
+.way[aria-disabled='true'] {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.wayIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  background: #e6f0ff;
+  color: var(--color-primary);
+  font-size: 1.5rem;
+}
+
+.wayBuild {
+  background: #e6f0ff;
+  color: #2f6bb3;
+}
+
+.waySurprise {
+  background: #ede7ff;
+  color: #6d5efc;
+}
+
+.wayText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.wayTitle {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.wayBody {
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.wayGo {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: var(--color-ink-muted);
+  font-size: 1.25rem;
+}
+
+/* ---------- Build your wheel ---------- */
+
+.buildHead {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.back {
+  padding: 0.5rem;
+  border-radius: 50%;
+}
+
+.buildTitle {
+  margin: 0;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.buildLead {
+  margin: 0.15rem 0 0;
+  color: var(--color-ink-muted);
+}
+
+/* The word the design underlines by hand. */
+.buildTitleWord {
+  position: relative;
+  color: var(--color-primary);
+}
+
+.buildTitleWord::after {
+  content: '';
+  position: absolute;
+  left: -0.04em;
+  right: -0.04em;
+  bottom: 0.02em;
+  height: 0.1em;
+  border-radius: 999px;
+  background: var(--color-secondary);
+}
+
+/* The back chip sits down from the top of the artwork, not against the banner edge. */
+.heroBand header a {
+  margin-top: 0.85rem;
+}
+
+/* The rail grows a little with the page so the chosen topics, the time and the spin button stay
+   readable beside a main column that now fills the screen. */
+.buildLayout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(20rem, 22vw, 26rem);
+  gap: 1.25rem;
+  align-items: start;
+  padding: 0 var(--space-page);
+}
+
+.buildMain {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+/*
+ * The tinted square a subject or a topic wears. At 2rem with a 1.1rem glyph inside it the mark
+ * read as a smudge rather than as a picture of the thing — which is the whole point of giving
+ * each topic its own (#320).
+ */
+.topicChipIcon,
+.selectedIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--tone, var(--color-primary)) 14%, #ffffff);
+  color: var(--tone, var(--color-primary));
+  font-size: 0.8125rem;
+  font-weight: 800;
+}
+
+.topicChipText {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  text-align: left;
+}
+
+.topicChipWhat {
+  font-size: var(--text-small);
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+.selectedRoom {
+  margin: 0.6rem 0 0;
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+/* The one thing this screen is for. */
+.spinCta {
+  background-image: var(--gradient-brand);
+  border-color: transparent;
+}
+
+/* "Not sure? Surprise me" — a wheel built from the learner's own subjects. */
+.surprise {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.surpriseIcon {
+  display: inline-flex;
+  color: var(--color-violet);
+  font-size: 1.4rem;
+}
+
+.surpriseText {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+.surpriseText strong { color: var(--color-ink); }
+
+/* The way back into the wheel from the spin screen (#270). */
+.customise {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0;
+  width: 100%;
+  max-width: 20rem;
+  padding: 0.85rem 1rem;
+  border: 2px solid rgb(15 23 42 / 8%);
+  border-radius: 1.15rem;
+  background: rgb(255 255 255 / 88%);
+  box-shadow: 0 10px 28px rgb(15 23 42 / 10%);
+  backdrop-filter: blur(8px);
+  color: var(--color-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.customise:hover { border-color: #7c6cf0; }
+.customise:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+.customiseIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: 0.75rem;
+  background: #eef2ff;
+  color: #5b6cf0;
+  font-size: 1.1rem;
+}
+
+.customiseText {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: var(--text-small);
+  color: var(--color-ink-muted);
+}
+
+/* The status under the wheel reads as a pill, as the design has it. */
+.statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+
+.topicPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.topicHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.topicTitle {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.topicSearch {
+  position: relative;
+  flex: 1 1 14rem;
+  min-width: 0;
+}
+
+.topicSearchIcon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-ink-muted);
+  pointer-events: none;
+}
+
+.topicSearchInput {
+  padding-left: 2.25rem;
+  border-radius: 999px;
+}
+
+/* Topic cards fill the width they are given, three or four across on a wide screen rather than
+   a long single file. `auto-fill` with a generous minimum keeps a card wide enough for its name
+   and its subject to sit on one line each. */
+.topicGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.topicChip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.7rem 0.75rem 0.7rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+  background: var(--color-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  cursor: pointer;
+  text-align: left;
+}
+
+.topicChip:hover:not(:disabled) {
+  border-color: var(--color-primary);
+}
+
+.topicChip:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.topicChip:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.topicChipOn {
+  border-color: var(--color-primary);
+  background: #eff6ff;
+  color: var(--color-primary);
+}
+
+.topicChipName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.topicChipAdd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #ffffff;
+  font-size: 0.9rem;
+}
+
+.selected {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  position: sticky;
+  top: 6rem;
+}
+
+.selectedCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.selectedHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.selectedTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.selectedCount {
+  color: var(--color-ink-muted);
+  font-weight: 600;
+}
+
+.clearAll {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.selectedList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.selectedItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface-muted, #f8fafc);
+  font-size: 0.875rem;
+}
+
+.selectedText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.selectedName {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+
+/* The wheel mixes subjects, so a chosen topic says which one it came from. */
+.selectedWhat {
+  font-size: var(--text-caption);
+  color: var(--color-ink-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.remove {
+  flex: 0 0 auto;
+  border: 0;
+  background: none;
+  padding: 0.15rem;
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.remove:hover {
+  color: #d6336c;
+}
+
+.remove:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- Spin stage ---------- */
+
+.spinPage {
+  --roulette-ink: #1e293b;
+  position: relative;
+  isolation: isolate;
+  margin: 0 auto;
+  max-width: none;
+  min-height: calc(100vh - var(--site-nav-height, 4rem));
+  padding: 0 0 4rem;
+  background-color: #f4f6fb;
+  overflow: hidden;
+}
+
+.spinPage::before {
+  content: '';
+  position: absolute;
+  inset: 8% 12% auto;
+  height: min(28rem, 55vh);
+  z-index: 0;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 70%) 0%, transparent 68%);
+  filter: blur(4px);
+}
+
+.spinPage::after {
+  content: none;
+}
+
+.spinPage > * {
+  position: relative;
+  z-index: 1;
+  max-width: var(--size-page-max);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/*
+ * The wheel in the middle of the page, the tool's name down the left and the way back into the
+ * wheel on the right — the arrangement the team's design asks for (#304).
+ */
+.stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--space-5);
+  overflow: hidden;
+  padding: 0.85rem 0 2.75rem;
+}
+
+/* The desk scene starts under the fixed nav. The extra top padding is sky between
+   the nav and the back link; the picture paints it, so the gap is not a white bar. */
+.spinPage > .stage {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: calc(var(--site-nav-height, 4rem) + 1.75rem) var(--space-page) 2.75rem;
+  background-color: #c5e4fb;
+  background-image: url("/revision%20roullet-wheel.png");
+  background-repeat: no-repeat;
+  background-position: center top;
+  background-size: cover;
+}
+
+.stageIntro {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  padding-top: 0.75rem;
+}
+
+.stageAside {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 0.75rem;
+}
+
+.wheelStage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  width: min(100%, 36rem);
+  padding: 0.25rem 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.stage .wheelWrap {
+  width: min(32rem, 78vw);
+}
+
+.spinWheelBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-width: 14.5rem;
+  margin: 0.15rem 0 0;
+  padding: 0.9rem 1.85rem;
+  border: 0;
+  border-radius: 999px;
+  background-image: var(--gradient-brand);
+  box-shadow: 0 12px 28px color-mix(in srgb, var(--color-primary) 32%, transparent);
+  color: var(--color-on-primary);
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.spinWheelBtn:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+
+.spinWheelBtn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.spinWheelBtn:disabled {
+  cursor: progress;
+  opacity: 0.92;
+}
+
+.liveStatus {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.spinning {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin: 0.35rem 0 0;
+  padding: 0.85rem 1.6rem;
+  border-radius: 999px;
+  border: 2px solid rgb(15 23 42 / 8%);
+  background: rgb(255 255 255 / 90%);
+  box-shadow: 0 10px 28px rgb(15 23 42 / 12%);
+  backdrop-filter: blur(6px);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  max-width: min(28rem, 92vw);
+  text-align: center;
+}
+
+.spinner {
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 2px solid var(--color-border);
+  border-top-color: var(--color-primary, #2f6bb3);
+  border-radius: 50%;
+  animation: spinner 0.9s linear infinite;
+}
+
+@keyframes spinner {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.stageHint {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.stageFoot {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0 0;
+}
+
+.spinBody {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 2.25rem 0 0;
+}
+
+/* The pick and Keep going sit across the page, the same width as the wheel band. */
+.spinPage > .spinBody {
+  max-width: none;
+  width: 100%;
+  margin: 0;
+  padding: 2.25rem var(--space-page) 0;
+}
+
+/* Three columns need a wide screen. Below that the wheel leads and the rest follows it. */
+@media (max-width: 72rem) {
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage .backLink { order: -2; }
+  .stageIntro { padding-top: 0; order: -1; }
+  .stageAside { justify-content: flex-start; }
+}
+
+/* ---------- Confetti ---------- */
+
+.confetti {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confettiBit,
+.confettiRound,
+.confettiRibbon {
+  position: absolute;
+  top: -6%;
+  animation-name: confettiFall;
+  animation-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+  animation-iteration-count: 1;
+  animation-fill-mode: forwards;
+  opacity: 0;
+}
+
+.confettiBit {
+  width: 0.45rem;
+  height: 0.75rem;
+  border-radius: 1px;
+}
+
+.confettiRound {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+}
+
+.confettiRibbon {
+  width: 0.35rem;
+  height: 1rem;
+  border-radius: 999px;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, -8vh, 0) rotate(0deg) scale(0.6);
+    opacity: 0;
+  }
+
+  12% {
+    opacity: 1;
+  }
+
+  100% {
+    transform: translate3d(var(--drift, 0px), 105vh, 0) rotate(var(--spin, 540deg));
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+
+  .spinner {
+    animation: none;
+  }
+}
+
+/* ---------- Result ---------- */
+
+.result {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.resultLead {
+  position: relative;
+  margin: 0;
+  padding: 0.5rem 0 0.25rem;
+  text-align: center;
+}
+
+.resultLeadText {
+  display: inline-block;
+  font-size: clamp(1.4rem, 3.5vw, 2rem);
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.resultLeadText::before,
+.resultLeadText::after {
+  content: '';
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin: 0 0.65rem;
+  border-radius: 2px;
+  background: linear-gradient(135deg, #a78bfa, #38bdf8);
+  transform: rotate(45deg);
+  vertical-align: middle;
+  opacity: 0.85;
+}
+
+.resultCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border: 1px solid rgb(226 232 240 / 90%);
+  box-shadow: 0 16px 40px rgb(15 23 42 / 6%);
+}
+
+.resultHead {
+  display: flex;
+  gap: 0.875rem;
+}
+
+.resultBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+  background: #e4f8ee;
+  color: #128a5b;
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.resultText {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.resultTopic {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.resultWhere {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.resultKind {
+  text-transform: none;
+}
+
+.resultBlurb {
+  margin: 0.25rem 0 0;
+  color: var(--color-ink);
+}
+
+.resultActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.resultActions > a {
+  flex: 1 1 14rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fact {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+  font-size: 0.8125rem;
+  color: var(--color-ink-muted);
+}
+
+.fact svg {
+  flex: 0 0 auto;
+  font-size: 1.15rem;
+  color: var(--color-primary);
+}
+
+.fact span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.fact strong {
+  color: var(--color-ink);
+  font-size: 0.875rem;
+}
+
+.notWhat {
+  margin: 0.5rem 0 0;
+  text-align: center;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.resultNav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.editWheel {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.55rem 1.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  font-weight: 700;
+  color: var(--color-ink);
+  text-decoration: none;
+}
+
+.editWheel:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+/* ---------- Keep going ---------- */
+
+.keepGoing {
+  margin-top: 0;
+}
+
+.keepPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: 1.35rem 1.4rem 1.5rem;
+  border: 1px solid rgb(226 232 240 / 90%);
+  border-radius: 1.25rem;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 12px 32px rgb(15 23 42 / 5%);
+}
+
+.keepHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.keepTitle {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.keepStats {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.keepStat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  min-width: 5.5rem;
+  padding: 0.65rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+  background: var(--color-surface-muted, #f8fafc);
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
+.recentBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.recentRow {
+  display: flex;
+  gap: 0.65rem;
+  margin: 0;
+  padding: 0.15rem 0 0.1rem;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+}
+
+.recentRow > li {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  min-width: min(100%, 14rem);
+}
+
+.recentItem {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 100%;
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.875rem;
+  background: var(--color-surface-muted, #f8fafc);
+}
+
+.recentCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.recentGo {
+  flex: 0 0 auto;
+  color: var(--color-ink-muted);
+  font-size: 1rem;
+}
+
+.keepLower {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.85rem;
+}
+
+@media (min-width: 48rem) {
+  .keepLower {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: stretch;
+  }
+}
+
+.usefulTitle {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.usefulTitle svg {
+  color: #eab308;
+}
+
+.keepStat svg {
+  color: var(--color-primary);
+  font-size: 1.1rem;
+}
+
+.keepStat strong {
+  font-size: 1.125rem;
+  color: var(--color-ink);
+}
+
+.recentCard,
+.usefulCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.recentTitle {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.recentList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recentBadge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.75rem;
+  background: #eff6ff;
+  color: var(--color-primary);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.recentTopic {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--color-ink);
+}
+
+.newWheel {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  background: var(--color-surface);
+  text-decoration: none;
+  color: inherit;
+}
+
+.newWheel:hover {
+  border-color: var(--color-primary);
+}
+
+.usefulList {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.usefulList li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.usefulList svg {
+  color: #16a34a;
+}
+
+@media (max-width: 60rem) {
+  .benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .buildLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .selected {
+    position: static;
+  }
+}
+
+@media (max-width: 40rem) {
+  .benefits {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 48rem) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .heroWheel {
+    align-self: center;
+    width: clamp(8rem, 50vw, 12rem);
+  }
+}
+
+/* ---------- colourful marks (#289) ---------- */
+
+/*
+ * The same palette as the Worksheet Builder and Test Me, so a subject and a difficulty look the
+ * same wherever they appear. The subject marks already take their colour from the wheel through
+ * --tone; these are the option tiles, which take theirs from the meaning.
+ */
+/* The mark and its six colours live in `ui/TileIcon` now, scoped to the mark (#981). */
+
+/* A topic mark on a card wears the subject colour, not the wheel index colour. */
+.topicChipIcon[data-tone],
+.selectedIcon[data-tone] {
+  background: color-mix(in srgb, var(--tone-colour) 14%, #ffffff);
+  color: var(--tone-colour);
+  font-size: 1.45rem;
+  font-weight: 500;
+}
+
+.minutesCard {
+  margin-top: 0.75rem;
+}
+
+/* ---------- the spin page's hero (#304) ---------- */
+
+/* The same way back the other tools put above their hero, so every tool is left the same way. */
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  grid-column: 1 / -1;
+  justify-self: start;
+  margin: 0;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 86%);
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  color: var(--roulette-ink, var(--color-ink));
+  text-decoration: none;
+  box-shadow: 0 1px 2px rgb(15 23 42 / 8%);
+}
+
+.backLink:hover { color: var(--color-primary, #2f6bb3); }
+.backLink:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/*
+ * The tool says its own name here. The spin screen used to open straight onto the wheel with no
+ * heading anywhere, which left a learner arriving from a link with nothing telling them what
+ * they were looking at.
+ */
+.stageTitle {
+  margin: 0;
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--roulette-ink, var(--color-ink));
+  text-wrap: balance;
+  text-shadow: 0 1px 0 rgb(255 255 255 / 85%), 0 0 16px rgb(255 255 255 / 75%);
+}
+
+.stageLede {
+  margin: 0.85rem 0 0;
+  max-width: 22rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--roulette-ink, var(--color-ink));
+  text-shadow: 0 1px 0 rgb(255 255 255 / 85%), 0 0 16px rgb(255 255 255 / 75%);
+}
+
+/* --- the world the wheel turns in (#982) --------------------------------- */
+
+/* Same arrangement as Test Me and the flashcards deck: the drawing is behind, everything the
+   learner touches is in front, and the stacking context stops at this page. */
+.page,
+.spinPage {
+  position: relative;
+  isolation: isolate;
+}
+
+.page > *:not([data-level]),
+.spinPage > *:not([data-level]) {
+  position: relative;
+  z-index: 1;
+}

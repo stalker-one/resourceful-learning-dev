@@ -1,0 +1,526 @@
+/*
+ * Profile Revision Planner (#370).
+ *
+ * A week you can scan: stats with a mark, the London Monday–Sunday range next to
+ * the columns, empty days that say what to do, Sunday as a rest day.
+ */
+.card {
+  position: relative;
+  overflow: hidden;
+  padding: 1.35rem 1.4rem 1.15rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.brand {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.brandIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--radius-md);
+  background: var(--color-violet-wash);
+  color: var(--color-primary);
+  font-size: 1.25rem;
+}
+
+.brand h2 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.brand p {
+  margin: 0.2rem 0 0;
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.add {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1.05rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--gradient-cta);
+  color: var(--color-on-primary);
+  font-size: var(--text-body-sm);
+  font-weight: 700;
+  box-shadow: var(--shadow-glow);
+  cursor: pointer;
+}
+
+.add:hover { box-shadow: var(--shadow-glow-strong); }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 1.1rem;
+}
+
+.stat {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.75rem 0.85rem;
+  border-radius: var(--radius-lg);
+}
+
+.statBody {
+  min-width: 0;
+  flex: 1;
+}
+
+.statIcon {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 2.15rem;
+  height: 2.15rem;
+  border-radius: 50%;
+  font-size: 1.1rem;
+}
+
+.stat p {
+  margin: 0;
+}
+
+.statLabel {
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.statValue {
+  font-size: 1.25rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--color-ink);
+}
+
+.statValue span {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.statHint {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.statWeek {
+  background: var(--color-blue-50);
+}
+.statWeek .statIcon { background: var(--color-surface); color: var(--color-primary); }
+.statWeek .statLabel { color: var(--color-primary); }
+
+.statTime {
+  background: var(--color-violet-wash);
+}
+.statTime .statIcon { background: var(--color-surface); color: var(--color-violet); }
+.statTime .statLabel { color: var(--color-violet); }
+
+.statStreak {
+  background: var(--color-amber-wash);
+}
+.statStreak .statIcon { background: var(--color-surface); color: var(--color-warn); }
+.statStreak .statLabel { color: var(--color-warn); }
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+}
+
+.weekNav {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.chevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-blue-50);
+  color: var(--color-ink-muted);
+  cursor: pointer;
+}
+
+.chevron:hover { background: var(--color-blue-100); color: var(--color-ink); }
+
+.range {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-left: 0.25rem;
+  font-size: var(--text-body-sm);
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.range svg { color: var(--color-primary); }
+
+.today {
+  border: 0;
+  background: none;
+  color: var(--color-primary);
+  font-size: var(--text-body-sm);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.today:hover { color: var(--color-primary-strong); }
+
+.gridWrap {
+  overflow-x: auto;
+  margin: 0 -0.15rem;
+  padding: 0 0.15rem 0.25rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.45rem;
+  min-width: 36rem;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  min-height: 11.5rem;
+  padding: 0.55rem 0.4rem 0.4rem;
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-muted);
+}
+
+.dayToday {
+  background: color-mix(in srgb, var(--color-blue-50) 80%, var(--color-surface));
+  box-shadow: inset 0 0 0 2px var(--color-primary);
+}
+
+.dayRest {
+  background: color-mix(in srgb, var(--color-blue-50) 35%, var(--color-surface));
+}
+
+.dayHead {
+  text-align: center;
+  margin-bottom: 0.45rem;
+}
+
+.dow {
+  display: block;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.dayToday .dow { color: var(--color-primary); }
+
+.date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.55rem;
+  height: 1.45rem;
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+}
+
+.datePast { color: color-mix(in srgb, var(--color-ink-muted) 55%, transparent); }
+
+.dateToday {
+  min-width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.empty,
+.rest {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  min-height: 3.4rem;
+  padding: 0.4rem 0.25rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  text-align: center;
+  color: var(--color-ink-muted);
+}
+
+.empty strong,
+.rest strong {
+  font-size: 0.65rem;
+  font-weight: 800;
+}
+
+.empty span,
+.rest span {
+  font-size: 0.6rem;
+  font-weight: 600;
+}
+
+.rest { background: color-mix(in srgb, var(--color-surface) 70%, transparent); }
+.rest svg { font-size: 1rem; }
+
+.session {
+  width: 100%;
+  padding: 0.4rem 0.45rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  text-align: left;
+  cursor: pointer;
+}
+
+.session:hover { box-shadow: var(--shadow-card); }
+
+.addDay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  margin-top: 0.4rem;
+  padding: 0.35rem 0.25rem;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-size: 0.65rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.addDay:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+  background: var(--color-blue-50);
+}
+
+.homework {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.4rem 0.45rem;
+  border: 1px solid color-mix(in srgb, var(--color-warn) 30%, var(--color-border));
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--color-amber-wash) 70%, var(--color-surface));
+  text-align: left;
+  cursor: pointer;
+}
+
+.homework:hover { box-shadow: var(--shadow-card); }
+
+.hwBadge {
+  display: inline-flex;
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-warn) 18%, #fff);
+  color: var(--color-warn);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.hwTitle {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--color-ink);
+  line-height: 1.3;
+}
+
+.hwMeta,
+.hwDue {
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.hwList {
+  list-style: none;
+  margin: 0 0 0.9rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.hwList button {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.6rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  text-align: left;
+  cursor: pointer;
+}
+
+.hwList button:hover { border-color: var(--color-primary); }
+
+.editGoal {
+  margin-top: 0.25rem;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--color-primary);
+  font-size: 0.7rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.goalPresets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+
+.goalChip {
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  padding: 0.15rem 0.5rem;
+  font-size: 0.65rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.goalChipOn,
+.goalChip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.undatedHint {
+  margin: 0.6rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+}
+
+.foot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 1rem;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--color-success) 10%, var(--color-surface));
+  color: color-mix(in srgb, var(--color-success) 70%, var(--color-ink));
+  font-size: var(--text-body-sm);
+  font-weight: 600;
+  text-align: center;
+}
+
+.hill {
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.15rem;
+  width: 2.6rem;
+  height: 1.15rem;
+  color: color-mix(in srgb, var(--color-success) 35%, transparent);
+  pointer-events: none;
+}
+
+@media (max-width: 40rem) {
+  .stats { grid-template-columns: 1fr; }
+  .head { flex-direction: column; }
+}
+
+/* Plan my week sits beside a quieter Add a session (#1031). */
+.headActions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.addQuiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.55rem 1rem;
+  border: 1.5px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: var(--text-body-sm);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.addQuiet:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+@media (max-width: 640px) {
+  .head {
+    flex-direction: column;
+  }
+
+  .headActions {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .headActions > button {
+    flex: 1 1 0;
+    justify-content: center;
+  }
+}

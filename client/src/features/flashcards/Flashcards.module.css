@@ -1,0 +1,3313 @@
+/*
+ * Smart Flashcards (#129).
+ *
+ * Everything here branches on `[data-band]`, set once on the page root from `core/keyStage/band`.
+ * Two audiences, one component tree: a Year 4 gets colour, bounce and one big card; a Year 11
+ * revising for a mock gets the same card with the volume turned down, because motion in front of
+ * somebody working against the clock is an obstacle, not a delight.
+ *
+ * The flip is a real 3-D rotation rather than a crossfade, because the card turning over is the
+ * one metaphor the whole tool rests on — and at `prefers-reduced-motion` it becomes an instant
+ * swap, which loses the charm and keeps the meaning.
+ */
+
+/*
+ * The page itself, gutters and all.
+ *
+ * `--space-page` and the nav-height offset are what every other tool page uses (Test Me, the
+ * Worksheet Builder, the Roulette). Without them this one ran edge to edge while the others sat
+ * inset, which is the first thing you notice putting the two side by side.
+ */
+.page {
+  --fc-radius: 24px;
+  --fc-accent: var(--color-primary);
+  --fc-accent-soft: var(--color-blue-100);
+  --fc-flip-ms: 520ms;
+  --fc-lift: 0 18px 40px color-mix(in srgb, var(--color-primary) 18%, transparent);
+  /*
+   * The scene (#972) is absolutely positioned against this, and `isolation` keeps its stacking
+   * context to this page: without it the drawing competes with the site header's own z-indexes.
+   */
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0 auto;
+  min-height: calc(100vh - var(--site-nav-height, 4rem));
+  padding: calc(var(--site-nav-height) + var(--space-5)) var(--space-page) 3rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 55%, #ffffff 100%);
+}
+
+/*
+ * The same column as every other tool page (#1194): the page itself runs edge to edge so its
+ * scene can, and what sits on it stops where theirs does (`--size-page-max` less the gutters).
+ */
+.page > *:not([data-level]) {
+  width: 100%;
+  max-width: calc(var(--size-page-max) - 2 * var(--space-page));
+  margin-inline: auto;
+}
+
+/* The exam years: squarer, quieter, denser. */
+.page[data-band='focused'] {
+  --fc-radius: 12px;
+  --fc-accent: var(--color-ink);
+  --fc-accent-soft: var(--color-surface-muted);
+  --fc-flip-ms: 220ms;
+  --fc-lift: 0 2px 10px rgb(15 23 42 / 8%);
+  gap: 1rem;
+}
+
+/* --- the deck list ------------------------------------------------------ */
+
+.decks {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.deck {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--fc-radius);
+  background: var(--color-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+}
+
+.deck:hover,
+.deck:focus-visible {
+  border-color: var(--fc-accent);
+  box-shadow: var(--fc-lift);
+}
+
+.page[data-band='playful'] .deck:hover,
+.page[data-band='playful'] .deck:focus-visible {
+  transform: translateY(-4px);
+}
+
+.deckTitle {
+  font-weight: 800;
+  font-size: 1.05rem;
+  color: var(--color-ink);
+}
+
+.page[data-band='playful'] .deckTitle {
+  font-size: 1.2rem;
+}
+
+.deckMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: var(--color-ink-muted);
+}
+
+.dueChip {
+  align-self: flex-start;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: var(--fc-accent-soft);
+  color: var(--fc-accent);
+}
+
+/* --- the card itself ---------------------------------------------------- */
+
+/*
+ * The card with an arrow either side, and everything else on its own line below.
+ *
+ * A row rather than a column because the arrows flank the card; the grade buttons and the
+ * keyboard hint claim a full line each so they sit under it rather than beside it.
+ */
+.stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+}
+
+.stage > .grade,
+.stage > p {
+  flex: 1 1 100%;
+}
+
+.card {
+  width: min(100%, 560px);
+  /*
+   * A minimum, not a fixed height (#1056).
+   *
+   * It was fixed so that a card never changed size when it was turned over — a card that
+   * resizes under a learner mid-read is its own problem. The cost was that anything longer
+   * than the box scrolled *inside* the card, which is worse: a scrollbar on a flashcard reads
+   * as a broken page, and on a phone it swallows the swipe.
+   *
+   * It still cannot resize mid-read, because both faces sit in the same grid cell below and the
+   * card is as tall as the taller of them — it is the same height face up and face down. It can
+   * now be taller than that minimum, and a long card simply runs a little past the fold.
+   */
+  min-height: 320px;
+  /* So it is a box on a phone as well, rather than a tall ribbon. */
+  min-width: min(100%, 16rem);
+  perspective: 1400px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.page[data-band='focused'] .card {
+  min-height: 240px;
+}
+
+/*
+ * The two faces share one grid cell (#1056).
+ *
+ * They used to be `position: absolute; inset: 0` inside a fixed-height card, which is the usual
+ * way to build a flip card and the reason content could never push it: an absolutely positioned
+ * face contributes nothing to its parent's height.
+ *
+ * Stacked in a single grid cell they both still occupy the same space — so the rotation is
+ * unchanged — but the cell is now as tall as the taller of the two. The card sizes to its own
+ * content, and is the same height on both sides, which is what stops it resizing mid-flip.
+ */
+.inner {
+  position: relative;
+  display: grid;
+  width: 100%;
+  min-height: 100%;
+  transform-style: preserve-3d;
+  transition: transform var(--fc-flip-ms) cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.flipped .inner {
+  transform: rotateY(180deg);
+}
+
+.face {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem;
+  border-radius: var(--fc-radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--fc-lift);
+  backface-visibility: hidden;
+  text-align: center;
+}
+
+.back {
+  transform: rotateY(180deg);
+  background: linear-gradient(140deg, var(--fc-accent-soft), var(--color-surface) 70%);
+}
+
+.page[data-band='focused'] .back {
+  background: var(--color-surface-muted);
+}
+
+.faceLabel {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.faceText {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+
+.page[data-band='playful'] .faceText {
+  font-size: 1.9rem;
+}
+
+.page[data-band='focused'] .faceText {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+
+/* --- grading ------------------------------------------------------------ */
+
+.grade {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.progressRow {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  /*
+   * 600px, not 560, and centred: the card row is 560 plus the two arrows' negative margins, so
+   * matching 560 left the pips flush left under a centred card. The header, the pips, the card
+   * and the hint were four different left edges on one screen (#1029).
+   */
+  width: min(100%, 600px);
+  margin-inline: auto;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+
+.track {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.page[data-band='focused'] .track {
+  height: 6px;
+}
+
+/* The mock-up's bar: thick enough for a child to read across the room. */
+.page[data-band='playful'] .progressPill .track {
+  width: clamp(6rem, 22vw, 16rem);
+  height: 14px;
+}
+
+.fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--fc-accent);
+  transition: width 240ms ease;
+}
+
+/* --- the end ------------------------------------------------------------ */
+
+.done {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.5rem 1.5rem;
+  text-align: center;
+  border-radius: var(--fc-radius);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+
+.score {
+  font-size: 2.75rem;
+  font-weight: 900;
+  color: var(--fc-accent);
+}
+
+.page[data-band='focused'] .score {
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.page[data-band='playful'] .score {
+  animation: pop 520ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pop {
+  0% {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/*
+ * Somebody who has asked for less motion gets less motion, in both bands. The flip becomes a cut
+ * and the celebration stops bouncing; neither carries information the words do not.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .inner,
+  .fill,
+  .deck {
+    transition-duration: 1ms;
+  }
+
+  .page[data-band='playful'] .deck:hover,
+  .page[data-band='playful'] .deck:focus-visible {
+    transform: none;
+  }
+
+  .page[data-band='playful'] .score {
+    animation: none;
+  }
+}
+
+/* --- the library: banner strip, filters, placeholders -------------------- */
+
+/*
+ * The page used to be a heading, a one-line skeleton and then whatever arrived. On an account
+ * with no decks that is about 200px of content, so the footer rode up under the header and the
+ * tool looked broken before it had said anything (#129). Everything below exists to give the page
+ * its own height while it waits, and to keep that height when the answer is "nothing yet".
+ */
+
+.benefits {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+
+.benefit strong {
+  display: block;
+  color: var(--color-ink);
+  font-size: 0.9rem;
+}
+
+.benefitIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 10px;
+  background: var(--fc-accent-soft);
+  color: var(--fc-accent);
+  font-size: 1.05rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: flex-end;
+}
+
+.search {
+  display: flex;
+  flex: 1 1 16rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding-left: 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+}
+
+.search input {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.search input:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.page[data-band='focused'] .search {
+  border-radius: 8px;
+}
+
+/*
+ * The page while it loads (#1007).
+ *
+ * Shaped like the page rather than like a loading indicator: the filter row, the heading row and
+ * a grid of deck-shaped cards. The sizes below are the real ones from `.deckArt`, `.deckTitle`
+ * and `.studyPill`, so nothing moves when the answer arrives.
+ */
+.pageSkeleton {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.25rem;
+}
+
+.skeletonFilters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.skeletonSearch {
+  flex: 1 1 18rem;
+  min-width: 12rem;
+}
+
+.skeletonHeadRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.deckSkeletonCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--fc-radius);
+  background: var(--color-surface);
+}
+
+/* The same 7.5rem panel a real deck leads with, so the grid does not resize under the reader. */
+.deckSkeletonArt {
+  display: block;
+  width: 100%;
+  /* The card's art is 5.25rem now (#1051); this was still the old 7.5rem one. */
+  height: 5.25rem;
+  border-radius: calc(var(--fc-radius) - 4px);
+}
+
+.deckSkeletonBody {
+  display: grid;
+  gap: 0.5rem;
+  justify-items: start;
+}
+
+.deckSkeletonPill {
+  margin-top: 0.35rem;
+  border-radius: 999px;
+}
+
+@media (max-width: 30rem) {
+  .deckSkeletonArt {
+    height: 6rem;
+  }
+}
+
+/*
+ * Explore: the seeded library, under the learner's own decks (#1009).
+ *
+ * A second shelf rather than more rows on the first one, because "decks I have made" and "decks
+ * that exist" are different questions, and a learner opening this tool for the first time has an
+ * answer to only one of them.
+ */
+.explore {
+  margin-top: 2.25rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.exploreLead {
+  flex: 1 1 100%;
+  margin: 0.15rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.88rem;
+}
+
+/* The counterpart to `.dueChip`: nothing is due on a deck nobody has opened yet. */
+.readyChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-primary) 10%, var(--color-surface));
+  color: var(--color-primary-strong, var(--color-primary));
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* A deck-shaped hole, the size of the thing that will fill it. */
+.deckSkeleton {
+  min-height: 9.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--fc-radius);
+  background: linear-gradient(
+    100deg,
+    var(--color-surface-muted) 30%,
+    color-mix(in srgb, var(--color-surface-muted) 60%, var(--color-surface)) 50%,
+    var(--color-surface-muted) 70%
+  );
+  background-size: 300% 100%;
+  animation: fcShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes fcShimmer {
+  from {
+    background-position: 150% 0;
+  }
+
+  to {
+    background-position: -50% 0;
+  }
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  /* Tall enough that the page does not collapse behind the footer when there is nothing yet. */
+  min-height: 16rem;
+  padding: 3rem 1rem;
+  text-align: center;
+}
+
+.deckWrap {
+  display: flex;
+  flex-direction: column;
+}
+
+.deckWrap .deck {
+  flex: 1;
+}
+
+/* Theirs to change: a quiet second action under the card, not a button competing with "study". */
+.deckEdit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: 0.4rem;
+  padding: 0.4rem;
+  border: 1px dashed var(--color-border);
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-ink-muted);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.deckEdit:hover,
+.deckEdit:focus-visible {
+  border-color: var(--fc-accent);
+  color: var(--fc-accent);
+}
+
+/* --- writing a deck ------------------------------------------------------ */
+
+.editorHead {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+}
+
+.editorCards {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: card;
+}
+
+.editorCard {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--fc-radius);
+  background: var(--color-surface);
+}
+
+.editorNumber {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 999px;
+  background: var(--fc-accent-soft);
+  color: var(--fc-accent);
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.editorFields {
+  display: grid;
+  flex: 1;
+  gap: 0.75rem;
+  min-width: 0;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+}
+
+.editorActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.editorSave {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deckSkeleton {
+    animation: none;
+  }
+}
+
+/*
+ * The banner, cut to the same cloth as every other tool's.
+ *
+ * `ToolBanner` lays its artwork in at the image's own height so nothing is cropped, which is
+ * right when the artwork was drawn for the band: the worksheet, Test Me and tools-hub images are
+ * all about 3:1. The flashcards picture is 16:9, so at full height it was most of a screen before
+ * the page had said anything. Cropped to the house ratio rather than swapped out — it is the
+ * right picture, just the wrong shape.
+ */
+.toolBanner :global(header > img) {
+  aspect-ratio: 3 / 1;
+  object-fit: cover;
+  object-position: center 45%;
+}
+
+/* Narrower screens get a little more height back, or the crop keeps nothing but a stripe. */
+@media (max-width: 640px) {
+  .toolBanner :global(header > img) {
+    aspect-ratio: 2 / 1;
+  }
+}
+
+/* The picture a card was written with, inside the flip. Room, not decoration. */
+.cardVisual {
+  width: 100%;
+  max-width: 22rem;
+  margin: 0.25rem 0 0;
+}
+
+/* A nudge, not the answer. Quieter than the question, above the "turn it over" line. */
+.cardHint {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--color-ink-muted);
+}
+
+/* --- choosing what to make cards about ---------------------------------- */
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/*
+ * The reassurance and the button, on one line until there is no room for one line.
+ *
+ * The sentence matters as much as the button: "cards are kept" is what stops a learner thinking
+ * they have to wait through this every time they come back to a topic.
+ */
+.makeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* --- studying a deck, as the brief draws it (#954) ----------------------- */
+
+/*
+ * One header line: the way back, what you are studying, and how far in you are. The card below
+ * is the screen, so everything else has to earn its height.
+ */
+.studyBar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 10%);
+  color: var(--color-ink-muted);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.backLink:hover {
+  color: var(--fc-accent);
+}
+
+.deckChip {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.deckMark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 14px;
+  background: var(--fc-accent-soft);
+  color: var(--fc-accent);
+  font-size: 1.3rem;
+}
+
+.deckNames {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.deckWhere {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.deckName {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+/*
+ * The key stage, as its own pill beside the deck's name (#972).
+ *
+ * The mock-up puts it there because a learner's year is the single thing that decides whether
+ * these cards are the right ones, and it was buried in a grey line of uppercase before.
+ */
+.stagePill {
+  flex: none;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--tone-deep, var(--fc-accent));
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+/* Streak and XP, KS1 and KS2 only — the reason a seven-year-old came back today. */
+.tallies {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.tally {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 12%);
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--color-ink);
+  white-space: nowrap;
+}
+
+.flame { color: #f97316; }
+.spark { color: #f5a524; }
+
+/* The progress as one pill: the words and the bar, in reading order. */
+.progressPill {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 14px;
+  background: var(--color-surface);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 10%);
+}
+
+.progressLabel {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+.progressCount {
+  font-size: 0.8rem;
+  font-weight: 800;
+  color: var(--color-ink-muted);
+  white-space: nowrap;
+}
+
+/* Green, not brand blue: this bar is "how much have I done", which is a success colour. */
+.progressPill .fill {
+  background: var(--color-success);
+}
+
+/* The arrows either side of the card. Hidden on a phone, where swiping and the buttons do. */
+.step {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 0 2px 8px rgb(15 23 42 / 12%);
+  color: var(--color-ink-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: transform 140ms ease, color 140ms ease;
+}
+
+.step:hover:not(:disabled) {
+  transform: scale(1.06);
+  color: var(--fc-accent);
+}
+
+.step:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* "Question" / "Answer", as a chip in the card's top corner rather than a line of its own. */
+.faceLabelBack {
+  background: color-mix(in srgb, var(--color-success) 16%, transparent);
+  color: color-mix(in srgb, var(--color-success) 70%, var(--color-ink));
+}
+
+/* The affordance the brief draws: a pill that says what tapping does. */
+.reveal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: var(--fc-accent-soft);
+  color: var(--fc-accent);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* --- Again / Got it ------------------------------------------------------ */
+
+/*
+ * One line each, a round mark and a word, exactly as the mock-up draws them (#972). They were
+ * two-line buttons with an explanatory note under each title, which is a paragraph to read at the
+ * one moment a learner has already decided — they know whether they knew it.
+ */
+.gradeButton {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  max-width: 100%;
+  /* "Didn't know" on two lines reads as two choices; it is one. */
+  white-space: nowrap;
+  padding: 0.8rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, filter 140ms ease;
+}
+
+.page[data-band='playful'] .gradeButton {
+  font-size: 1.12rem;
+  padding: 0.95rem 1.6rem;
+}
+
+.gradeButton:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.gradeButton:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: saturate(1.05);
+}
+
+/*
+ * Plain, not red-filled. Two saturated buttons side by side read as a choice between two alarms;
+ * the mock-up gives "Didn't know" a white pill and keeps the red for its mark, which still says
+ * *this one comes back* without shouting at a child who simply forgot something.
+ */
+.again {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: 0 8px 20px rgb(15 23 42 / 12%);
+  outline: 2px solid color-mix(in srgb, #e11d48 20%, var(--color-border));
+  outline-offset: -2px;
+}
+
+.again .gradeMark {
+  color: #e11d48;
+  background: color-mix(in srgb, #e11d48 12%, transparent);
+}
+
+.gotIt {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  box-shadow: 0 10px 24px rgb(22 163 74 / 28%);
+}
+
+.gradeMark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.1rem;
+  height: 2.1rem;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 22%);
+  font-size: 1.15rem;
+}
+
+/* The exam years get the same two buttons, flatter: no lift, no glow, no gradient. */
+.page[data-band='focused'] .gradeButton {
+  border-radius: 12px;
+  box-shadow: none;
+}
+
+/* The plain pill holds at GCSE too; only the lift and the rounding change. */
+.page[data-band='focused'] .again {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  outline-color: var(--color-border);
+}
+
+.page[data-band='focused'] .gotIt {
+  background: #16a34a;
+}
+
+.page[data-band='focused'] .gradeButton:hover:not(:disabled) {
+  transform: none;
+}
+
+@media (max-width: 48rem) {
+  /*
+   * The arrows used to be hidden here, on the grounds that "swiping and the buttons do" the job.
+   * There is no swipe handler anywhere in this feature, so on a phone or a 768px tablet there was
+   * no way back to the previous card at all (#1029). They stay, a size down.
+   */
+  .step {
+    width: min(var(--fc-round), 2.9rem);
+    height: min(var(--fc-round), 2.9rem);
+  }
+
+  .progressPill {
+    flex: 1 1 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .step,
+  .gradeButton {
+    transition: none;
+  }
+
+  .step:hover:not(:disabled),
+  .gradeButton:hover:not(:disabled) {
+    transform: none;
+  }
+}
+
+/* --- subject colours, deck art and shelves (#968) ------------------------ */
+
+/*
+ * A subject's colour as three variables, from the product-wide map (`ui/subjectTone`). Everything
+ * coloured by subject — the art panel, the tag, the play button, the study screen's icon tile and
+ * watermark — reads these, so a Chemistry deck is the same colour everywhere.
+ */
+.tone-blue { --tone: #3b82f6; --tone-deep: #1d4ed8; --tone-soft: #dbeafe; }
+.tone-green { --tone: #22c55e; --tone-deep: #15803d; --tone-soft: #dcfce7; }
+.tone-amber { --tone: #f59e0b; --tone-deep: #b45309; --tone-soft: #fef3c7; }
+.tone-violet { --tone: #8b5cf6; --tone-deep: #6d28d9; --tone-soft: #ede9fe; }
+.tone-rose { --tone: #f43f5e; --tone-deep: #be123c; --tone-soft: #ffe4e6; }
+.tone-teal { --tone: #14b8a6; --tone-deep: #0f766e; --tone-soft: #ccfbf1; }
+
+.stage {
+  position: relative;
+}
+
+.shelf {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--fc-radius);
+  background: var(--color-surface);
+  box-shadow: 0 1px 3px rgb(15 23 42 / 6%);
+}
+
+.shelfHead {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/*
+ * The make-cards button, beside the heading rather than on the banner (#1019).
+ *
+ * `.shelfTitle` already pushes everything after it to the right with `margin-right: auto`, so
+ * this only has to say it may not be squeezed when the subject chips wrap onto the same row.
+ */
+.makeCta {
+  flex: 0 0 auto;
+  order: 1;
+}
+
+/* On a phone it goes full width under the heading, where a thumb expects it. */
+@media (max-width: 36rem) {
+  .makeCta {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+.shelfTitle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-right: auto;
+  color: var(--color-ink);
+  font-size: 1.2rem;
+  font-weight: 800;
+}
+
+.continueRow {
+  display: grid;
+  grid-auto-columns: minmax(15rem, 1fr);
+  grid-auto-flow: column;
+  gap: 0.85rem;
+  overflow-x: auto;
+  padding-bottom: 0.35rem;
+  scroll-snap-type: x mandatory;
+}
+
+.continueRow > li {
+  scroll-snap-align: start;
+}
+
+.continueCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--fc-radius) * 0.75);
+  background: var(--color-surface);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.continueCard:hover,
+.continueCard:focus-visible {
+  transform: translateY(-2px);
+  box-shadow: var(--fc-lift);
+}
+
+.continueBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.75rem 3.25rem 0.85rem 0.85rem;
+}
+
+.continueTitle {
+  color: var(--color-ink);
+  font-weight: 800;
+}
+
+.deckLine {
+  color: var(--color-ink-muted);
+  font-size: 0.78rem;
+}
+
+.continueProgress {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--color-ink-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.continueBar {
+  flex: 1;
+  height: 0.4rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  appearance: none;
+  background: var(--color-surface-muted, #eef2f7);
+}
+
+.continueBar::-webkit-progress-bar {
+  border-radius: 999px;
+  background: var(--color-surface-muted, #eef2f7);
+}
+
+.continueBar::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--color-success);
+}
+
+.continueBar::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--color-success);
+}
+
+.playMark {
+  position: absolute;
+  right: 0.85rem;
+  bottom: 0.85rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  background: var(--tone, var(--color-primary));
+  color: #fff;
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--tone, var(--color-primary)) 40%, transparent);
+}
+
+/* The coloured panel a deck leads with: its subject's colour, its picture and a little sparkle. */
+/*
+ * The panel is a frame now; `ui/CoverArt` paints what is in it (#997).
+ *
+ * It was a flat gradient with one thin outline glyph floating in the middle, and four of those
+ * side by side read as four coloured rectangles. The art is still drawn rather than fetched, and
+ * it is still only what shows until a real cover exists (#994).
+ */
+.deckArt {
+  position: relative;
+  /* display: grid; */
+  place-items: center;
+  display: block;
+  height: 7.5rem;
+  overflow: hidden;
+  color: #fff;
+}
+
+
+.deckArtSmall {
+  height: 4.75rem;
+}
+
+
+
+
+.subjectTag {
+  align-self: flex-start;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--tone-soft, var(--fc-accent-soft));
+  color: var(--tone-deep, var(--fc-accent));
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: capitalize;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  cursor: pointer;
+}
+
+.chip:hover {
+  color: var(--fc-accent);
+}
+
+.chipOn {
+  border-color: transparent;
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.chipOn:hover {
+  color: #fff;
+}
+
+.sortSelect {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+/* A deck in the grid: art on top, words underneath, a coloured pill to go. */
+.exploreCard {
+  overflow: hidden;
+  padding: 0;
+  gap: 0;
+}
+
+.exploreCard:hover .deckArt,
+.exploreCard:focus-visible .deckArt {
+  filter: saturate(1.08) brightness(1.03);
+}
+
+.exploreBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 0.9rem 1rem 1rem;
+}
+
+.checked {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--color-success);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.studyPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  margin-top: auto;
+  padding: 0.5rem 0.9rem;
+  border-radius: 12px;
+  background: var(--tone-soft, var(--fc-accent-soft));
+  color: var(--tone-deep, var(--fc-accent));
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+/* The exam years: the same cards, quieter — a slimmer panel and no sparkle. */
+.page[data-band='focused'] .deckArt {
+  height: 5rem;
+}
+
+/* The exam years get the art quieter, not louder. */
+.page[data-band='focused'] .deckArt {
+  filter: saturate(0.9);
+}
+
+/* --- the study screen's extras (#968) ---------------------------------- */
+
+.studyActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.iconAction {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 0 2px 8px rgb(15 23 42 / 12%);
+  color: var(--color-ink-muted);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.iconAction:hover:not(:disabled) {
+  color: var(--fc-accent);
+}
+
+.iconAction:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.deckMark.tone-blue,
+.deckMark.tone-green,
+.deckMark.tone-amber,
+.deckMark.tone-violet,
+.deckMark.tone-rose,
+.deckMark.tone-teal {
+  background: linear-gradient(135deg, var(--tone), var(--tone-deep));
+  color: #fff;
+}
+
+/* The subject's picture, faint in the corner of the question, as in the reference. */
+.watermark {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 1rem;
+  color: var(--tone, var(--color-primary));
+  font-size: 4.5rem;
+  opacity: 0.12;
+  pointer-events: none;
+}
+
+.page[data-band='focused'] .watermark {
+  font-size: 3.5rem;
+  opacity: 0.08;
+}
+
+/* --- the youngest learners: bigger, brighter, bouncier (#968) ------------- */
+
+.page[data-early='true'] .deckArt {
+  height: 9rem;
+}
+
+/* The youngest get the biggest panel; the art inside it scales with the box. */
+
+
+.page[data-early='true'] .deckTitle {
+  font-size: 1.15rem;
+}
+
+.page[data-early='true'] .studyPill {
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--tone, var(--color-primary)), var(--tone-deep, var(--color-primary)));
+  color: #fff;
+  font-size: 1rem;
+}
+
+.page[data-early='true'] .exploreCard:hover,
+.page[data-early='true'] .exploreCard:focus-visible {
+  transform: translateY(-4px) rotate(-0.6deg);
+}
+
+.page[data-early='true'] .chip {
+  padding: 0.5rem 1rem;
+  font-size: 0.9rem;
+}
+
+.page[data-early='true'] .watermark {
+  opacity: 0.18;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deckArt,
+  .continueCard,
+  .exploreCard {
+    animation: none;
+    transition: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .studyActions {
+    margin-left: auto;
+  }
+
+  .shelfHead .chips {
+    order: 3;
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+  }
+}
+
+/* === the study screen, to the team's mock-ups (#986) ===================== */
+
+/*
+ * The subject's colour runs through the whole screen, not just its badge.
+ *
+ * `data-tone` is on the page root, so one declaration themes the card's border, the Question
+ * pill, the progress pips and the Knew it button together. That is the difference between a
+ * maths deck and a science deck feeling like different places and feeling like the same page
+ * with a different word on it.
+ */
+.page[data-tone='blue'] { --fc-theme: #4f46e5; --fc-theme-deep: #3730a3; --fc-theme-soft: #e0e7ff; }
+.page[data-tone='green'] { --fc-theme: #16a34a; --fc-theme-deep: #15803d; --fc-theme-soft: #dcfce7; }
+.page[data-tone='amber'] { --fc-theme: #d97706; --fc-theme-deep: #b45309; --fc-theme-soft: #fef3c7; }
+.page[data-tone='violet'] { --fc-theme: #7c3aed; --fc-theme-deep: #5b21b6; --fc-theme-soft: #ede9fe; }
+.page[data-tone='rose'] { --fc-theme: #e11d48; --fc-theme-deep: #be123c; --fc-theme-soft: #ffe4e6; }
+.page[data-tone='teal'] { --fc-theme: #0d9488; --fc-theme-deep: #0f766e; --fc-theme-soft: #ccfbf1; }
+
+/* --- the header row ------------------------------------------------------ */
+
+/* A round button, as the mock-ups draw it, rather than a word in a corner. */
+.backRound {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 0 2px 10px rgb(15 23 42 / 14%);
+  color: var(--fc-theme, var(--color-primary));
+  font-size: 1.25rem;
+}
+
+.backRound:hover { transform: translateY(-1px); }
+.backRound:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+
+/* "Maths Flashcards" — filled, in the subject's own colour, with the subject's own mark. */
+.subjectChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+  padding: 0.6rem 1.1rem;
+  border-radius: 999px;
+  background: var(--fc-theme, var(--color-primary));
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 800;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--fc-theme, var(--color-primary)) 32%, transparent);
+}
+
+.subjectChip > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.subjectChip svg { flex: none; font-size: 1.2rem; }
+
+/*
+ * The key stage, in amber and with the years spelled out under it.
+ *
+ * "KS1" means nothing to a six-year-old or to the parent beside them; "Years 1 – 2" does, and it
+ * is the line that lets somebody check at a glance that the deck is for the right child.
+ */
+.stageBadge {
+  display: inline-flex;
+  flex: none;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.1;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: #fcd34d;
+  color: #7c2d12;
+}
+
+.stageBadge strong { font-size: 0.95rem; font-weight: 900; }
+.stageYears { font-size: 0.68rem; font-weight: 700; opacity: 0.85; }
+
+/* --- the progress pips --------------------------------------------------- */
+
+.progressRow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+}
+
+.progressRow .progressLabel {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.pips {
+  display: flex;
+  flex: 1 1 12rem;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pip {
+  flex: 1 1 0;
+  height: 0.85rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fc-theme, var(--color-primary)) 16%, #ffffff);
+  transition: background 200ms ease;
+}
+
+.pipOn { background: var(--fc-theme, var(--color-primary)); }
+
+.page[data-band='focused'] .pip { height: 0.45rem; }
+
+/* --- the card ------------------------------------------------------------ */
+
+/* A rounded border in the subject's colour, as the mock-ups draw it. */
+.page[data-tone] .face {
+  border: 3px solid color-mix(in srgb, var(--fc-theme, var(--color-primary)) 45%, #ffffff);
+}
+
+/*
+ * A chip, not a coloured smear. It had a background and no padding, radius or display, so the
+ * tint sat tight against the glyphs (#1029).
+ */
+.page[data-tone] .faceLabel,
+.page[data-tone] .faceLabelBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: var(--fc-theme-soft, var(--color-surface-muted));
+  color: var(--fc-theme-deep, var(--color-primary));
+}
+
+.page[data-band='playful'] .faceText {
+  font-size: clamp(1.35rem, 1rem + 1.9vw, 2.15rem);
+  line-height: 1.2;
+}
+
+/* The arrows sit on the card's own edges, overlapping it, rather than beside it. */
+.stepBack { margin-right: -1.5rem; }
+.stepNext { margin-left: -1.5rem; }
+.stepBack,
+.stepNext {
+  position: relative;
+  z-index: 2;
+  color: var(--fc-theme, var(--color-primary));
+}
+
+/* --- read aloud ---------------------------------------------------------- */
+
+.readAloudRow {
+  display: flex;
+  flex: 1 1 100%;
+  justify-content: center;
+  margin-top: -0.35rem;
+}
+
+/*
+ * Only rendered where the browser actually has a voice — `speechSynthesis` exists on devices with
+ * none installed, and there it silently does nothing. A button that does nothing is worse than no
+ * button at all.
+ */
+.readAloud {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-surface);
+  box-shadow: 0 4px 14px rgb(15 23 42 / 12%);
+  color: var(--fc-theme-deep, var(--color-primary));
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.readAloud svg { font-size: 1.1rem; }
+.readAloud:hover { transform: translateY(-1px); }
+.readAloudOn { background: var(--fc-theme-soft, var(--color-surface-muted)); }
+
+/* --- the two buttons take the subject's colour too ----------------------- */
+
+.page[data-tone] .gotIt {
+  background: linear-gradient(135deg, var(--fc-theme), var(--fc-theme-deep));
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--fc-theme) 30%, transparent);
+}
+
+.page[data-tone] .again .gradeMark {
+  color: var(--fc-theme-deep, #e11d48);
+  background: color-mix(in srgb, var(--fc-theme, #e11d48) 12%, transparent);
+}
+
+/*
+ * Narrow screens used to shrink the subject pill and the back button. That is backwards: the
+ * narrow screen is the *tablet*, which is where the fingers are. Only the overlap comes off, and
+ * the per-stage sizes above decide how big everything is (#1029).
+ */
+@media (max-width: 48rem) {
+  .stepBack,
+  .stepNext {
+    margin: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backRound:hover,
+  .readAloud:hover { transform: none; }
+  .pip { transition: none; }
+}
+
+/* --- a deck with a generated cover (#994) -------------------------------- */
+
+/*
+ * When the pipeline made a picture for this topic the picture fills the panel. The subject tint
+ * stays underneath rather than being replaced: a slow image then loads onto the right colour
+ * instead of onto a grey hole, which on a phone is most of what anybody sees.
+ */
+.deckPhoto {
+  overflow: hidden;
+}
+
+.deckImage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/*
+ * ===========================================================================
+ * How big everything is, by key stage (#1021, #1029)
+ * ===========================================================================
+ *
+ * `keyStageBand` answers "playful or focused", which is too coarse for this: KS1 and KS2 are
+ * both playful, and a six-year-old and an eleven-year-old do not read the same size. The page
+ * root carries `data-stage`, and this is the one place that decides what that means.
+ *
+ * Everything is driven from custom properties rather than from a wall of repeated selectors, so
+ * tuning a key stage is four numbers in one block instead of a hunt through the file.
+ *
+ * The scale comes from the team's mock-ups: a KS1 question is roughly twice what it was, the
+ * pills and the round buttons grow with it, and GCSE lands close to where the page already was —
+ * a sixteen-year-old revising wants the question to fit, not to shout.
+ */
+
+.page[data-stage] {
+  /*
+   * Narrower (#1098).
+   *
+   * The viewport term was doing all the work on a wide screen — 86vw of 1900px is 1634px, so
+   * the ceiling never bit and the card ran nearly edge to edge. A line of text that wide is one
+   * nobody reads twice, which is the whole problem with a card this size.
+   */
+  --fc-card-w: min(78vw, 44rem);
+  /* Defaults, used if a stage ever arrives that this file has not met. */
+  --fc-question: clamp(1.5rem, 1.1rem + 1.6vw, 2.1rem);
+  --fc-answer: clamp(1.35rem, 1rem + 1.3vw, 1.85rem);
+  --fc-label: 0.9rem;
+  --fc-pill: 1.1rem;
+  --fc-pill-pad: 0.6rem 1.15rem;
+  --fc-pill-icon: 1.3rem;
+  --fc-badge: 1rem;
+  --fc-badge-years: 0.72rem;
+  --fc-badge-pad: 0.4rem 0.95rem;
+  --fc-tally: 0.9rem;
+  --fc-round: 3rem;
+  --fc-round-icon: 1.35rem;
+  --fc-grade: 1.05rem;
+  --fc-grade-pad: 0.85rem 1.6rem;
+  --fc-card-pad: 1.75rem;
+}
+
+/* Reception to Year 2. Big motor movements, a tablet held close, barely reading yet. */
+.page[data-stage='ks1'] {
+  --fc-card-w: min(80vw, 50rem);
+  --fc-question: clamp(2rem, 1.3rem + 3.2vw, 3.2rem);
+  --fc-answer: clamp(1.8rem, 1.2rem + 2.6vw, 2.8rem);
+  --fc-label: 1.05rem;
+  --fc-pill: 1.3rem;
+  --fc-pill-pad: 0.7rem 1.4rem;
+  --fc-pill-icon: 1.6rem;
+  --fc-badge: 1.2rem;
+  --fc-badge-years: 0.85rem;
+  --fc-badge-pad: 0.5rem 1.2rem;
+  --fc-tally: 1.05rem;
+  --fc-round: 3.6rem;
+  --fc-round-icon: 1.7rem;
+  --fc-grade: 1.3rem;
+  --fc-grade-pad: 1.05rem 2rem;
+  --fc-card-pad: 2.25rem;
+}
+
+/* Years 3 to 6. Reads fluently, still wants it to feel like a game. */
+.page[data-stage='ks2'] {
+  --fc-card-w: min(80vw, 48rem);
+  --fc-question: clamp(1.75rem, 1.2rem + 2.4vw, 2.6rem);
+  --fc-answer: clamp(1.55rem, 1.1rem + 2vw, 2.3rem);
+  --fc-label: 1rem;
+  --fc-pill: 1.2rem;
+  --fc-pill-pad: 0.65rem 1.3rem;
+  --fc-pill-icon: 1.45rem;
+  --fc-badge: 1.1rem;
+  --fc-badge-years: 0.78rem;
+  --fc-badge-pad: 0.45rem 1.1rem;
+  --fc-tally: 1rem;
+  --fc-round: 3.3rem;
+  --fc-round-icon: 1.55rem;
+  --fc-grade: 1.2rem;
+  --fc-grade-pad: 0.95rem 1.8rem;
+  --fc-card-pad: 2rem;
+}
+
+/* Years 7 to 9. Old enough to find anything babyish embarrassing. */
+.page[data-stage='ks3'] {
+  --fc-card-w: min(78vw, 45rem);
+  --fc-question: clamp(1.4rem, 1.05rem + 1.5vw, 2rem);
+  --fc-answer: clamp(1.25rem, 0.95rem + 1.2vw, 1.7rem);
+  --fc-label: 0.88rem;
+  --fc-pill: 1.05rem;
+  --fc-pill-pad: 0.55rem 1.1rem;
+  --fc-pill-icon: 1.25rem;
+  --fc-badge: 0.98rem;
+  --fc-badge-years: 0.7rem;
+  --fc-badge-pad: 0.38rem 0.9rem;
+  --fc-tally: 0.9rem;
+  --fc-round: 2.9rem;
+  --fc-round-icon: 1.3rem;
+  --fc-grade: 1.02rem;
+  --fc-grade-pad: 0.8rem 1.5rem;
+  --fc-card-pad: 1.75rem;
+}
+
+/* GCSE and A Level. Revising under time pressure; density beats decoration. */
+.page[data-stage='gcse'] {
+  --fc-card-w: min(76vw, 43rem);
+  --fc-question: clamp(1.25rem, 1rem + 1.1vw, 1.7rem);
+  --fc-answer: clamp(1.15rem, 0.95rem + 0.9vw, 1.5rem);
+  --fc-label: 0.82rem;
+  --fc-pill: 1rem;
+  --fc-pill-pad: 0.5rem 1rem;
+  --fc-pill-icon: 1.15rem;
+  --fc-badge: 0.92rem;
+  --fc-badge-years: 0.68rem;
+  --fc-badge-pad: 0.35rem 0.85rem;
+  --fc-tally: 0.86rem;
+  --fc-round: 2.7rem;
+  --fc-round-icon: 1.2rem;
+  --fc-grade: 0.98rem;
+  --fc-grade-pad: 0.75rem 1.4rem;
+  --fc-card-pad: 1.6rem;
+}
+
+/*
+ * What consumes them. These come last in the file on purpose: they override the band's own sizes
+ * above, which stay as the fallback for any screen that has no `data-stage`.
+ */
+
+.page[data-stage] .faceText {
+  font-size: var(--fc-question);
+  line-height: 1.18;
+  font-weight: 800;
+}
+
+.page[data-stage] .back .faceText {
+  font-size: var(--fc-answer);
+}
+
+.page[data-stage] .faceLabel {
+  font-size: var(--fc-label);
+}
+
+.page[data-stage] .face {
+  padding: var(--fc-card-pad);
+}
+
+/* The subject pill and the key-stage badge, which the mock-ups draw large and confident. */
+.page[data-stage] .subjectChip {
+  font-size: var(--fc-pill);
+  padding: var(--fc-pill-pad);
+}
+
+.page[data-stage] .subjectChip svg {
+  font-size: var(--fc-pill-icon);
+}
+
+.page[data-stage] .stageBadge {
+  padding: var(--fc-badge-pad);
+}
+
+.page[data-stage] .stageBadge strong {
+  font-size: var(--fc-badge);
+}
+
+.page[data-stage] .stageYears {
+  font-size: var(--fc-badge-years);
+}
+
+.page[data-stage] .tally {
+  font-size: var(--fc-tally);
+  padding: 0.45rem 0.95rem;
+}
+
+/*
+ * The round controls in the corners and on the card's edges.
+ *
+ * A finger needs 44px to be comfortable, and a six-year-old's aim is worse than an adult's — so
+ * even GCSE's smallest here is 2.7rem (43px), and KS1 gets 3.6rem (58px).
+ */
+.page[data-stage] .backRound,
+.page[data-stage] .step {
+  width: var(--fc-round);
+  height: var(--fc-round);
+  font-size: var(--fc-round-icon);
+}
+
+.page[data-stage] .gradeButton {
+  font-size: var(--fc-grade);
+  padding: var(--fc-grade-pad);
+}
+
+/*
+ * On a phone the vw part of each clamp is doing the work, and the minimums are what land. They
+ * are deliberately generous at KS1: a question that needs two taps to read is a question a
+ * six-year-old gives up on.
+ */
+@media (max-width: 30rem) {
+  .page[data-stage='ks1'] {
+    --fc-card-pad: 1.4rem;
+    --fc-pill-pad: 0.55rem 1rem;
+    --fc-round: 3.1rem;
+  }
+
+  .page[data-stage='ks2'] {
+    --fc-card-pad: 1.3rem;
+    --fc-round: 2.9rem;
+  }
+}
+
+/*
+ * ===========================================================================
+ * What the four-learner review turned up (#1029)
+ * ===========================================================================
+ *
+ * A read-through as a six-, nine-, thirteen- and sixteen-year-old, which found several things
+ * the mock-ups imply but the stylesheet never said. These come last because they correct the
+ * band rules earlier in the file.
+ */
+
+/* The card grew with the type and had nowhere to put it: the faces are absolutely positioned
+   inside a fixed 320px box, so a bigger KS1 question simply spilled over the border. */
+.page[data-stage] .card {
+  width: min(100%, var(--fc-card-w));
+}
+
+.page[data-stage='ks1'] .card {
+  min-height: clamp(25rem, 54vh, 32rem);
+}
+
+.page[data-stage='ks2'] .card {
+  min-height: clamp(23rem, 48vh, 29rem);
+}
+
+.page[data-stage='ks3'] .card {
+  min-height: clamp(20rem, 42vh, 25rem);
+}
+
+/* A mark-scheme answer needs width more than it needs height. */
+.page[data-stage='gcse'] .card {
+  min-height: clamp(18rem, 38vh, 23rem);
+}
+
+/* The header and the card on one axis, so the page has a single left edge. */
+.page[data-stage] .studyBar {
+  margin-inline: auto;
+}
+
+/*
+ * The row the card sits in has to hold the card **and** an arrow either side, or the arrows wrap
+ * above and below it — which is exactly what pinning this row to the card's own width did
+ * (#1029). It needs the card plus both arrows, plus a little room.
+ */
+.page[data-stage] .stage {
+  width: min(100%, calc(var(--fc-card-w) + 2 * var(--fc-round) + 1rem));
+  margin-inline: auto;
+}
+
+/* And the arrows may not be squeezed to nothing when the row is tight. */
+.page[data-stage] .stepBack,
+.page[data-stage] .stepNext {
+  flex: 0 0 auto;
+}
+
+.page[data-stage] .hint {
+  text-align: center;
+}
+
+/* The keyboard legend is for somebody using a keyboard. A six-year-old on a tablet is not. */
+.page[data-stage='ks1'] .hint,
+.page[data-stage='ks2'] .hint {
+  display: none;
+}
+
+/* The round controls in the corners, which were 40px — under the comfortable size for a finger
+   and, on `.backRound`, smaller on the very devices that use one. */
+.page[data-stage] .iconAction {
+  width: calc(var(--fc-round) - 0.35rem);
+  height: calc(var(--fc-round) - 0.35rem);
+  font-size: calc(var(--fc-round-icon) - 0.2rem);
+}
+
+/* An amber primary-school badge over a Year 11's revision is the "babyish" complaint in one
+   declaration. The older stages get the same badge in the ink colour. */
+.page[data-stage='ks3'] .stageBadge,
+.page[data-stage='gcse'] .stageBadge {
+  background: var(--color-ink, #1e293b);
+  color: #ffffff;
+}
+
+/* Flatten the playful glow for Year 8 upward: KS3 is still the "playful" band, so it kept every
+   coloured shadow written for a seven-year-old. */
+.page[data-stage='ks3'] .subjectChip,
+.page[data-stage='gcse'] .subjectChip {
+  box-shadow: 0 1px 3px rgb(15 23 42 / 10%);
+}
+
+/* The subject glyph sat at 4.5rem in the bottom-right of the *front* face, which is exactly
+   where the answer tiles and the reveal pill are. */
+.page[data-stage='ks1'] .watermark,
+.page[data-stage='ks2'] .watermark {
+  font-size: 3rem;
+  top: 0.75rem;
+  right: 0.75rem;
+  bottom: auto;
+}
+
+.page[data-stage='gcse'] .watermark {
+  display: none;
+}
+
+/* Read Aloud is the most important control on the screen for a child who cannot read yet, and it
+   was a 37px pill below the card. */
+.page[data-stage='ks1'] .readAloud {
+  font-size: 1.2rem;
+  padding: 0.8rem 1.5rem;
+}
+
+.page[data-stage='ks2'] .readAloud {
+  font-size: 1.05rem;
+  padding: 0.65rem 1.25rem;
+}
+
+/* Progress pips: a children's bar at KS1, a thin line by GCSE. */
+.page[data-stage='ks1'] .pip {
+  height: 1.1rem;
+}
+
+.page[data-stage='ks2'] .pip {
+  height: 0.95rem;
+}
+
+.page[data-stage='ks3'] .pip {
+  height: 0.5rem;
+}
+
+/* The instruction for the whole interaction was set at 13.6px. */
+.page[data-stage='ks1'] .reveal {
+  font-size: 1.15rem;
+  padding: 0.7rem 1.3rem;
+}
+
+.page[data-stage='ks2'] .reveal {
+  font-size: 1.05rem;
+  padding: 0.6rem 1.15rem;
+}
+
+/*
+ * A long question in big type (#1029).
+ *
+ * Real questions are not all as short as "Which word rhymes with cat?": "Use the correct symbol
+ * (>, <, or =) to compare 4/7 and 2/7" is four lines at KS2 size.
+ *
+ * This used to scroll. It does not any more (#1056) — the card itself grows instead, which is
+ * the right answer and the one a scrollbar was standing in for. The type still steps down past
+ * a certain length, so growing is the exception rather than the normal case.
+ */
+.page[data-stage] .face {
+  overflow: visible;
+}
+
+/* Long questions get a size down, so scrolling is the exception rather than the normal case. */
+.page[data-stage='ks1'] .faceText[data-long='true'] {
+  font-size: clamp(1.5rem, 1.1rem + 1.9vw, 2.2rem);
+}
+
+.page[data-stage='ks2'] .faceText[data-long='true'] {
+  font-size: clamp(1.35rem, 1rem + 1.5vw, 1.9rem);
+}
+
+.page[data-stage='ks3'] .faceText[data-long='true'],
+.page[data-stage='gcse'] .faceText[data-long='true'] {
+  font-size: clamp(1.1rem, 0.95rem + 0.7vw, 1.35rem);
+}
+
+/* The scrollbar, when it is needed, should not look like a browser default inside a card. */
+.page[data-stage] .face::-webkit-scrollbar {
+  width: 6px;
+}
+
+.page[data-stage] .face::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fc-theme, var(--color-primary)) 35%, transparent);
+}
+
+/*
+ * ===========================================================================
+ * The header's small controls, given some presence (#1029)
+ * ===========================================================================
+ *
+ * XP, the streak, the star, the sound toggle, the shuffle and the progress row were all white
+ * pills on a white card on a painted background — technically present, visually absent. They are
+ * the things a child looks at between cards, so they carry their own colour now.
+ *
+ * Each keeps the colour it already meant: amber for XP and the star, orange for the streak, the
+ * subject's own colour for the two actions and the progress.
+ */
+
+.page[data-stage] .tally {
+  border: 2px solid color-mix(in srgb, #f5a524 45%, #ffffff);
+  background: linear-gradient(135deg, #fffaf0, #fff1cf);
+  box-shadow: 0 2px 8px rgb(245 165 36 / 22%);
+  color: #7c4a03;
+  font-weight: 800;
+}
+
+/* The streak is the hotter of the two, and says so. */
+.page[data-stage] .tally:last-child {
+  border-color: color-mix(in srgb, #f97316 45%, #ffffff);
+  background: linear-gradient(135deg, #fff5ed, #ffe4d0);
+  box-shadow: 0 2px 8px rgb(249 115 22 / 22%);
+  color: #7c2d12;
+}
+
+.page[data-stage] .spark,
+.page[data-stage] .flame {
+  font-size: 1.15em;
+}
+
+/* Sound and shuffle: the subject's colour, so they read as part of this deck. */
+.page[data-stage] .iconAction {
+  border: 2px solid color-mix(in srgb, var(--fc-theme, var(--color-primary)) 35%, #ffffff);
+  background: color-mix(in srgb, var(--fc-theme, var(--color-primary)) 10%, #ffffff);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--fc-theme, var(--color-primary)) 22%, transparent);
+  color: var(--fc-theme-deep, var(--color-primary));
+}
+
+.page[data-stage] .iconAction:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--fc-theme, var(--color-primary)) 18%, #ffffff);
+}
+
+/* The back arrow is the only way out of a deck; it should not be the faintest thing up there. */
+.page[data-stage] .backRound {
+  border: 2px solid color-mix(in srgb, var(--fc-theme, var(--color-primary)) 35%, #ffffff);
+  box-shadow: 0 2px 10px color-mix(in srgb, var(--fc-theme, var(--color-primary)) 20%, transparent);
+  color: var(--fc-theme-deep, var(--color-primary));
+}
+
+/* --- the progress row --------------------------------------------------- */
+
+/* "Card 1 of 12" was 0.72rem grey. It is the answer to "how much is left?". */
+.page[data-stage] .progressLabel,
+.page[data-stage] .progressCount {
+  font-size: var(--fc-progress, 1.05rem);
+  font-weight: 800;
+  color: var(--fc-theme-deep, var(--color-ink));
+}
+
+.page[data-stage='ks1'] {
+  --fc-progress: 1.3rem;
+}
+
+.page[data-stage='ks2'] {
+  --fc-progress: 1.15rem;
+}
+
+.page[data-stage='ks3'] {
+  --fc-progress: 0.95rem;
+}
+
+.page[data-stage='gcse'] {
+  --fc-progress: 0.88rem;
+}
+
+/* Taller pips with an edge, so a done one and a waiting one are different at a glance. */
+.page[data-stage] .pip {
+  height: var(--fc-pip, 1rem);
+  border: 1px solid color-mix(in srgb, var(--fc-theme, var(--color-primary)) 28%, transparent);
+  background: color-mix(in srgb, var(--fc-theme, var(--color-primary)) 10%, #ffffff);
+}
+
+.page[data-stage] .pipOn {
+  background: var(--fc-theme, var(--color-primary));
+  border-color: var(--fc-theme, var(--color-primary));
+  box-shadow: 0 1px 4px color-mix(in srgb, var(--fc-theme, var(--color-primary)) 45%, transparent);
+}
+
+.page[data-stage='ks1'] {
+  --fc-pip: 1.35rem;
+}
+
+.page[data-stage='ks2'] {
+  --fc-pip: 1.15rem;
+}
+
+.page[data-stage='ks3'] {
+  --fc-pip: 0.7rem;
+}
+
+.page[data-stage='gcse'] {
+  --fc-pip: 0.55rem;
+}
+
+/* The star tally the youngest get: already coloured, just not big enough to be a reward. */
+.page[data-stage='ks1'] .starCount,
+.page[data-stage='ks2'] .starCount {
+  font-size: 1.2rem;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid color-mix(in srgb, #f59e0b 40%, #ffffff);
+}
+
+/*
+ * The three buttons under the card: same colours, more presence (#1029).
+ *
+ * They were washed out — pale text on a white pill, on a white card, on a painted scene. The
+ * palette is right and stays exactly as it was; what they were missing was a defined edge and
+ * text dark enough to read at arm's length.
+ */
+.page[data-stage] .gradeButton {
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+/* "Didn't know" keeps its white pill, with an edge and near-black text. */
+.page[data-stage] .again {
+  border: 2px solid color-mix(in srgb, var(--color-ink) 22%, #ffffff);
+  color: var(--color-ink);
+  box-shadow: 0 8px 20px rgb(15 23 42 / 18%);
+}
+
+.page[data-stage] .again:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--color-ink) 38%, #ffffff);
+}
+
+/* "Knew it!" keeps the subject's colour; the edge and the deeper shadow do the lifting. */
+.page[data-stage] .gotIt {
+  border: 2px solid color-mix(in srgb, var(--fc-theme-deep, var(--color-primary)) 70%, #000000);
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--fc-theme, var(--color-primary)) 45%, transparent);
+  text-shadow: 0 1px 2px rgb(15 23 42 / 30%);
+}
+
+/* Read Aloud: still white, but the word is now as dark as the rest of the screen. */
+.page[data-stage] .readAloud {
+  border: 2px solid color-mix(in srgb, var(--fc-theme, var(--color-primary)) 45%, #ffffff);
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--fc-theme, var(--color-primary)) 28%, transparent);
+  color: var(--fc-theme-deep, var(--color-primary));
+  font-weight: 900;
+}
+
+/*
+ * A disabled grade button was fading to near-invisible, which is why these looked washed out
+ * before the answer is shown — and before the answer is shown is most of the time a learner
+ * spends looking at this screen. Still clearly not pressable, but still legible.
+ */
+.page[data-stage] .gradeButton:disabled {
+  opacity: 0.75;
+}
+
+/* GCSE keeps the edge and loses the glow: forty cards of bouncing buttons is a lot. */
+.page[data-stage='gcse'] .again,
+.page[data-stage='gcse'] .gotIt {
+  box-shadow: none;
+}
+
+/*
+ * ===========================================================================
+ * Two rows in the header, and a page with more presence (#1029)
+ * ===========================================================================
+ */
+
+/*
+ * The bar was the back arrow, the subject, the key stage, two tallies and three round buttons on
+ * one line — five groups competing for one line at every width. Where you came from and what
+ * this is go on the first row; how you are doing and the controls go on the second.
+ */
+.page[data-stage] .studyBar {
+  flex-wrap: wrap;
+  /*
+   * The first row spreads: back arrow hard left, the subject in the middle, the key stage hard
+   * right. Clustered in the centre it read as one lump of pills rather than as a bar, and the
+   * back arrow — the only way out of a deck — was buried in the middle of it.
+   */
+  justify-content: space-between;
+  row-gap: 0.65rem;
+  /* Just inside the card, so the bar sits within the artwork's frame rather than on its edge. */
+  width: min(100%, calc(var(--fc-card-w) * 0.94));
+}
+
+.page[data-stage] .studyBarSecond {
+  display: flex;
+  flex: 1 0 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem 0.75rem;
+}
+
+/* Inside the second row they sit together, so the two groups read as one strip. */
+.page[data-stage] .studyBarSecond .tallies,
+.page[data-stage] .studyBarSecond .studyActions {
+  margin: 0;
+  gap: 0.6rem;
+}
+
+/* --- more presence, at every key stage ---------------------------------- */
+
+/*
+ * The card was a 3px wash of the subject's colour over a pale scene — technically a border,
+ * visually a suggestion. The scene behind it was washed out too, so the whole page read as grey
+ * on grey. Both get their strength back, and both scale with the key stage: loudest at KS1,
+ * quietest at GCSE, but never invisible.
+ */
+.page[data-tone][data-stage] .face {
+  border-width: var(--fc-edge, 4px);
+  border-color: var(--fc-theme, var(--color-primary));
+}
+
+.page[data-stage] .card {
+  filter: drop-shadow(0 18px 38px rgb(15 23 42 / 22%));
+}
+
+.page[data-stage='ks1'] {
+  --fc-edge: 6px;
+}
+
+.page[data-stage='ks2'] {
+  --fc-edge: 5px;
+}
+
+.page[data-stage='ks3'] {
+  --fc-edge: 4px;
+}
+
+.page[data-stage='gcse'] {
+  --fc-edge: 3px;
+}
+
+/* The scene, at full strength rather than faded into the page. */
+.page[data-stage] :global(img[class*='painted']) {
+  opacity: 1;
+  filter: saturate(1.12) contrast(1.06);
+}
+
+/* The "Question" chip, the subject glyph and the card face, all a step more definite. */
+.page[data-tone][data-stage] .faceLabel,
+.page[data-tone][data-stage] .faceLabelBack {
+  background: color-mix(in srgb, var(--fc-theme, var(--color-primary)) 20%, #ffffff);
+  color: var(--fc-theme-deep, var(--color-primary));
+  font-weight: 900;
+}
+
+.page[data-stage] .face {
+  background: #ffffff;
+}
+
+.page[data-stage] .watermark {
+  opacity: 0.2;
+}
+
+/* The answer tiles get the subject's edge too, so they belong to the card. */
+.page[data-stage] :global(button[class*='__tile_']) {
+  border-color: color-mix(in srgb, var(--fc-theme, var(--color-primary)) 38%, #ffffff);
+}
+
+/*
+ * ===========================================================================
+ * The phone, to the team's mock-up (#1029)
+ * ===========================================================================
+ *
+ * The shape is the same as the desktop — three rows above the card — but everything shrinks
+ * rather than wrapping. Letting the header wrap on a phone turned three rows into six, and a
+ * six-year-old then had to scroll before reaching the question.
+ */
+@media (max-width: 30rem) {
+  .page[data-stage] {
+    --fc-card-w: 94vw;
+    --fc-round: 2.45rem;
+    --fc-round-icon: 1.15rem;
+    --fc-card-pad: 1.1rem;
+  }
+
+  .page[data-stage] .studyBar {
+    width: min(100%, 96vw);
+    gap: 0.4rem;
+    row-gap: 0.45rem;
+  }
+
+  /* The subject wraps to two lines inside its pill, as the mock-up draws it, instead of being
+     cut off with an ellipsis or pushing the key stage onto its own row. */
+  .page[data-stage] .subjectChip {
+    flex: 0 1 auto;
+    min-width: 0;
+    padding: 0.4rem 0.75rem;
+    font-size: 0.92rem;
+    line-height: 1.12;
+    text-align: center;
+  }
+
+  .page[data-stage] .subjectChip > span {
+    overflow: visible;
+    white-space: normal;
+    text-overflow: clip;
+  }
+
+  .page[data-stage] .subjectChip svg {
+    font-size: 1.15rem;
+  }
+
+  .page[data-stage] .stageBadge {
+    padding: 0.28rem 0.65rem;
+  }
+
+  .page[data-stage] .stageBadge strong {
+    font-size: 0.95rem;
+  }
+
+  .page[data-stage] .stageYears {
+    font-size: 0.6rem;
+  }
+
+  /* Five controls, one row, no wrapping. */
+  .page[data-stage] .studyBarSecond {
+    flex-wrap: nowrap;
+    gap: 0.3rem;
+  }
+
+  .page[data-stage] .tally {
+    flex: 0 1 auto;
+    padding: 0.32rem 0.55rem;
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+
+  .page[data-stage] .iconAction,
+  .page[data-stage] :global(button[class*='soundToggle']) {
+    width: 2.15rem;
+    height: 2.15rem;
+    font-size: 1rem;
+  }
+
+  .page[data-stage] :global(span[class*='starCount']) {
+    padding: 0.3rem 0.55rem;
+    font-size: 0.85rem;
+  }
+
+  /* "Card 1 of 12" and the pips stay on one line together. */
+  .page[data-stage] .progressRow {
+    gap: 0.45rem;
+    width: min(100%, 96vw);
+  }
+
+  .page[data-stage] .progressLabel {
+    flex: 0 0 auto;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .page[data-stage] .pip {
+    height: 0.7rem;
+  }
+
+  /* The arrows overlap the card rather than taking room beside it, which there is none of. */
+  .page[data-stage] .stage {
+    width: min(100%, 100vw);
+  }
+
+  .page[data-stage] .stepBack {
+    margin-right: -2.2rem;
+  }
+
+  .page[data-stage] .stepNext {
+    margin-left: -2.2rem;
+  }
+
+  /* Taller, because a question set this large needs the room on a narrow screen. */
+  .page[data-stage='ks1'] .card {
+    height: clamp(24rem, 62vh, 30rem);
+  }
+
+  .page[data-stage='ks2'] .card {
+    height: clamp(22rem, 58vh, 28rem);
+  }
+}
+
+/*
+ * Softer corners on the card (#1029), scaled like everything else: generous at KS1, where the
+ * art it sits inside is drawn with the same roundness, and tightening with the key stage.
+ */
+.page[data-stage] .face {
+  border-radius: var(--fc-card-radius, 24px);
+}
+
+.page[data-stage='ks1'] {
+  --fc-card-radius: 52px;
+}
+
+.page[data-stage='ks2'] {
+  --fc-card-radius: 46px;
+}
+
+.page[data-stage='ks3'] {
+  --fc-card-radius: 38px;
+}
+
+.page[data-stage='gcse'] {
+  --fc-card-radius: 32px;
+}
+
+@media (max-width: 30rem) {
+  .page[data-stage='ks1'],
+  .page[data-stage='ks2'] {
+    --fc-card-radius: 34px;
+  }
+}
+
+/*
+ * ===========================================================================
+ * Closing the gaps on the study screen (#1029)
+ * ===========================================================================
+ *
+ * Four separate gaps were each sized for a page that scrolls, and together they pushed the grade
+ * buttons off the bottom of a laptop screen. A deck is answered one card at a time, so those
+ * buttons are wanted for every card — the space between the pieces is worth more on the card
+ * than it is between the rows.
+ *
+ * Tightened by key stage: the little ones keep the most air, an exam year the least.
+ */
+.page[data-stage] {
+  /* studyBar -> progress row -> card row. Was a flat 1.5rem. */
+  gap: var(--fc-gap-page);
+}
+
+/* The subject line and the XP/streak line, which sat a full row apart. */
+.page[data-stage] .studyBar {
+  row-gap: var(--fc-gap-rows);
+}
+
+/* "Card 1 of 12" to the card, and the card down to Read Aloud and the two buttons. */
+.page[data-stage] .stage {
+  gap: var(--fc-gap-stack) 1rem;
+}
+
+/*
+ * The defaults come first on purpose: `[data-stage]` and `[data-stage='ks1']` have identical
+ * specificity, so a default written afterwards would quietly win over every key stage below it.
+ */
+.page[data-stage] {
+  --fc-gap-page: 0.65rem;
+  --fc-gap-rows: 0.28rem;
+  --fc-gap-stack: 0.55rem;
+}
+
+.page[data-stage='ks1'] {
+  --fc-gap-page: 0.7rem;
+  --fc-gap-rows: 0.3rem;
+  --fc-gap-stack: 0.6rem;
+}
+
+.page[data-stage='ks2'] {
+  --fc-gap-page: 0.65rem;
+  --fc-gap-rows: 0.28rem;
+  --fc-gap-stack: 0.55rem;
+}
+
+.page[data-stage='ks3'] {
+  --fc-gap-page: 0.6rem;
+  --fc-gap-rows: 0.25rem;
+  --fc-gap-stack: 0.5rem;
+}
+
+.page[data-stage='gcse'] {
+  --fc-gap-page: 0.55rem;
+  --fc-gap-rows: 0.22rem;
+  --fc-gap-stack: 0.45rem;
+}
+
+/*
+ * The card gives up the last of the height (#1029).
+ *
+ * With the four gaps closed the grade buttons were still just under the fold on a laptop, and
+ * what was left holding them down was the card's own minimum. Both ends of each clamp come
+ * down: a lower floor so a short window is not forced past it, and a smaller viewport share so
+ * the card scales rather than simply hitting its ceiling.
+ *
+ * The ceilings are untouched — on a tall screen the card is exactly as big as it was.
+ */
+.page[data-stage='ks1'] .card {
+  min-height: clamp(18.5rem, 46vh, 32rem);
+}
+
+.page[data-stage='ks2'] .card {
+  min-height: clamp(17rem, 42vh, 29rem);
+}
+
+.page[data-stage='ks3'] .card {
+  min-height: clamp(16rem, 38vh, 25rem);
+}
+
+.page[data-stage='gcse'] .card {
+  min-height: clamp(14.5rem, 34vh, 23rem);
+}
+
+/*
+ * The band above the first row, and the one below the buttons (#1029).
+ *
+ * The page cleared the fixed nav and then added 1.25rem on top of that, with 3rem under the
+ * buttons — sensible on a page that scrolls, dead space on one that is trying to fit. The nav
+ * clearance itself stays exactly as it was; only the padding on top of it comes off.
+ *
+ * Defaults first: `[data-stage]` and `[data-stage='ks1']` have the same specificity, so a
+ * default written after them would win over every key stage.
+ */
+.page[data-stage] {
+  --fc-pad-top: 0.3rem;
+  --fc-pad-bottom: 0.7rem;
+
+  padding-block: calc(var(--site-nav-height) + var(--fc-pad-top)) var(--fc-pad-bottom);
+}
+
+.page[data-stage='ks1'] {
+  --fc-pad-top: 0.35rem;
+  --fc-pad-bottom: 0.75rem;
+}
+
+.page[data-stage='ks3'] {
+  --fc-pad-top: 0.25rem;
+  --fc-pad-bottom: 0.65rem;
+}
+
+.page[data-stage='gcse'] {
+  --fc-pad-top: 0.2rem;
+  --fc-pad-bottom: 0.6rem;
+}
+
+/*
+ * ===========================================================================
+ * The answer side (#1037)
+ * ===========================================================================
+ *
+ * It was the word "Answer" and one more word on an empty white field. It now holds the three
+ * things wanted at the moment a card is turned over — what the answer was, why it was, and the
+ * decision — laid out as a grid so the picture can take either side without reordering the DOM.
+ *
+ *   [ body ] [ figure ]        or      [ figure ] [ body ]
+ *   [      grading       ]             [      grading      ]
+ *
+ * The side alternates down the deck, so twelve cards do not read as the same slide twelve times.
+ */
+.page[data-stage] .back {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.6rem 1.25rem;
+  align-items: center;
+  justify-items: center;
+}
+
+/*
+ * The picture on the left, the words on the right — on every card (#1112).
+ *
+ * It alternated, on the idea that a row of identical cards is dull. In a deck it reads as the
+ * layout moving under you: the answer is in a different place each time you flip, so the eye has
+ * to find it again on every card instead of landing where it landed last time. Drilling thirty
+ * cards is the case this screen is for, and sameness is what makes that fast.
+ *
+ * One column pair, no `data-figure` variants.
+ */
+.page[data-stage] .back {
+  grid-template-columns: auto minmax(0, 1fr);
+}
+
+.page[data-stage] .answerFigure {
+  grid-area: 1 / 1;
+}
+
+.page[data-stage] .answerBody {
+  grid-area: 1 / 2;
+}
+
+.page[data-stage] .answerBody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-width: 0;
+  /*
+   * No inner scrollbar (#1056). A long answer makes the card taller, the same as a long
+   * question does — a column that scrolls inside a card nobody expects to scroll is a way to
+   * hide half an answer.
+   */
+  overflow: visible;
+}
+
+/*
+ * The explanation. Smaller than the answer on purpose — the answer is what you check yourself
+ * against, this is what you read once you have — and measured, because a line of text the full
+ * width of a 62rem card is not a line anybody reads twice.
+ */
+/*
+ * The explanation, as a short list (#1037).
+ *
+ * It shipped as a centred paragraph and read as a wall of text on a card a seven-year-old had
+ * just turned over. Bullets give the eye somewhere to stop, and left-aligned because a centred
+ * list has no edge to come back to on the second line.
+ */
+.page[data-stage] .answerDetail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+  max-width: 32ch;
+  padding-left: 1.1em;
+  font-size: var(--fc-detail, 1.05rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: color-mix(in srgb, var(--color-ink) 78%, #ffffff);
+  text-align: left;
+  text-wrap: pretty;
+}
+
+.page[data-stage] .answerDetail li {
+  /* The subject's colour on the marker, so the list belongs to the card it is on. */
+  &::marker {
+    color: var(--fc-theme, var(--color-primary));
+  }
+}
+
+.page[data-stage] .answerFigure {
+  display: grid;
+  place-items: center;
+  width: var(--fc-figure);
+  height: var(--fc-figure);
+  flex: 0 0 auto;
+  border-radius: 24px;
+  background: color-mix(in srgb, var(--fc-theme, var(--color-primary)) 7%, #ffffff);
+  border: 2px solid color-mix(in srgb, var(--fc-theme, var(--color-primary)) 18%, #ffffff);
+}
+
+.page[data-stage] .answerVisual {
+  max-width: 86%;
+  max-height: 86%;
+}
+
+.page[data-stage] .answerEmoji {
+  font-size: calc(var(--fc-figure) * 0.52);
+  line-height: 1;
+}
+
+.page[data-stage] .answerEmblem {
+  display: grid;
+  place-items: center;
+  font-size: calc(var(--fc-figure) * 0.42);
+  color: color-mix(in srgb, var(--fc-theme, var(--color-primary)) 60%, #ffffff);
+}
+
+/* Grading, across the foot of the card. */
+.page[data-stage] .gradeOnCard {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  gap: 0.6rem 0.75rem;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Read Aloud, speaking, on the header's speaker. */
+.page[data-stage] .iconActionOn {
+  background: color-mix(in srgb, var(--fc-theme, var(--color-primary)) 88%, #000000);
+  border-color: color-mix(in srgb, var(--fc-theme-deep, var(--color-primary)) 70%, #000000);
+  color: #ffffff;
+}
+
+/*
+ * The card takes the height the buttons gave up (#1037): nothing sits under it any more, so it
+ * grows towards a square instead of a letterbox. The viewport share does the work; the floor is
+ * only there so a very short window still shows a card.
+ */
+.page[data-stage='ks1'] .card {
+  min-height: clamp(22rem, 60vh, 40rem);
+}
+
+.page[data-stage='ks2'] .card {
+  min-height: clamp(21rem, 58vh, 38rem);
+}
+
+.page[data-stage='ks3'] .card {
+  min-height: clamp(19rem, 55vh, 34rem);
+}
+
+.page[data-stage='gcse'] .card {
+  min-height: clamp(17rem, 52vh, 32rem);
+}
+
+/* Both the explanation and the picture scale with the key stage, like everything else here. */
+.page[data-stage='ks1'] {
+  --fc-detail: 1.35rem;
+  --fc-figure: 11rem;
+}
+
+.page[data-stage='ks2'] {
+  --fc-detail: 1.2rem;
+  --fc-figure: 10rem;
+}
+
+.page[data-stage='ks3'] {
+  --fc-detail: 1.05rem;
+  --fc-figure: 8.5rem;
+}
+
+.page[data-stage='gcse'] {
+  --fc-detail: 1rem;
+  --fc-figure: 7.5rem;
+}
+
+/* On a phone the picture goes above the words rather than beside them: beside leaves neither room. */
+@media (max-width: 34rem) {
+  .page[data-stage] .back {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto;
+  }
+
+  .page[data-stage] .answerFigure {
+    grid-area: 1 / 1;
+  }
+
+  .page[data-stage] .answerBody {
+    grid-area: 2 / 1;
+  }
+
+  .page[data-stage] {
+    --fc-figure: 6rem;
+  }
+}
+
+/*
+ * "Show the answer" is a real button now (#1037), not a line of text on a card that was itself
+ * a button. It keeps exactly the look it had — this is the browser's button chrome coming off,
+ * not a restyle — and gains the focus ring and the pointer that come with being pressable.
+ */
+.page[data-stage] .reveal {
+  appearance: none;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.page[data-stage] .reveal:focus-visible {
+  outline: 3px solid var(--fc-theme, var(--color-primary));
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+/*
+ * ===========================================================================
+ * The finished screen (#1056)
+ * ===========================================================================
+ *
+ * It was a full-width band: no width limit, no minimum height and nothing centring it, so the
+ * last thing a learner sees after a deck was a flat strip across the page while every card
+ * before it had been a card.
+ *
+ * It is the same box as the card now — same width, same minimum, same border weight, same
+ * subject colour — so finishing a deck looks like the end of the thing they were doing rather
+ * than a different screen.
+ */
+.page[data-stage] .done {
+  width: min(100%, var(--fc-card-w, 35rem));
+  min-width: min(100%, 16rem);
+  margin-inline: auto;
+  justify-content: center;
+  gap: 1.1rem;
+  padding: 2rem 1.5rem;
+  border: var(--fc-edge, 4px) solid var(--fc-theme, var(--color-primary));
+  border-radius: var(--fc-card-radius, 32px);
+  box-shadow: 0 16px 36px color-mix(in srgb, var(--fc-theme, var(--color-primary)) 26%, transparent);
+}
+
+/* The same minimums the card has, so the page does not jump on the last turn. */
+.page[data-stage='ks1'] .done {
+  min-height: clamp(22rem, 60vh, 40rem);
+}
+
+.page[data-stage='ks2'] .done {
+  min-height: clamp(21rem, 58vh, 38rem);
+}
+
+.page[data-stage='ks3'] .done {
+  min-height: clamp(19rem, 55vh, 34rem);
+}
+
+.page[data-stage='gcse'] .done {
+  min-height: clamp(17rem, 52vh, 32rem);
+}
+
+/* Darker, like the rest of the screen: this was muted grey on white. */
+.page[data-stage] .done .faceLabel {
+  color: var(--fc-theme-deep, var(--color-primary));
+}
+
+.page[data-stage] .score {
+  color: var(--fc-theme-deep, var(--color-primary));
+  font-size: clamp(2.75rem, 9vw, 4.5rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+}
+
+.page[data-stage] .done p {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+/*
+ * ===========================================================================
+ * The My Flashcards shelf header (#1051)
+ * ===========================================================================
+ *
+ * These four classes shipped with no styles at all. The markup was written and the stylesheet
+ * was not, so the icon, the title and the subtitle fell into whatever `.shelfHead`'s flex row
+ * did with them, and the two buttons landed in the middle of the page.
+ *
+ * The old header pushed everything right with `margin-right: auto` **on the title**. The title
+ * is inside `.shelfIntro` now, so that auto margin was pushing things around *within* the intro
+ * and no longer doing the job it was written for. It belongs on the intro.
+ */
+.shelfIntro {
+  display: flex;
+  flex: 1 1 18rem;
+  gap: 0.7rem;
+  align-items: center;
+  margin-right: auto;
+  min-width: 0;
+}
+
+/* The Explore heading had its icon inline; it is in the mark now, like the shelf above it. */
+.shelfIntro .shelfTitle {
+  /* Undo the old rule: the intro is what pushes now. */
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+/* The mark beside the name, in the tool's own colour. */
+.shelfMark {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--color-primary) 12%, #ffffff);
+  color: var(--color-primary);
+  font-size: 1.25rem;
+}
+
+.shelfBlurb {
+  margin: 0.1rem 0 0;
+  color: var(--color-ink-muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* Hard right, and together — they are a pair, not two loose controls. */
+.shelfActions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* On a phone the pair goes under the name and spreads, rather than squeezing beside it. */
+@media (max-width: 48rem) {
+  .shelfIntro {
+    flex: 1 1 100%;
+  }
+
+  .shelfActions {
+    flex: 1 1 100%;
+    justify-content: stretch;
+  }
+
+  .shelfActions > * {
+    flex: 1 1 auto;
+  }
+}
+
+/*
+ * ===========================================================================
+ * The finished screen, in the deck's own colour (#1058)
+ * ===========================================================================
+ *
+ * It read as a different screen from the twelve cards before it: generic purple buttons on a
+ * white box, whatever subject the deck had been. The cause was `data-tone` missing from this
+ * branch, so `--fc-theme` was never set and every themed colour fell back to the primary.
+ *
+ * With the tone in place these are the things that should wear it.
+ */
+.page[data-stage] .done .faceLabel {
+  color: var(--fc-theme-deep, var(--color-primary));
+  letter-spacing: 0.08em;
+}
+
+/* "Back to decks" is the main way on, so it carries the subject the way "Knew it" does. */
+.page[data-stage] .done .grade a {
+  border-color: color-mix(in srgb, var(--fc-theme-deep, var(--color-primary)) 70%, #000000);
+  background: var(--fc-theme, var(--color-primary));
+  color: #ffffff;
+  font-weight: 800;
+}
+
+.page[data-stage] .done .grade button {
+  border: 2px solid color-mix(in srgb, var(--fc-theme, var(--color-primary)) 45%, #ffffff);
+  color: var(--fc-theme-deep, var(--color-primary));
+  font-weight: 800;
+}
+
+/*
+ * Something to look at (#1058).
+ *
+ * A big faint emblem of the subject behind the score, the way the KS3 scene carries one. It is
+ * positioned, not in flow, so it cannot change the box's height — the finished screen shares
+ * the card's minimums and a taller box would make the page jump on the last turn.
+ */
+.page[data-stage] .done {
+  position: relative;
+  overflow: hidden;
+}
+
+.page[data-stage] .done::after {
+  content: '';
+  position: absolute;
+  right: -2.5rem;
+  bottom: -2.5rem;
+  width: 14rem;
+  height: 14rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    color-mix(in srgb, var(--fc-theme, var(--color-primary)) 16%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.page[data-stage] .done::before {
+  content: '';
+  position: absolute;
+  top: -3rem;
+  left: -3rem;
+  width: 12rem;
+  height: 12rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 70% 70%,
+    color-mix(in srgb, var(--fc-theme, var(--color-primary)) 12%, transparent),
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+/* The score and the words sit over the wash, not under it. */
+.page[data-stage] .done > * {
+  position: relative;
+  z-index: 1;
+}
+
+/*
+ * ===========================================================================
+ * The subject, in the corners of a card (#1058)
+ * ===========================================================================
+ *
+ * The card was a white box with words in the middle of it, while the scene behind it was full of
+ * the subject. The front carried one mark at 12% in one corner and the back carried none, so
+ * both sides read as a blank sheet laid over a nice picture.
+ *
+ * Two corners, opposite each other, so a short question does not leave the card empty either
+ * side of it. Both are `aria-hidden` and `pointer-events: none`: they say nothing the words do
+ * not, and they must never be between a learner and the question.
+ *
+ * Positioned, never in flow. The card sizes to its content (#1056) and anything in flow here
+ * would make it taller.
+ */
+.page[data-stage] .watermark {
+  right: 1rem;
+  bottom: 0.85rem;
+  font-size: var(--fc-mark, 5rem);
+  opacity: var(--fc-mark-ink, 0.14);
+}
+
+.watermarkTop {
+  position: absolute;
+  top: 0.9rem;
+  left: 1rem;
+  color: var(--tone, var(--color-primary));
+  font-size: calc(var(--fc-mark, 5rem) * 0.55);
+  opacity: calc(var(--fc-mark-ink, 0.14) * 0.72);
+  transform: rotate(-12deg);
+  pointer-events: none;
+}
+
+/*
+ * Quieter as the key stage rises, like everything else on this screen. A six-year-old's card can
+ * carry a big friendly flask; somebody revising for a GCSE wants the page out of the way.
+ */
+.page[data-stage='ks1'] {
+  --fc-mark: 6.5rem;
+  --fc-mark-ink: 0.16;
+}
+
+.page[data-stage='ks2'] {
+  --fc-mark: 5.75rem;
+  --fc-mark-ink: 0.15;
+}
+
+.page[data-stage='ks3'] {
+  --fc-mark: 5rem;
+  --fc-mark-ink: 0.12;
+}
+
+.page[data-stage='gcse'] {
+  --fc-mark: 4.25rem;
+  --fc-mark-ink: 0.09;
+}
+
+/* The answer side already has a picture of its own; its marks step back so they do not compete. */
+.page[data-stage] .back .watermark,
+.page[data-stage] .back .watermarkTop {
+  opacity: calc(var(--fc-mark-ink, 0.14) * 0.6);
+}
+
+/* On a phone only the bottom mark stays: two on a card that narrow is clutter. */
+@media (max-width: 34rem) {
+  .watermarkTop {
+    display: none;
+  }
+}
+
+/*
+ * ===========================================================================
+ * The answer side, lined up (#1090)
+ * ===========================================================================
+ *
+ * The pieces were right and the arrangement was not. `.answerBody` centred its children and the
+ * grid centred its cells, so "ANSWER", the answer itself and each bullet all began at a
+ * different place, and the picture floated at the middle of the card's full height rather than
+ * beside the words it belongs to.
+ *
+ * The reference is a left-aligned column of text with the picture level with the top of it. The
+ * side still alternates — picture left on one card, right on the next — which is deliberate; it
+ * was only ever the alignment that was wrong.
+ */
+.page[data-stage] .back {
+  align-items: start;
+  justify-items: stretch;
+}
+
+.page[data-stage] .answerBody {
+  align-items: flex-start;
+  justify-content: flex-start;
+  text-align: left;
+}
+
+/* The label and the answer join the column rather than sitting over its middle. */
+.page[data-stage] .back .faceLabel,
+.page[data-stage] .back .faceText {
+  align-self: flex-start;
+  text-align: left;
+}
+
+/*
+ * The bullets lose their marker and their indent. At this size the markers read as a bulleted
+ * list inside a sentence; the reference has three plain lines, which is what they are.
+ */
+.page[data-stage] .answerDetail {
+  max-width: 46ch;
+  padding-left: 0;
+  list-style: none;
+}
+
+/* The picture sits level with the top of the text, not centred on the card. */
+.page[data-stage] .answerFigure {
+  align-self: start;
+  justify-self: center;
+}
+
+/*
+ * The grade buttons stay across the foot, centred, whichever side the picture took. They are the
+ * one thing on this face that should not move with it.
+ */
+.page[data-stage] .gradeOnCard {
+  justify-self: center;
+}
+
+/* Stacked on a phone, the text keeps its left edge and the picture stays above it. */
+@media (max-width: 34rem) {
+  .page[data-stage] .answerFigure {
+    justify-self: start;
+  }
+}
+
+/*
+ * ===========================================================================
+ * Three endings, one per band (#1091)
+ * ===========================================================================
+ *
+ * The result screen was one design for every age, which is the thing the rest of this screen
+ * stopped doing in #968. A star and "You did it!" for a six-year-old; a tick and "Revision
+ * complete" for somebody working against an exam.
+ */
+.page[data-stage] .doneMark {
+  display: grid;
+  place-items: center;
+  width: var(--fc-done-mark, 4.5rem);
+  height: var(--fc-done-mark, 4.5rem);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--fc-theme, var(--color-primary)) 14%, #ffffff);
+  color: var(--fc-theme, var(--color-primary));
+  font-size: calc(var(--fc-done-mark, 4.5rem) * 0.52);
+  line-height: 1;
+}
+
+/* The unit these cards covered, above the heading — small, spaced, the deck's colour. */
+.page[data-stage] .doneUnit {
+  margin: 0;
+  color: var(--fc-theme-deep, var(--color-primary));
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.page[data-stage] .doneTitle {
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--fc-done-title, 2rem);
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* "All 9 cards correct" — the one line that says how it went, under the number. */
+.page[data-stage] .doneLine {
+  margin: 0;
+  color: color-mix(in srgb, var(--color-ink) 68%, #ffffff);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+/* Loudest for the youngest, quietest for an exam year — as everywhere else on this screen. */
+.page[data-stage='ks1'] {
+  --fc-done-mark: 5.5rem;
+  --fc-done-title: 2.6rem;
+}
+
+.page[data-stage='ks2'] {
+  --fc-done-mark: 5rem;
+  --fc-done-title: 2.25rem;
+}
+
+.page[data-stage='ks3'] {
+  --fc-done-mark: 4.25rem;
+  --fc-done-title: 1.9rem;
+}
+
+.page[data-stage='gcse'] {
+  --fc-done-mark: 3.75rem;
+  --fc-done-title: 1.7rem;
+}
+
+/*
+ * ===========================================================================
+ * The ending, with some colour in it (#1102)
+ * ===========================================================================
+ *
+ * The mark is an emoji now, so the tinted disc behind it goes. That disc existed to give a flat
+ * monochrome glyph something to sit on; behind a full-colour emoji it reads as a grey plate
+ * around the one warm thing on the screen, which is the opposite of what it was for.
+ */
+.page[data-stage] .doneMark {
+  width: auto;
+  min-width: var(--fc-done-mark, 4.5rem);
+  height: var(--fc-done-mark, 4.5rem);
+  border-radius: 0;
+  background: none;
+  /* Emoji ignore `color`, and a little more size suits them than suited the icon. */
+  font-size: calc(var(--fc-done-mark, 4.5rem) * 0.68);
+}
+
+/*
+ * The clean-sweep row. Shown only on a full score, so it stays worth seeing — see the comment at
+ * the markup. The deck's colour, like everything else on this screen.
+ */
+.page[data-stage] .doneBadge {
+  display: inline-flex;
+  gap: 0.45rem;
+  align-items: center;
+  margin: 0.15rem 0 0;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--fc-theme, var(--color-primary)) 32%, #ffffff);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fc-theme, var(--color-primary)) 9%, #ffffff);
+  color: var(--fc-theme-deep, var(--color-primary));
+  font-size: 0.85rem;
+  font-weight: 800;
+}
+
+.page[data-stage] .doneBadge span {
+  font-size: 1.05rem;
+  line-height: 1;
+}

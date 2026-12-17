@@ -1,0 +1,8 @@
+title = "Resourceful Learning"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Historical non-secret Stripe placeholder string, not a live key"
+regexes = ['''sk_test_placeholder''']

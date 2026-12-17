@@ -1,0 +1,243 @@
+/* The Top quotes editor in English Hub admin (#1132). */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.lead {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.85rem;
+  background: #faf8fd;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 0.65rem;
+}
+
+.num {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: #ede4fb;
+  color: #5b3e96;
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.cardTitle {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.9rem;
+  color: var(--color-ink);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.cardActions {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.cardActions button {
+  min-width: 2rem;
+  min-height: 2rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.cardActions button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.cardActions .remove {
+  color: var(--color-danger);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.6rem;
+}
+
+@media (min-width: 720px) {
+  .body {
+    grid-template-columns: 11rem minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .picture {
+    grid-row: span 6;
+  }
+
+  .clearPicture {
+    grid-column: 1;
+  }
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #4a3a68;
+}
+
+.picture {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.55rem;
+  border: 1px dashed #b9a8d6;
+  border-radius: 0.7rem;
+  background: #fff;
+  cursor: pointer;
+}
+
+.pictureImg,
+.pictureEmpty {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.5rem;
+}
+
+.pictureImg {
+  display: block;
+  object-fit: cover;
+}
+
+.pictureEmpty {
+  display: grid;
+  place-items: center;
+  background: #efe8f8;
+  color: #6b5a86;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.pictureBtn {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-align: center;
+}
+
+.picture input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.clearPicture {
+  justify-self: start;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-danger);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.wide textarea,
+.shortGrid input {
+  width: 100%;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  background: #fff;
+  color: var(--color-ink);
+  font: inherit;
+  font-size: 0.88rem;
+}
+
+.shortGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (min-width: 900px) {
+  .shortGrid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.add,
+.save {
+  min-height: 2.5rem;
+  padding: 0 1.1rem;
+  border-radius: 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add {
+  border: 1px solid var(--color-border);
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.add:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.save {
+  border: 0;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.save:disabled {
+  opacity: 0.6;
+}

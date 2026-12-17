@@ -1,0 +1,50 @@
+/* #1269: a timed main part, one chunk per row with its time in a fixed column. */
+.timed {
+  display: grid;
+  gap: 0.25rem;
+  white-space: normal;
+}
+
+.label {
+  margin: 0;
+  font-weight: 700;
+}
+
+.chunks {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chunk {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 0.5rem;
+  align-items: baseline;
+  padding-top: 0.375rem;
+  border-top: 1px solid var(--ls-line);
+}
+
+.chunk:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.time {
+  color: var(--ls-purple);
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.note {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 640px) {
+  .chunk {
+    grid-template-columns: 1fr;
+    gap: 0.125rem;
+  }
+}

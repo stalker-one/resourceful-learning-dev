@@ -1,0 +1,420 @@
+{% extends "base.html" %}
+{#
+  One sheet, six ages (#193-#197). Everything that differs between a KS1 worksheet and an
+  A Level one is a key-stage token: the badge on a section, whether marks are printed, whether
+  there is a mascot, a meta strip, a self check. The markup below is the client's layout from
+  docs/design/2026-09-24-client — a header band, a title block, then panelled sections in two
+  columns, and the footer the age expects.
+#}
+{% set ks = page.tokens %}
+{% set meta = doc.meta %}
+{% set title_words = doc.title.split(' ') %}
+{% block content %}
+<header class="sheet-head">
+  {# Name and date are for writing on, so the answer sheet does without them. #}
+  {% if not answers %}
+  <div class="pupil-line">
+    <span>Name <span class="blank"></span></span>
+    {% if ks.show_key_skills %}<span>Class <span class="blank short"></span></span>{% endif %}
+    <span>Date <span class="blank"></span></span>
+  </div>
+  {% else %}<div class="pupil-line"><span class="answers-note">Teacher copy</span></div>{% endif %}
+  <div class="curriculum-pill">
+    {% if meta.yearGroup %}<span class="year">{{ meta.yearGroup }}</span>{% endif %}
+    {% if ks.label != meta.yearGroup %}<span class="stage">{{ ks.label }}</span>{% endif %}
+    {% if meta.subject %}<span class="subject">{{ meta.subject }}</span>{% endif %}
+    {% if meta.examBoard %}<span class="board">{{ meta.examBoard }}</span>{% endif %}
+  </div>
+  {% if mascot and not mascot_in_slot and mascot_position.startswith('top') %}
+  {# No mascot slot at this key stage, so the teacher's mascot takes a corner of the header row —
+     in the flow, beside the pill rather than over it (#262), on the side the school chose (#291).
+     `order` puts it left or right without moving it out of the row. #}
+  <img class="head-mascot" src="{{ mascot.url }}" alt="{{ mascot.alt }}"
+       data-corner="{{ mascot_position }}">
+  {% endif %}
+</header>
+
+<div class="title-block">
+  <div class="title-main">
+    <h1>
+      {% if 1 < title_words|length <= 4 %}
+      <span class="title-lead">{{ title_words[0] }}</span>
+      <span class="title-rest">{{ title_words[1:] | join(' ') }}</span>
+      {% else %}
+      <span class="title-lead">{{ doc.title }}</span>
+      {% endif %}
+      {% if answers %}<span class="title-rest">— Answers</span>{% endif %}
+    </h1>
+    {% if doc.subtitle %}<p class="subtitle">{{ doc.subtitle }}</p>{% endif %}
+    {% if ks.show_objective and doc.objectives %}
+    <p class="objective"><strong>Learning objective:</strong> {{ doc.objectives | join('; ') }}</p>
+    {% endif %}
+  </div>
+  {% if ks.show_key_skills and doc.objectives %}
+  <aside class="key-skills">
+    <h2>Key skills in this worksheet</h2>
+    <ul>
+      {% for item in doc.objectives %}<li>{{ icon('tick', 14) }} {{ item }}</li>{% endfor %}
+    </ul>
+  </aside>
+  {% elif ks.show_mascot %}
+  {# The client's mascot art (#201) drops into .mascot-slot; a school that uploaded its own goes
+     in the same place, in the flow, rather than over the key stage and subject (#262). Until
+     either lands the bubble carries it. #}
+  <aside class="mascot"{% if mascot_in_slot %} data-corner="{{ mascot_position }}"{% endif %}>
+    <span class="mascot-slot">
+      {% if mascot_in_slot %}
+      <img class="mascot-art" src="{{ mascot.url }}" alt="{{ mascot.alt }}">
+      {% else %}{{ icon('star', 34) }}{% endif %}
+    </span>
+    <p class="bubble">You can do it!</p>
+  </aside>
+  {% endif %}
+</div>
+
+{% if ks.show_meta_strip %}
+<div class="meta-strip">
+  <span>Approx. {{ meta.timeMinutes }} minutes</span>
+  <span>{{ meta.totalMarks }} marks</span>
+  <span>{{ meta.questionCount }} questions</span>
+  {% if meta.skill %}<span>{{ meta.skill }}</span>{% endif %}
+  {% if meta.tier %}<span>{{ meta.tier }}</span>{% endif %}
+</div>
+{% endif %}
+
+{% macro worked_example(span='half') %}
+<section class="panel worked" data-block="worked-example"
+         data-span="{{ span }}" data-tint="0">
+  <div class="panel-head">
+    <span class="badge">{{ 'Ex' if ks.badge == 'letter' else '★' }}</span>
+    <h2>{{ 'Worked example' if not ks.is_primary else 'Example' }}</h2>
+  </div>
+  <p class="instruction">{{ 'Look at the example first.' if ks.is_primary else 'Use this method in the questions below.' }}</p>
+  <p>{{ doc.workedExample.problem | maths(latex=True, size=ks.maths_pt) }}</p>
+  <ol class="steps">
+    {% for step in doc.workedExample.steps %}<li>{{ step | maths(latex=True, size=ks.maths_pt) }}</li>{% endfor %}
+  </ol>
+  <p class="answer">Answer: {{ doc.workedExample.answer | maths(latex=True, size=ks.maths_pt) }}</p>
+</section>
+{% endmacro %}
+
+{#
+  The activity the sheet is (#385): the brief the pupil reads first, then the one thing they
+  work from. Both are full width above the questions, because they apply to all of them. A
+  sheet generated before this, or arranged out of named blocks by a school (#263), has no
+  activity and nothing is printed.
+#}
+{% macro activity_head() %}
+{% set act = doc.activity %}
+{% if act.brief %}
+<section class="panel brief" data-block="activity-brief" data-span="full" data-tint="0">
+  <div class="panel-head">
+    <span class="badge">{{ icon('star', 14) if ks.is_primary else '!' }}</span>
+    <div class="panel-title">
+      <h2>{{ 'Your mission' if ks.is_primary else 'What to do' }}</h2>
+    </div>
+  </div>
+  <p class="brief-text">{{ act.brief }}</p>
+</section>
+{% endif %}
+{% set stim = act.stimulus %}
+{# Only print the box if there is something in it. A word bank with no words, or a table with
+   no rows, would otherwise be a tinted panel with nothing inside — the empty-box defect the
+   sheet is being fixed to stop printing (#374). #}
+{% set has_stimulus = stim and (
+     (stim.kind == 'word_bank' and stim.words)
+     or (stim.kind == 'text' and stim.body)
+     or (stim.kind == 'table' and stim.rows)
+   ) %}
+{% if has_stimulus %}
+<section class="panel stimulus" data-block="activity-stimulus" data-span="full"
+         data-kind="{{ stim.kind }}" data-tint="1">
+  {% if stim.title %}
+  <div class="panel-head">
+    <div class="panel-title"><h2>{{ stim.title }}</h2></div>
+  </div>
+  {% endif %}
+  {% if stim.kind == 'word_bank' and stim.words %}
+  <ul class="word-bank">
+    {% for item in stim.words %}<li>{{ item | maths(latex=False, size=ks.maths_pt) }}</li>{% endfor %}
+  </ul>
+  {% elif stim.kind == 'text' and stim.body %}
+  <p class="extract">{{ stim.body }}</p>
+  {% elif stim.kind == 'table' and stim.rows %}
+  <table class="stimulus-table">
+    {# One string per row, cells separated by `|`, header row first (#385). #}
+    {% for row in stim.rows %}
+    {% set head = loop.first %}
+    <tr>
+      {% for cell in row.split('|') %}
+      {% if head %}<th>{{ cell.strip() }}</th>
+      {% else %}<td>{{ cell.strip() | maths(latex=False, size=ks.maths_pt) }}</td>{% endif %}
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </table>
+  {% endif %}
+</section>
+{% endif %}
+{% endmacro %}
+
+{% set counter = namespace(value=0) %}
+<div class="sections">
+  {% if doc.activity %}{{ activity_head() }}{% endif %}
+  {% if doc.workedExample and shown['worked-example'] %}{{ worked_example(worked_example_span) }}{% endif %}
+  {# The blocks in the order the school's template arranged them, with its widths (#224). #}
+  {% for block in blocks %}
+  {% set section = block.section %}
+  <section class="panel{{ ' challenge' if block.kind == 'challenge' }}"
+           id="section-{{ section.id }}" data-block="{{ block.kind }}"
+           data-span="{{ block.span }}"
+           {#
+             Only the column count a school chose for the block (#242). Flowing every
+             formerly-half-width panel's questions in two columns to win back the density that
+             #374 gave up looks obvious and is unusable: WeasyPrint balances columns across page
+             breaks, and the same KS1 sheet went from 3.3s to 241s to render — 73x, for one page
+             of paper. The page count comes back through the re-fit loop and the density steps
+             (#388, #389), not through here.
+           #}
+           {% if block.columns %}data-columns="{{ block.columns }}"{% endif %}
+           {% if block.colour %}data-colour="{{ block.colour }}"{% endif %}
+           data-tint="{{ loop.index0 % 5 }}">
+    {% set picture = pictures.get(block.id) if pictures else none %}
+    <div class="panel-head">
+      <span class="badge">{{ section.id if ks.badge == 'letter' else loop.index }}</span>
+      {% if picture %}
+      <img class="block-picture" data-align="{{ picture.align }}" src="{{ picture.url }}"
+           alt="{{ picture.alt }}">
+      {% endif %}
+      <div class="panel-title">
+        <h2>{{ block.title or section.title }}</h2>
+        {% if section.instruction %}<p class="instruction">{{ section.instruction }}</p>{% endif %}
+      </div>
+      {% if ks.show_marks and section.marksEach %}<span class="marks-pill">{{ section.marksEach }}</span>{% endif %}
+    </div>
+    {% if block.source == 'static' and block.content %}
+    {# The school wrote this block once and the generator leaves it alone (#242). #}
+    <div class="static-content">{{ block.content }}</div>
+    {% else %}
+    <ol class="questions">
+      {% for q in section.questions %}
+      {% set counter.value = counter.value + 1 %}
+      {% set compact = ks.is_primary and q.marks == 1 and not q.figure and not q.options and not answers %}
+      {% set draw = (q.figure and block.images) %}
+      {% set place = figure_place(q.figure, q, columns=block.columns) if draw else none %}
+      <li class="question{% if compact %} compact{% endif %}{% if place %} fig-{{ place }}{% endif %}"
+          id="q-{{ q.id }}">
+        <span class="num">{{ ('abcdefghij'[loop.index0] ~ ')') if page.numbering == 'per-panel' else (counter.value ~ '.') }}</span>
+        <div class="body">
+          <div class="stem">{{ q.stem | maths(latex=q.latex, size=ks.maths_pt) }}</div>
+          {% if draw %}{{ q.figure | figure(place) }}{% endif %}
+          {% if q.scaffold | said %}
+          {# The help a teacher writes in so a pupil can begin: a sentence starter, a worked
+             first step, the formula to use (#398). Not a hint to be toggled off — it is part
+             of the question. #}
+          <p class="scaffold">{{ q.scaffold | said | maths(latex=q.latex, size=ks.maths_pt) }}</p>
+          {% endif %}
+
+          {% if q.wordBank %}
+          {# A word bank belongs to its own question, not the sheet: a cloze question is
+             unanswerable without the words it offers. More words than gaps is deliberate. #}
+          <ul class="word-bank" data-for="{{ q.type }}">
+            {% for word in q.wordBank %}<li>{{ word }}</li>{% endfor %}
+          </ul>
+          {% endif %}
+
+          {% if q.type == 'table' and q.rows %}
+          <table class="answer-table">
+            {% for row in q.rows %}
+            {% set head = loop.first %}
+            <tr>
+              {% for cell in row | cells %}
+              {% if head %}<th>{{ cell }}</th>
+              {% elif cell == '_' %}<td class="blank"></td>
+              {% else %}<td>{{ cell | maths(latex=q.latex, size=ks.maths_pt) }}</td>{% endif %}
+              {% endfor %}
+            </tr>
+            {% endfor %}
+          </table>
+          {% endif %}
+
+          {% if q.type == 'matching' and q.left %}
+          {# `right[i]` pairs with `left[i]` in the document, which is what the validator
+             checks; printing them in that order would hand over the answers, so the right
+             column is shuffled with the question id as the seed — stable across reprints. #}
+          <table class="match">
+            {% set partners = q.right | shuffled(q.id) %}
+            {% for item in q.left %}
+            <tr>
+              <td class="match-left">{{ item | maths(latex=q.latex, size=ks.maths_pt) }}</td>
+              <td class="match-join"></td>
+              <td class="match-right">{{ (partners[loop.index0] if loop.index0 < partners|length else '') | maths(latex=q.latex, size=ks.maths_pt) }}</td>
+            </tr>
+            {% endfor %}
+          </table>
+          {% if answers %}
+          <p class="answer-line"><span class="label">Pairs:</span>
+            {% for item in q.left %}{{ item }} → {{ q.right[loop.index0] if loop.index0 < q.right|length else '?' }}{{ '; ' if not loop.last }}{% endfor %}
+          </p>
+          {% endif %}
+          {% endif %}
+
+          {% if q.type == 'true_false' %}
+          <p class="true-false">True / False: <span class="write-in"></span></p>
+          {% endif %}
+
+          {% if q.options %}
+          {% set multi = q.type == 'multi_select' %}
+          {# Where the options carry their own drawings (#402) they are the thing being
+             compared, so each one is shown rather than named. "Which shape is a circle?" with
+             a single circle above four words hands the child the answer. #}
+          {# All or nothing. A drawing the sanitiser refuses comes back empty, and a row of
+             two shapes and two blanks is worse than four plain words, so unless every option
+             drew something the plain list is used. #}
+          {% set drawings = (q.optionFigures or [])[:q.options | length] | map('drawing') | list %}
+          {% set drawn_options = block.images and drawings | length == q.options | length
+                                 and drawings | reject | list | length == 0 %}
+          <ul class="options{{ ' multi' if multi }}{{ ' options-drawn' if drawn_options }}">
+            {% for option in q.options %}
+            {% set right = (loop.index0 in q.correctIndexes) if multi else (loop.index0 == q.correctIndex) %}
+            <li data-letter="{{ 'ABCD'[loop.index0] if loop.index0 < 4 else loop.index }}"{% if drawn_options %} aria-label="{{ option | striptags | e }}"{% endif %}{% if answers and right %} class="correct"{% endif %}>
+              {%- if drawn_options -%}
+              {# The drawing IS the option, so the word is not printed: "Square" under a drawn
+                 square answers "Which shape is a square?" before the child has looked. It
+                 stays as the accessible name so a screen reader still has something to read,
+                 and the answer sheet prints the answer in full below either way. #}
+              <span class="option-fig">{{ drawings[loop.index0] }}</span>
+              {%- else -%}
+              {{ option | maths(latex=q.latex, size=ks.maths_pt) }}
+              {%- endif -%}</li>
+            {% endfor %}
+          </ul>
+          {% endif %}
+          {% if not answers and q.hint | said and hints %}<p class="hint">{{ icon('lightbulb', 13) }} Hint: {{ q.hint | said }}</p>{% endif %}
+          {% if answers %}
+          <p class="answer-line"><span class="label">Answer:</span> {{ q.answer | maths(latex=q.latex, size=ks.maths_pt) }}</p>
+          {% if q.solution %}
+          <ol class="solution">
+            {% for line in q.solution %}<li>{{ line | maths(latex=q.latex, size=ks.maths_pt) }}</li>{% endfor %}
+          </ol>
+          {% endif %}
+          {% elif not q.options and q.type not in ('table', 'matching', 'true_false', 'cloze') %}
+          {# Those four carry their own place to write: cells, a column to join, a True/False
+             rule, gaps in the stem. Adding a box underneath would be a second empty space. #}
+          {# Writing space is the key stage's call: at primary a box to write the answer in -
+             small and beside the question when it is worth one mark, a full box for a worded
+             one - and ruled lines sized by marks from GCSE. #}
+          {% set space = '' %}
+          {% if ks.answer_space == 'by-marks' %}
+            {% if q.marks >= 3 %}{% set space = ' tallest' %}{% elif q.marks == 2 %}{% set space = ' tall' %}{% endif %}
+          {% elif compact %}{% set space = ' inline' %}{% endif %}
+          <div class="answer-space{{ space }}"></div>
+          {% endif %}
+        </div>
+        {% if ks.show_marks %}<span class="marks">[{{ q.marks }}]</span>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+    {% endif %}
+  </section>
+  {% endfor %}
+</div>
+
+{#
+  The panels at the foot. Each one is headed with the block that put it there, so a teacher
+  reading the sheet can see which row of the layout made it (#264). A school's own `title` wins,
+  and where no template arranged the sheet the key stage's own wording does - *Stretch* at KS3,
+  *Have a go* at KS1 - because then nobody placed anything to name.
+#}
+{% macro challenge_panel(span='half') %}
+<section class="panel challenge" data-block="challenge" data-span="{{ span }}" data-tint="3">
+  <div class="panel-head">
+    <span class="badge">{{ icon('star', 16) }}</span>
+    <div class="panel-title">
+      <h2>{{ titles.get('challenge') or (block_name('challenge') if arranged else ks.challenge_label) }}</h2>
+      {% if arranged %}<p class="instruction">{{ ks.challenge_label }}</p>{% endif %}
+    </div>
+  </div>
+  <p>{{ doc.footer.challengeYourself | maths(latex=True, size=ks.maths_pt) }}</p>
+  {% if not answers %}<div class="answer-space{{ ' tall' if not ks.is_primary }}"></div>{% endif %}
+</section>
+{% endmacro %}
+
+{% macro well_done_panel(span='half') %}
+<section class="panel well-done" data-block="well-done" data-span="{{ span }}" data-tint="0">
+  <span class="trophy">{{ icon('trophy', 34) }}</span>
+  <div>
+    <h2>{{ titles.get('well-done') or 'Well done!' }}</h2>
+    <p>You have finished the worksheet. Give yourself a star.</p>
+  </div>
+  <span class="star-row">{{ stars(3) }}</span>
+</section>
+{% endmacro %}
+
+{% macro self_assessment_panel(span='half') %}
+<section class="panel self-check-panel" data-block="self-assessment" data-span="{{ span }}" data-tint="1">
+  <h2>{{ titles.get('self-assessment') or (block_name('self-assessment') if arranged else 'How did you find this worksheet?') }}</h2>
+  {% if arranged and not titles.get('self-assessment') %}
+  <p class="instruction">How did you find this worksheet?</p>
+  {% endif %}
+  {{ self_check(ks.self_check_labels) }}
+</section>
+{% endmacro %}
+
+{% macro tip_panel(span='half') %}
+{# A hint box, not the revision checklist it used to print: the block is called Tip / Hint Box
+   and a panel headed *Next steps* listing Skill Quest and past papers was neither (#264). #}
+<section class="panel tip-box" data-block="tip" data-span="{{ span }}" data-tint="2">
+  <div class="panel-head">
+    <span class="badge">{{ icon('lightbulb', 16) }}</span>
+    <div class="panel-title"><h2>{{ titles.get('tip') or block_name('tip') }}</h2></div>
+  </div>
+  {% if doc.footer and doc.footer.tip %}
+  <p>{{ doc.footer.tip | maths(latex=True, size=ks.maths_pt) }}</p>
+  {% elif doc.objectives %}
+  <p>{{ doc.objectives | join('; ') }}</p>
+  {% else %}
+  <p>Read each question twice before you answer it.</p>
+  {% endif %}
+</section>
+{% endmacro %}
+
+{% macro next_steps_panel() %}
+<section class="panel next-steps" data-block="next-steps" data-tint="2">
+  <h2>Next steps</h2>
+  <ul>
+    <li><span class="tickbox"></span> Practise more questions on this topic in Skill Quest</li>
+    <li><span class="tickbox"></span> Try a past paper question</li>
+    <li><span class="tickbox"></span> Watch the topic video</li>
+    <li><span class="tickbox"></span> Ask for help or check the worked solutions</li>
+  </ul>
+</section>
+{% endmacro %}
+
+{% set PANELS = {'challenge': challenge_panel, 'well-done': well_done_panel,
+                 'self-assessment': self_assessment_panel, 'tip': tip_panel} %}
+
+{% if doc.footer and doc.footer.challengeYourself and shown['challenge'] and not arranged %}
+{# A sheet nobody arranged still ends on the key stage's line of stretch. Where a template placed
+   a Challenge Box it is a question panel above, and printing both would be the same thing twice. #}
+<div class="sections">{{ challenge_panel(challenge_span) }}</div>
+{% endif %}
+
+{% if mascot and mascot_position.startswith('bottom') and not answers %}
+{# The bottom corners: a row of its own beneath the panels, so the mascot has its own space on
+   the page rather than sharing a block's (#291). #}
+<div class="mascot-foot" data-corner="{{ mascot_position }}">
+  <img class="foot-mascot" src="{{ mascot.url }}" alt="{{ mascot.alt }}">
+</div>
+{% endif %}
+
+{% if not answers %}
+<div class="sheet-foot">
+  {# In the order the layout places them, so row 4 prints before row 5 (#264), each at the width
+     the school gave it and never leaving half a row empty (#290). #}
+  {% for panel in foot %}{{ PANELS[panel.kind](panel.span) }}{% endfor %}
+  {# The key stage's own closing list; it is not a block anyone can place. #}
+  {% if ks.show_next_steps and not arranged %}{{ next_steps_panel() }}{% endif %}
+</div>
+{% endif %}
+{% endblock %}

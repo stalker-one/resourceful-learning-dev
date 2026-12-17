@@ -1,0 +1,679 @@
+/* Lesson Planner (#1237, slides 16-21). */
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.saveState {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  color: var(--ls-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.saveError {
+  color: var(--ls-red);
+}
+
+.stack {
+  display: grid;
+  gap: 1rem;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+.classSummary {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.classSummary p {
+  margin: 0;
+  color: var(--ls-muted);
+  font-size: 0.85rem;
+}
+
+.classSummary strong {
+  display: block;
+  color: var(--ls-ink);
+  font-size: 1rem;
+}
+
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fact {
+  padding: 0.25rem 0.625rem;
+  border-radius: 999px;
+  background: var(--ls-purple-wash);
+  color: var(--ls-purple-strong);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.goalRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.suggestions {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.suggestion {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-purple-wash);
+  color: var(--ls-ink);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.suggestion button {
+  flex: none;
+}
+
+.standard {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+  border-top: 1px dashed var(--ls-line);
+  font-size: 0.875rem;
+}
+
+.standardCode {
+  margin-right: 0.375rem;
+  color: var(--ls-purple-strong);
+  font-weight: 700;
+}
+
+/* --- step 2 --------------------------------------------------------------------------------- */
+
+.sections {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.section {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.875rem;
+  border: 1px solid var(--ls-line);
+  border-left: 4px solid var(--ls-purple);
+  border-radius: var(--ls-radius-sm);
+  background: #fff;
+}
+
+.sectionStarter {
+  border-left-color: var(--ls-blue);
+}
+
+.sectionPlenary {
+  border-left-color: var(--ls-green);
+}
+
+.sectionHead {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr) 6.5rem auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.phase {
+  color: var(--ls-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.minutes {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.8rem;
+}
+
+.timing {
+  margin: 0.5rem 0 0;
+  color: var(--ls-green);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.timingOff {
+  color: var(--ls-amber);
+}
+
+.chipGroups {
+  display: grid;
+  gap: 1rem;
+}
+
+.shaped {
+  display: grid;
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shapedPart {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.75rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--ls-line);
+}
+
+.shapedPart:first-child {
+  border-top: 0;
+}
+
+.shapedTime {
+  color: var(--ls-purple-strong);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.shapedTitle {
+  margin: 0 0 0.25rem;
+  color: var(--ls-ink);
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.shapedText {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
+.check {
+  margin: 0.375rem 0 0;
+  color: var(--ls-green);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.tips {
+  display: grid;
+  gap: 0.375rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.subhead {
+  margin: 1rem 0 0.5rem;
+  color: var(--ls-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+/* --- generating ----------------------------------------------------------------------------- */
+
+.progress {
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem;
+  text-align: center;
+}
+
+.progress strong {
+  color: var(--ls-ink);
+  font-size: 1.05rem;
+}
+
+.progress p {
+  margin: 0;
+  color: var(--ls-muted);
+  font-size: 0.875rem;
+}
+
+.bar {
+  width: min(28rem, 100%);
+  height: 0.625rem;
+  overflow: hidden;
+  border: 0;
+  border-radius: 999px;
+  background: var(--ls-purple-soft);
+  appearance: none;
+}
+
+.bar::-webkit-progress-bar {
+  background: var(--ls-purple-soft);
+}
+
+.bar::-webkit-progress-value {
+  border-radius: 999px;
+  background: var(--ls-purple);
+}
+
+.bar::-moz-progress-bar {
+  border-radius: 999px;
+  background: var(--ls-purple);
+}
+
+/* --- step 3 --------------------------------------------------------------------------------- */
+
+.reviewHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.reviewTitle {
+  margin: 0;
+  color: var(--ls-ink);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+
+.reviewMeta {
+  margin: 0.25rem 0 0;
+  color: var(--ls-muted);
+  font-size: 0.85rem;
+}
+
+.reviewActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.panel {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.panelTools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.block h3 {
+  margin: 0 0 0.375rem;
+  color: var(--ls-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.block p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  white-space: pre-line;
+}
+
+.list {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.twoCols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.steps {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stepItem {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--ls-line);
+}
+
+.stepItem:first-child {
+  border-top: 0;
+}
+
+.stepTime {
+  color: var(--ls-purple-strong);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.stepTime span {
+  display: block;
+  color: var(--ls-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.question {
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--ls-line);
+}
+
+.question:first-child {
+  border-top: 0;
+}
+
+.question p {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.question .answer {
+  margin-top: 0.25rem;
+  color: var(--ls-green);
+  font-weight: 600;
+}
+
+.kind {
+  margin-left: 0.375rem;
+  color: var(--ls-muted);
+  font-size: 0.75rem;
+  text-transform: capitalize;
+}
+
+.editGrid {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.editItem {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius-sm);
+}
+
+.regenerate {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.875rem;
+  border: 1px dashed var(--ls-line-strong);
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-purple-wash);
+}
+
+.qa {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qaItem {
+  padding: 0.625rem 0.75rem;
+  border-left: 3px solid var(--ls-amber);
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-amber-soft);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.qaMajor {
+  border-left-color: var(--ls-red);
+  background: var(--ls-red-soft);
+}
+
+.qaItem strong {
+  color: var(--ls-ink);
+}
+
+/* --- teach view ------------------------------------------------------------------------------ */
+
+.teach {
+  display: grid;
+  gap: 1rem;
+}
+
+.teachGoal {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-radius: var(--ls-radius);
+  background: var(--ls-navy);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.teachStep {
+  display: grid;
+  grid-template-columns: 6rem minmax(0, 1fr);
+  gap: 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius);
+  background: #fff;
+}
+
+.teachStepOn {
+  border-color: var(--ls-purple);
+  box-shadow: 0 0 0 3px var(--ls-purple-soft);
+}
+
+.teachClock {
+  color: var(--ls-purple-strong);
+  font-size: 1.5rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.teachClock span {
+  display: block;
+  color: var(--ls-muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.teachStep h3 {
+  margin: 0 0 0.5rem;
+  color: var(--ls-ink);
+  font-size: 1.15rem;
+}
+
+.teachStep p {
+  margin: 0 0 0.375rem;
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+/* --- start ------------------------------------------------------------------------------------ */
+
+.classPick {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.classButton {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.875rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius);
+  background: #fff;
+  color: var(--ls-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.classButton:hover {
+  border-color: var(--ls-purple);
+  box-shadow: var(--ls-shadow);
+}
+
+.classButton span {
+  display: block;
+  color: var(--ls-muted);
+  font-size: 0.8rem;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.25rem;
+}
+
+.spacer {
+  flex: 1;
+}
+
+@media (max-width: 900px) {
+  .columns,
+  .twoCols {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .sectionHead {
+    grid-template-columns: minmax(0, 1fr) 6.5rem auto;
+  }
+
+  .phase {
+    grid-column: 1 / -1;
+  }
+
+  .stepItem,
+  .teachStep,
+  .shapedPart {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.375rem;
+  }
+
+  .footer > * {
+    flex: 1 1 100%;
+  }
+
+  .spacer {
+    display: none;
+  }
+}
+
+.stepLink {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* Where a new step scrolls to: just above the stepper, clear of the sticky top bar. */
+.anchor {
+  scroll-margin-top: 5rem;
+}
+
+.qaDetails summary {
+  color: var(--ls-muted);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.qaDetails[open] summary {
+  margin-bottom: 0.75rem;
+}
+
+/* #1269: how much the AI writes for a main part, and its timed chunks. */
+.detail {
+  margin: 0;
+  padding: 0.625rem 0.75rem 0.75rem;
+  border: 1px dashed var(--ls-line);
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-purple-wash);
+}
+
+.detailLegend {
+  padding: 0 0.25rem;
+  color: var(--ls-ink);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.detailFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .detailFields {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* #1302: says the AI's recommendations are not confirmed by the teacher. */
+.hint {
+  margin: 0 0 0.5rem;
+  color: var(--ls-muted);
+  font-size: 0.85rem;
+}

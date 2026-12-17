@@ -1,0 +1,35 @@
+# Host nginx server block for the Resourceful Learning stack — NOT part of the compose stack.
+#
+# The VPS runs nginx itself; this file becomes /etc/nginx/sites-available/resourceful-learning and
+# is enabled with a symlink, the same way the other projects on the host are:
+#
+#   sudo cp infra/nginx/host-server-block.conf.example /etc/nginx/sites-available/resourceful-learning
+#   sudo ln -s /etc/nginx/sites-available/resourceful-learning /etc/nginx/sites-enabled/
+#   sudo nginx -t && sudo systemctl reload nginx
+#
+# It proxies everything to the client container, which compose publishes on loopback only
+# (127.0.0.1:${CLIENT_PORT}, default 8080). The client container's own nginx serves the bundle and
+# forwards /api and /uploads to the server. TLS is added on the host afterwards (e.g. certbot's
+# nginx plugin rewrites this block); no certificate paths live in the repository.
+
+server {
+    listen 80;
+    listen [::]:80;
+    server_name learning.example.co.uk;   # <- the public hostname
+
+    client_max_body_size 100M;
+
+    location / {
+        proxy_pass http://127.0.0.1:8080;  # <- CLIENT_PORT from the root .env on the host
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Connection "";
+        # SSE from the engine (generation progress) must not be buffered or cut short.
+        proxy_read_timeout 300s;
+        proxy_send_timeout 300s;
+        proxy_buffering off;
+    }
+}

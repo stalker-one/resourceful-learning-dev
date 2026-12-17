@@ -1,0 +1,86 @@
+/* Word / PowerPoint / PDF cards (#1304). */
+.picker {
+  container-type: inline-size;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  color: var(--ls-ink);
+  font-weight: 700;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.card {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.875rem;
+  border: 1.5px solid var(--ls-line);
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-card);
+  cursor: pointer;
+}
+
+.card:hover {
+  border-color: var(--ls-line-strong);
+}
+
+.card:focus-within {
+  outline: 2px solid var(--ls-purple);
+  outline-offset: 2px;
+}
+
+.chosen {
+  border-color: var(--ls-purple);
+  background: var(--ls-purple-wash);
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.625rem;
+  background: var(--ls-purple-soft);
+  color: var(--ls-purple);
+  font-size: 1.2rem;
+}
+
+.text {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.text strong {
+  color: var(--ls-ink);
+}
+
+.text small {
+  color: var(--ls-muted);
+  line-height: 1.4;
+}
+
+/* Side by side when there is room (the download dialog); stacked in the planner's column. */
+@container (max-width: 640px) {
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}

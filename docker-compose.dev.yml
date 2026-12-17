@@ -1,0 +1,71 @@
+# Development overrides: hot reload, bind-mounted source, every port published on localhost.
+# Selected by default through COMPOSE_FILE in .env — see .env.example.
+#
+# Host ports are overridable (CLIENT_PORT, SERVER_PORT, ENGINE_PORT, POSTGRES_PORT, REDIS_PORT) so
+# this stack can coexist with another project on the same machine. The container side never
+# changes; only what localhost sees. The published database ports are also what a bare
+# `npm run dev` / `uvicorn` on the host connects to (DATABASE_URL / REDIS_URL in the root .env).
+
+services:
+  postgres:
+    ports:
+      - "${POSTGRES_PORT:-5433}:5432"
+
+  redis:
+    ports:
+      - "${REDIS_PORT:-6380}:6379"
+
+  engine:
+    # The dev image carries pytest, ruff and mypy, so the tests run after any build instead of
+    # being installed by hand and lost on the next one (#233).
+    build:
+      target: dev
+    # Reload on change. Source and tests are mounted; the installed package inside the image is
+    # untouched, so a dependency change still needs a rebuild. Bind mounts from Windows and
+    # macOS do not raise inotify events, so watchfiles is told to poll.
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8001", "--reload"]
+    volumes:
+      - ./engine/app:/app/app
+      - ./engine/alembic:/app/alembic
+      # The root test package and the pytest settings, so editing a test needs no rebuild.
+      - ./engine/tests:/app/tests
+      - ./engine/conftest.py:/app/conftest.py
+      - ./engine/pyproject.toml:/app/pyproject.toml
+    environment:
+      LOG_LEVEL: DEBUG
+      WATCHFILES_FORCE_POLLING: "true"
+    ports:
+      - "${ENGINE_PORT:-8001}:8001"
+
+  server:
+    build:
+      target: dev
+    volumes:
+      - ./server:/app
+      # Keep the container's node_modules; a Windows/macOS host tree would be the wrong platform.
+      - /app/node_modules
+    environment:
+      CHOKIDAR_USEPOLLING: "true"
+    ports:
+      - "${SERVER_PORT:-5002}:5002"
+
+  client:
+    build:
+      target: dev
+    volumes:
+      - ./client:/app
+      - /app/node_modules
+    environment:
+      # The Vite proxy must reach the server *container*, not the host's localhost.
+      VITE_APP_DEV_API_URL: http://server:5002/api
+      # Bind-mounted files on Windows and macOS do not raise inotify events; poll instead so HMR
+      # actually fires.
+      CHOKIDAR_USEPOLLING: "true"
+    ports:
+      - "${CLIENT_PORT:-5173}:5173"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:5173/ >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s

@@ -1,0 +1,53 @@
+/* Question list + Start button that opens the Quick Check (character and theme exam tabs). */
+.preview {
+  display: flex;
+  flex-direction: column;
+}
+
+.previewList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.9rem 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.previewItem {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #ebe5f4;
+  border-radius: 0.85rem;
+}
+
+.previewNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #fff;
+  background: #6d3fd0;
+}
+
+.previewText {
+  flex: 1 1 auto;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: #2a2140;
+}
+
+.previewChev {
+  flex: 0 0 auto;
+  color: #5b2d9e;
+}
+
+.start {
+  width: 100%;
+}

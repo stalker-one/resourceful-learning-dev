@@ -1,0 +1,271 @@
+/* ---------- frame ---------- */
+.shell { min-height: 100dvh; display: flex; flex-direction: column; background: var(--color-milk); color: var(--color-ink); }
+.main { flex: 1 1 auto; min-width: 0; outline: none; }
+
+.skipLink {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: var(--z-max);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  font-weight: 600;
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.skipLink:focus-visible { transform: none; outline: 2px solid var(--color-focus); outline-offset: 2px; }
+
+/* ---------- header ---------- */
+.header {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: 0 1px 0 var(--color-glass);
+}
+/* Fixed, not sticky: the legacy .app wrapper sets overflow-x: hidden, which silently breaks sticky descendants. */
+.fixedHeader { position: fixed; inset: 0 0 auto 0; z-index: var(--z-nav); }
+.columnHeader { position: fixed; top: 0; right: 0; left: 0; z-index: var(--z-nav); }
+.bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-nav);
+  /* The same measure the pages use, so the brand and the account menu line up with the content
+     under them rather than sitting inside a narrower bar. */
+  max-width: var(--size-page-max);
+  margin-inline: auto;
+  padding-inline: var(--space-3);
+}
+.widgets { display: flex; align-items: center; gap: var(--space-1); margin-left: auto; min-width: 0; }
+@media (min-width: 640px) {
+  .bar { gap: var(--space-3); padding-inline: var(--space-page); }
+  .widgets { gap: var(--space-2); }
+}
+.title { font-weight: 700; font-size: var(--text-body); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+@media (max-width: 767px) {
+  .title { white-space: normal; overflow: visible; text-overflow: clip; }
+}
+.focusedTitle { flex: 1 1 auto; text-align: center; }
+
+.brand { display: inline-flex; align-items: center; gap: var(--space-2); min-width: 0; border-radius: var(--radius-md); }
+.brand:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.brandLogo { width: 2.5rem; height: 2.5rem; object-fit: contain; flex: none; }
+@media (min-width: 640px) { .brandLogo { width: 2.75rem; height: 2.75rem; } }
+.brandText { display: flex; flex-direction: column; line-height: 1.15; min-width: 0; }
+.brandName { font-weight: 700; font-size: var(--text-body-sm); white-space: nowrap; }
+.brandCaption { font-size: var(--text-caption); color: var(--color-ink-muted); }
+
+.menuButton { display: inline-flex; }
+.topNav { display: none; min-width: 0; overflow: hidden; }
+@media (min-width: 1024px) {
+  .menuButton { display: none; }
+  .topNav { display: block; }
+}
+
+/* ---------- nav list ---------- */
+.navList { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--space-1); }
+.horizontal { flex-direction: row; align-items: center; }
+.vertical { flex-direction: column; }
+.navLink {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: var(--text-body-sm);
+  color: inherit;
+  opacity: 0.85;
+  transition: background var(--duration-fast) var(--ease-standard), opacity var(--duration-fast) var(--ease-standard);
+}
+.navLink:hover { opacity: 1; background: var(--color-violet-wash); }
+.navLink:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; opacity: 1; }
+.navLinkActive { opacity: 1; background: var(--color-violet-wash); color: var(--color-primary-strong); }
+.navLinkSoon { opacity: 0.7; }
+.navIcon { display: inline-flex; font-size: 1.15em; }
+.navLabel { white-space: nowrap; }
+.navBadge { margin-left: auto; }
+.vertical .navLink { padding: 0.625rem 0.75rem; font-size: var(--text-body); }
+/* Tool links live in the drawer and the Tools & Games hub; the top bar stays short. */
+.horizontal .navSecondary { display: none; }
+
+/* ---------- drawer ---------- */
+.drawer :global(nav) { margin-top: var(--space-2); }
+.drawerExtra { margin-bottom: var(--space-3); }
+.drawerFooter { margin-top: var(--space-4); padding-top: var(--space-4); border-top: 1px solid var(--color-border); }
+
+/* ---------- sidebar variant ---------- */
+.sidebarShell { --rail-width: 17rem; }
+.sidebarShellCollapsed { --rail-width: 4.25rem; }
+.rail {
+  display: none;
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: var(--rail-width);
+  overflow-y: auto;
+  overflow-x: hidden;
+  flex-direction: column;
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+  z-index: var(--z-nav);
+  transition: width var(--duration-fast) var(--ease-standard);
+}
+.railBrand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-glass-dark);
+}
+.railBrand .brandCaption { color: var(--color-on-ink); opacity: 0.7; }
+.railToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  border: 1px solid var(--color-glass-dark);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-on-ink);
+  cursor: pointer;
+}
+.railToggle:hover { background: var(--color-glass-dark); }
+.railToggle:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+.railNav { flex: 1 1 auto; padding: var(--space-3); }
+.railNav .navLink { opacity: 0.8; }
+.railNav .navLink:hover { background: var(--color-glass-dark); }
+.railNav .navLinkActive { opacity: 1; background: var(--color-primary); color: var(--color-on-primary); }
+.railFooter { padding: var(--space-3); border-top: 1px solid var(--color-glass-dark); }
+.railCollapsed .railBrand {
+  flex-direction: column;
+  align-items: center;
+  padding: var(--space-3) var(--space-2);
+}
+.railCollapsed .brandText { display: none; }
+.railCollapsed .railNav { padding: var(--space-2); }
+.railCollapsed .navSubList { display: none; }
+.railCollapsed .navLink {
+  position: relative;
+  justify-content: center;
+  padding: 0.65rem;
+}
+.railCollapsed .railFooter { display: none; }
+.navCompact .navLabel,
+.navCompact .navBadge {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.railExpandChip {
+  display: none;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  font-size: var(--text-body-sm);
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.railExpandChip:hover { border-color: var(--color-primary); color: var(--color-primary-strong); }
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+.column { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; min-height: 100dvh; padding-top: calc(var(--size-nav) + 1px); }
+.mobileBrand { display: inline-flex; }
+@media (min-width: 1024px) {
+  .rail { display: flex; }
+  /* Pad the shell rather than offsetting the column: a 100%-wide column plus a margin overflows by the rail width. */
+  .sidebarShell { padding-left: var(--rail-width); transition: padding-left var(--duration-fast) var(--ease-standard); }
+  .columnHeader { left: var(--rail-width); transition: left var(--duration-fast) var(--ease-standard); }
+  .mobileBrand { display: none; }
+  .sidebarShell .bar { padding-inline: var(--space-5); }
+  .sidebarShellCollapsed .railExpandChip { display: inline-flex; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rail, .sidebarShell, .columnHeader { transition: none; }
+}
+
+/* ---------- motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .skipLink, .navLink { transition: none; }
+}
+
+/* --- a nav entry that opens a list under it (#226) ------------------------------------------ */
+
+.navMenu {
+  position: relative;
+}
+
+.navMenuTrigger {
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+}
+
+.navChevron {
+  margin-left: 0.15rem;
+  transition: transform 120ms ease;
+}
+
+.navChevronOpen {
+  transform: rotate(180deg);
+}
+
+.navMenuList {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  z-index: 40;
+  min-width: 14rem;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.navMenuList .navLink {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+/* In the drawer the group is a heading with its destinations listed under it. */
+.navSubList {
+  list-style: none;
+  margin: 0.15rem 0 0.35rem 0.85rem;
+  padding: 0 0 0 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  border-left: 2px solid var(--color-border);
+}
+

@@ -1,0 +1,110 @@
+/*
+ * Google's slide viewer draws a 36px bar along the bottom of the frame:
+ *   ‹ (x 10–38)  page picker (44–88)  › (94–122)  ⋮ menu (126–154)  …  "Google Slides" link (right)
+ * Positions are fixed CSS pixels, identical on /preview and /embed at every width we measured
+ * (300–1100px, phone and desktop). The ⋮ menu offers download and "open in new window", and the
+ * logo opens the source deck, so both stay covered; the arrows and page picker stay usable,
+ * because on a phone they are the only way to change slide (#917). Below 64rem our own Previous /
+ * Next bar takes over and the bar is clipped off below the box (#936).
+ */
+.layout {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.root {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  width: 100%;
+  background: #fff;
+}
+
+.frame {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.chromeMask {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 124px;
+  z-index: 1;
+  height: 36px;
+  background: #f8fafd;
+}
+
+/* Previous / Next for touch screens (#936); desktop keeps Google's own arrows. */
+.controls {
+  display: none;
+}
+
+@media (max-width: 63.99rem) {
+  /* Google's bar sits below the clipped box, so the slide gets the full height and nothing in
+     the bar can be tapped; the mask is not needed. */
+  .frame {
+    height: calc(100% + 36px);
+  }
+
+  .chromeMask {
+    display: none;
+  }
+
+  .controls {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.75rem;
+    border-top: 1px solid #e2e8f0;
+    background: #fff;
+  }
+}
+
+.navButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 0.85rem;
+  font-size: 1.25rem;
+  color: #334155;
+  background: #f1f5f9;
+  cursor: pointer;
+}
+
+.navButton:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.navButton:focus-visible {
+  outline: 2px solid #6d28d9;
+  outline-offset: 2px;
+}
+
+.navNext {
+  border-color: transparent;
+  color: #fff;
+  background: #7c3aed;
+  box-shadow: 0 6px 14px rgb(124 58 237 / 30%);
+}
+
+.counter {
+  margin: 0;
+  padding: 0.4rem 1rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+  background: #f1f5f9;
+}

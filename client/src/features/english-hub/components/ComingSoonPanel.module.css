@@ -1,0 +1,65 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin: 0.5rem 0 2rem;
+  padding: 2rem 1.75rem;
+  border: 1px dashed color-mix(in srgb, var(--color-violet) 35%, var(--color-border));
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--color-violet) 6%, var(--color-surface));
+}
+
+.banner {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.5rem;
+  border-radius: 1rem;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-violet);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.lead {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: var(--color-ink-muted);
+}
+
+.cta {
+  display: inline-flex;
+  margin-top: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 999px;
+  background: #5b2d9e;
+  color: #fff;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.cta:hover {
+  background: #4a2482;
+}
+
+/* NotPublishedPanel (#928): the page exists, its content is not published yet. */
+.icon {
+  font-size: 2rem;
+  color: var(--color-violet);
+}

@@ -1,0 +1,493 @@
+/* Schemes of Learning (slide 22): layouts, My SOLs, the three-step wizard and the weeks table. */
+
+.muted {
+  margin: 0;
+  color: var(--ls-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.message {
+  margin: 0 0 1rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-green-soft);
+  color: var(--ls-green);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+/* Layout cards */
+
+.layouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.layout {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius);
+  background: var(--ls-card);
+}
+
+.layout p {
+  margin: 0;
+  color: var(--ls-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.layout > a {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.layoutIcon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-purple-soft);
+  color: var(--ls-purple);
+  font-size: 1.125rem;
+}
+
+.points {
+  margin: 0;
+  padding-left: 1.125rem;
+  color: var(--ls-text);
+  font-size: 0.8125rem;
+  line-height: 1.6;
+}
+
+/* My SOLs */
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto;
+  gap: 0.875rem;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--ls-line);
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.rowText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.rowTitle {
+  color: var(--ls-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.rowTitle:hover,
+.rowTitle:focus-visible {
+  color: var(--ls-purple);
+  text-decoration: underline;
+}
+
+.rowMeta {
+  color: var(--ls-muted);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 47.99rem) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .row > :nth-child(n + 3) {
+    grid-column: 2;
+  }
+}
+
+.how {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.how li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: var(--ls-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.how strong {
+  color: var(--ls-ink);
+}
+
+/* Wizard */
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  padding: 0.375rem 0.75rem 0.375rem 0.375rem;
+  border-radius: 999px;
+  background: var(--ls-card);
+  color: var(--ls-muted);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.stepNumber {
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 999px;
+  background: var(--ls-line);
+  font-size: 0.75rem;
+}
+
+.stepNow {
+  color: var(--ls-purple);
+}
+
+.stepNow .stepNumber {
+  background: var(--ls-purple);
+  color: #fff;
+}
+
+.stepDone .stepNumber {
+  background: var(--ls-green-soft);
+  color: var(--ls-green);
+}
+
+.choose {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.choice {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  padding: 0.875rem 1rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius);
+  cursor: pointer;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--ls-purple);
+  background: var(--ls-purple-wash);
+}
+
+.choice input {
+  margin-top: 0.25rem;
+  accent-color: var(--ls-purple);
+}
+
+.choice span {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.choice small {
+  color: var(--ls-muted);
+  font-size: 0.8125rem;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.units {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.unitAdd {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.unitAdd select {
+  flex: 1 1 14rem;
+}
+
+.unitList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.unit {
+  padding: 0.625rem 0.75rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius-sm);
+}
+
+.unitHead {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 1rem;
+  margin-top: 0.375rem;
+}
+
+.topic {
+  display: inline-flex;
+  gap: 0.375rem;
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.topic input {
+  accent-color: var(--ls-purple);
+}
+
+.switch {
+  margin: 0.5rem 0 0;
+}
+
+.linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ls-purple);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.numbers {
+  margin-top: 1rem;
+}
+
+.summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 0 0 1rem;
+}
+
+.summary dt {
+  color: var(--ls-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.summary dd {
+  margin: 0.125rem 0 0;
+  color: var(--ls-ink);
+  font-weight: 600;
+}
+
+/* Scheme page: the weeks table */
+
+.overview {
+  margin: 0 0 1rem;
+  color: var(--ls-text);
+  line-height: 1.6;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+}
+
+.table th,
+.table td {
+  padding: 0.75rem 0.625rem;
+  border-top: 1px solid var(--ls-line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.table thead th {
+  border-top: 0;
+  color: var(--ls-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.weekCell {
+  white-space: nowrap;
+}
+
+.weekCell small {
+  display: block;
+  color: var(--ls-muted);
+  font-weight: 400;
+}
+
+.unitName {
+  display: block;
+  color: var(--ls-muted);
+  font-size: 0.8125rem;
+}
+
+.lessons {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lesson {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.support {
+  margin-top: 0.375rem;
+  color: var(--ls-muted);
+  font-size: 0.8125rem;
+}
+
+.standards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.375rem;
+}
+
+.standard {
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: var(--ls-blue-soft);
+  color: var(--ls-blue);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.standardAi {
+  background: var(--ls-amber-soft);
+  color: var(--ls-amber);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+  align-items: flex-start;
+}
+
+.editGrid {
+  display: grid;
+  gap: 0.75rem;
+}
+
+/* --- the teacher's own headings (#1320) ------------------------------------------------------- */
+
+.headings {
+  display: grid;
+  gap: 0.625rem;
+  margin-top: 0.5rem;
+  container-type: inline-size;
+}
+
+.headingList {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.headingRow {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 2fr) 6.5rem auto;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.words {
+  width: 6.5rem;
+}
+
+@container (max-width: 640px) {
+  .headingRow {
+    grid-template-columns: minmax(0, 1fr) 6.5rem auto;
+  }
+
+  .headingRow > :first-child {
+    grid-column: 1 / -1;
+  }
+}
+
+.ownCell {
+  white-space: pre-line;
+}

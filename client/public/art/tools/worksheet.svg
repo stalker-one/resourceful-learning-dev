@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160" width="220" height="160"
+     role="img" aria-label="A worksheet with a chart on it" fill="none">
+  <title>A worksheet with a chart on it</title>
+
+  <!-- Two sheets, the back one peeking out. -->
+  <rect x="26" y="20" width="118" height="128" rx="10" fill="#dbeafe"/>
+  <rect x="14" y="10" width="118" height="128" rx="10" fill="#ffffff" stroke="#c7d9f0" stroke-width="2"/>
+
+  <!-- Ruled lines. -->
+  <g stroke="#dbeafe" stroke-width="5" stroke-linecap="round">
+    <path d="M30 34h56"/>
+    <path d="M30 48h86"/>
+    <path d="M30 62h70"/>
+  </g>
+
+  <!-- A little chart, the way the design doodles one on the banner. -->
+  <rect x="28" y="76" width="90" height="48" rx="6" fill="#f4f8fd" stroke="#dbeafe" stroke-width="2"/>
+  <path d="M36 112l18-20 14 12 16-24 14 16" stroke="#2f6bb3" stroke-width="4"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="98" cy="96" r="5" fill="#f8d654" stroke="#ffffff" stroke-width="2"/>
+
+  <!-- A tick, because a worksheet is something that gets marked. -->
+  <circle cx="162" cy="112" r="26" fill="#16a34a"/>
+  <path d="M150 112l8 9 17-19" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Sparks. -->
+  <g fill="#f8d654">
+    <path d="M176 36l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+  </g>
+  <circle cx="150" cy="60" r="4" fill="#6d5efc" opacity="0.6"/>
+</svg>

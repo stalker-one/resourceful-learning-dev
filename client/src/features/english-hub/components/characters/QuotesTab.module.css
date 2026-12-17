@@ -1,0 +1,189 @@
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.glyph {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 2.3rem;
+  font-weight: 700;
+  line-height: 0.6;
+  color: #5b2d9e;
+  transform: translateY(0.3rem);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #ebe5f4;
+  border-radius: 1.1rem;
+  background: #fff;
+  box-shadow: 0 6px 16px rgb(48 20 84 / 6%);
+}
+
+.art {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  font-size: 1.1rem;
+}
+
+.number {
+  position: absolute;
+  top: 0.55rem;
+  left: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #3b1f73;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(20 12 38 / 25%);
+}
+
+.quote {
+  position: relative;
+  margin: -1.25rem 0.6rem 0;
+  padding: 0.7rem 0.75rem;
+  border-radius: 0.8rem;
+  font-size: 0.88rem;
+  line-height: 1.35;
+  text-align: center;
+  background: #efe8fb;
+  box-shadow: 0 6px 14px rgb(48 20 84 / 10%);
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.75rem 0.75rem 0;
+}
+
+.fact {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.3rem;
+  font-size: 0.72rem;
+  line-height: 1.4;
+}
+
+.fact dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: 0 0 auto;
+  font-weight: 700;
+  color: #2e1a5c;
+}
+
+.fact dt svg {
+  font-size: 0.95rem;
+  color: #5b2d9e;
+}
+
+.fact dd {
+  margin: 0;
+  color: #3d3456;
+}
+
+.where {
+  font-weight: 700;
+  color: #2e1a5c;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.7rem 0.75rem 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag {
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #5b2d9e;
+  background: #f4effc;
+}
+
+.explore {
+  margin: auto 0.75rem 0.85rem;
+}
+
+.tags + .explore {
+  margin-top: 0.85rem;
+}
+
+.practise {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.practiseIcon {
+  flex: 0 0 auto;
+  font-size: 1.8rem;
+  color: #dc2626;
+}
+
+.practiseText {
+  flex: 1 1 14rem;
+  margin: 0;
+  font-size: 0.88rem;
+  color: #3d3456;
+}
+
+.practiseText strong {
+  color: #2e1a5c;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@container characters (width < 64rem) {
+  .cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@container characters (width < 44rem) {
+  .cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container characters (width <= 30rem) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .art {
+    aspect-ratio: 16 / 7;
+  }
+}

@@ -1,0 +1,117 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  min-height: clamp(18rem, 32vw, 24rem);
+  background: #1a1028;
+}
+
+.image,
+.fallback {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
+
+.fallback {
+  background:
+    radial-gradient(circle at 75% 40%, rgba(232, 120, 60, 0.45), transparent 45%),
+    linear-gradient(120deg, #2a1548 0%, #4a1a3a 55%, #1a1028 100%);
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(12, 6, 24, 0.78) 0%, rgba(12, 6, 24, 0.35) 55%, transparent 100%);
+}
+
+.inner,
+.innerPlain {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(12rem, 0.8fr);
+  gap: 1.25rem 1.75rem;
+  align-items: center;
+  min-height: clamp(18rem, 32vw, 24rem);
+  padding: 2rem 2rem;
+  color: #fff;
+}
+
+.innerPlain {
+  grid-template-columns: 1fr;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+  max-width: 36rem;
+}
+
+.quote {
+  margin: 0;
+  justify-self: end;
+  max-width: 18rem;
+  text-align: right;
+}
+
+.quote p {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.quote footer {
+  margin: 0.45rem 0 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  opacity: 0.82;
+}
+
+.eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.85;
+}
+
+.title {
+  margin: 0;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(1.7rem, 1.2rem + 1.5vw, 2.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.subtitle {
+  margin: 0;
+  max-width: 32rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.5;
+  opacity: 0.92;
+}
+
+@media (max-width: 40rem) {
+  .inner,
+  .innerPlain {
+    grid-template-columns: 1fr;
+    padding: 1.4rem 1.25rem;
+    min-height: 16rem;
+  }
+
+  .quote {
+    justify-self: start;
+    text-align: left;
+  }
+}

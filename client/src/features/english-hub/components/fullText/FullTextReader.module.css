@@ -1,0 +1,79 @@
+/*
+ * Layout follows the space the reader actually has (the article sidebar can collapse), so it is a
+ * named size container and the parts below use `@container fulltext`:
+ *   ≥ 54rem  Contents | text | notes        (desktop reference; side columns widen at 64rem)
+ *   > 40rem  Contents | text, notes in a bottom sheet
+ *   ≤ 40rem  text only; Contents in a drawer, notes in a sheet (mobile reference)
+ * The side columns are sticky; that takes effect once the shell stops using overflow-x: hidden (#929).
+ */
+.root {
+  container: fulltext / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+  scroll-margin-top: calc(var(--site-nav-height) + 1rem);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+}
+
+.contentsCol,
+.panelCol {
+  display: none;
+}
+
+.readerCol {
+  min-width: 0;
+}
+
+.panelCol {
+  padding: 1.1rem 1.1rem 1.25rem;
+  border: 1px solid #ebe5f4;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 8px 22px rgb(48 20 84 / 6%);
+}
+
+@container fulltext (width > 40rem) {
+  .columns {
+    grid-template-columns: 13.75rem minmax(0, 1fr);
+  }
+
+  .contentsCol {
+    display: block;
+    position: sticky;
+    top: calc(var(--site-nav-height) + 1rem);
+    max-height: calc(100vh - var(--site-nav-height) - 2rem);
+    overflow-y: auto;
+  }
+}
+
+@container fulltext (width >= 54rem) {
+  .columns {
+    grid-template-columns: 12.75rem minmax(0, 1fr) 16.5rem;
+  }
+
+  .panelCol {
+    display: block;
+    position: sticky;
+    top: calc(var(--site-nav-height) + 1rem);
+  }
+}
+
+.status {
+  margin: 2rem auto;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}
+
+@container fulltext (width >= 64rem) {
+  .columns {
+    grid-template-columns: 13.75rem minmax(0, 1fr) 18.5rem;
+  }
+}

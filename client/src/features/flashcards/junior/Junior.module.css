@@ -1,0 +1,191 @@
+/*
+ * The youngest learners' extras on the flashcard study screen (#968): the star count, the star
+ * that pops for a known card, the sound toggle and the end-of-deck celebration. KS1/KS2 only.
+ * Motion is decoration here, so `prefers-reduced-motion` turns all of it off.
+ */
+
+.starCount {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fff7d6, #ffe58a);
+  box-shadow: 0 2px 8px rgb(245 158 11 / 25%);
+  color: #92400e;
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.starIcon {
+  font-size: 1.2rem;
+}
+
+.bump {
+  animation: bump 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.soundToggle {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-surface);
+  box-shadow: 0 2px 8px rgb(15 23 42 / 12%);
+  color: var(--color-primary);
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.soundToggle:hover {
+  transform: scale(1.06);
+}
+
+/* The star that flies up from the card when the learner knew it. */
+.starPop {
+  position: absolute;
+  top: 40%;
+  left: 50%;
+  z-index: 5;
+  font-size: 3.5rem;
+  pointer-events: none;
+  animation: pop 900ms ease-out forwards;
+}
+
+.celebration {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  overflow: hidden;
+  padding-top: 0.5rem;
+}
+
+.confetti {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.piece {
+  position: absolute;
+  top: -12px;
+  width: 10px;
+  height: 14px;
+  border-radius: 3px;
+  opacity: 0;
+  animation: fall 2.6s ease-in 1 forwards;
+}
+
+.piece:nth-child(6n + 1) { background: #f43f5e; }
+.piece:nth-child(6n + 2) { background: #f59e0b; }
+.piece:nth-child(6n + 3) { background: #22c55e; }
+.piece:nth-child(6n + 4) { background: #3b82f6; }
+.piece:nth-child(6n + 5) { background: #a855f7; }
+.piece:nth-child(6n + 6) { background: #14b8a6; }
+
+.piece:nth-child(1) { left: 4%; animation-delay: 0s; }
+.piece:nth-child(2) { left: 9%; animation-delay: 0.25s; }
+.piece:nth-child(3) { left: 13%; animation-delay: 0.1s; }
+.piece:nth-child(4) { left: 18%; animation-delay: 0.4s; }
+.piece:nth-child(5) { left: 22%; animation-delay: 0.05s; }
+.piece:nth-child(6) { left: 27%; animation-delay: 0.3s; }
+.piece:nth-child(7) { left: 31%; animation-delay: 0.15s; }
+.piece:nth-child(8) { left: 36%; animation-delay: 0.45s; }
+.piece:nth-child(9) { left: 40%; animation-delay: 0.2s; }
+.piece:nth-child(10) { left: 45%; animation-delay: 0.35s; }
+.piece:nth-child(11) { left: 49%; animation-delay: 0s; }
+.piece:nth-child(12) { left: 53%; animation-delay: 0.5s; }
+.piece:nth-child(13) { left: 57%; animation-delay: 0.1s; }
+.piece:nth-child(14) { left: 61%; animation-delay: 0.3s; }
+.piece:nth-child(15) { left: 65%; animation-delay: 0.05s; }
+.piece:nth-child(16) { left: 69%; animation-delay: 0.4s; }
+.piece:nth-child(17) { left: 73%; animation-delay: 0.2s; }
+.piece:nth-child(18) { left: 77%; animation-delay: 0.55s; }
+.piece:nth-child(19) { left: 81%; animation-delay: 0.15s; }
+.piece:nth-child(20) { left: 85%; animation-delay: 0.35s; }
+.piece:nth-child(21) { left: 88%; animation-delay: 0.05s; }
+.piece:nth-child(22) { left: 92%; animation-delay: 0.45s; }
+.piece:nth-child(23) { left: 95%; animation-delay: 0.25s; }
+.piece:nth-child(24) { left: 98%; animation-delay: 0.1s; }
+
+.piece:nth-child(odd) { animation-duration: 2.2s; }
+.piece:nth-child(3n) { width: 8px; height: 8px; border-radius: 50%; }
+
+.mascot {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.mascotFace {
+  font-size: 4rem;
+  line-height: 1;
+  animation: cheer 1.2s ease-in-out infinite;
+}
+
+.bubble {
+  position: relative;
+  padding: 0.6rem 1rem;
+  border-radius: 18px;
+  background: var(--color-surface);
+  box-shadow: 0 4px 14px rgb(15 23 42 / 12%);
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.earned {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.earnedStars {
+  font-size: 1.8rem;
+  letter-spacing: 0.1em;
+}
+
+@keyframes bump {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+@keyframes pop {
+  0% { opacity: 0; transform: translate(-50%, 0) scale(0.4) rotate(-20deg); }
+  25% { opacity: 1; transform: translate(-50%, -30px) scale(1.2) rotate(8deg); }
+  100% { opacity: 0; transform: translate(-50%, -160px) scale(0.8) rotate(25deg); }
+}
+
+@keyframes fall {
+  0% { opacity: 1; transform: translateY(0) rotate(0deg); }
+  100% { opacity: 0; transform: translateY(420px) rotate(540deg); }
+}
+
+@keyframes cheer {
+  0%, 100% { transform: rotate(-8deg) translateY(0); }
+  50% { transform: rotate(8deg) translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bump,
+  .starPop,
+  .mascotFace,
+  .piece {
+    animation: none;
+  }
+
+  .starPop,
+  .confetti {
+    display: none;
+  }
+}

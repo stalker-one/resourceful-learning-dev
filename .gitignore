@@ -1,0 +1,46 @@
+# Environment files — never committed anywhere in the tree
+.env
+.env.*
+!.env.example
+!*.env.example
+
+# Dependencies / builds
+node_modules/
+dist/
+dist-ssr/
+build/
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+coverage/
+htmlcov/
+.coverage
+
+# Runtime data
+server/uploads/*
+!server/uploads/.gitkeep
+engine/media/
+*.log
+logs/
+
+# Editors / OS
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+
+# Local tooling
+.claude/worktrees/
+playwright-report/
+test-results/
+.lighthouseci/
+
+# Python build artefacts
+*.egg-info/
+build/
+dist/

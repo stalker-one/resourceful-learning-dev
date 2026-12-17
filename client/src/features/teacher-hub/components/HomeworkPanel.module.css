@@ -1,0 +1,370 @@
+/* Class Homework tab (#935). Sizes from its own width: a table when wide, cards when narrow. */
+.panel {
+  container: homework / inline-size;
+  display: grid;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.headIcon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 1rem;
+  font-size: 1.5rem;
+  color: #6d28d9;
+  background: #f1ebff;
+}
+
+.headCopy {
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #1e1b3a;
+}
+
+.lead {
+  margin: 0.15rem 0 0;
+  font-size: 0.88rem;
+  color: #64748b;
+}
+
+.assign {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.7rem 1.2rem;
+  border: 0;
+  border-radius: 0.85rem;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, #7c3aed, #6d28d9);
+  box-shadow: 0 8px 18px rgb(109 40 217 / 25%);
+  cursor: pointer;
+}
+
+.assign svg {
+  font-size: 1.15rem;
+}
+
+.assign:hover {
+  background: #5b21b6;
+}
+
+.assign:focus-visible,
+.filter:focus-visible {
+  outline: 2px solid #7c3aed;
+  outline-offset: 2px;
+}
+
+.filters {
+  display: flex;
+  gap: 0.3rem;
+  overflow-x: auto;
+  width: fit-content;
+  max-width: 100%;
+  padding: 0.3rem;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 4px 14px rgb(30 27 58 / 6%);
+  scrollbar-width: none;
+}
+
+.filters::-webkit-scrollbar {
+  display: none;
+}
+
+.filter {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 0.75rem;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #475569;
+  background: transparent;
+  cursor: pointer;
+}
+
+.filter:hover {
+  background: #f6f1ff;
+}
+
+.filterOn,
+.filterOn:hover {
+  color: #fff;
+  background: #7c3aed;
+}
+
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: #f59e0b;
+}
+
+.table {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.headRow,
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.headRow {
+  padding: 0.6rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.row {
+  padding: 0.85rem 1rem;
+  border: 1px solid #efedf5;
+  border-radius: 1rem;
+  background: #fff;
+  box-shadow: 0 4px 12px rgb(30 27 58 / 4%);
+}
+
+.empty {
+  margin: 0;
+  padding: 1.5rem 1rem;
+  border: 1px dashed #e4e1ee;
+  border-radius: 1rem;
+  font-size: 0.88rem;
+  text-align: center;
+  color: #64748b;
+}
+
+.task {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.taskIcon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.85rem;
+  font-size: 1.35rem;
+  color: #2563eb;
+  background: #e8f0fe;
+}
+
+.taskIcon[data-type='past-paper'] {
+  color: #7c3aed;
+  background: #f1ebff;
+}
+
+.taskIcon[data-type='skills-quest'] {
+  color: #d97706;
+  background: #fff4e0;
+}
+
+.taskCopy {
+  min-width: 0;
+}
+
+.taskTitle {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #1e1b3a;
+}
+
+/* A task set through Assign Homework opens its students and results (#1192). */
+.taskOpen,
+.assignedOpen {
+  padding: 0;
+  border: 0;
+  background: none;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.taskOpen:hover,
+.assignedOpen:hover {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+.assignedOpen {
+  font-size: inherit;
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tag,
+.tagSubject {
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.tag {
+  color: #312e81;
+  background: #eef0ff;
+}
+
+.tagSubject {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+.cellIcon {
+  flex: 0 0 auto;
+  font-size: 1.2rem;
+  color: #64748b;
+}
+
+.due {
+  display: grid;
+  line-height: 1.3;
+}
+
+.due strong {
+  font-weight: 600;
+  color: #1e1b3a;
+}
+
+.due span {
+  font-size: 0.78rem;
+  color: #64748b;
+}
+
+.urgent .cellIcon,
+.urgent .due strong,
+.urgent .due span {
+  color: #ea580c;
+}
+
+.progress {
+  display: grid;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.bar {
+  overflow: hidden;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: #e8e6ef;
+}
+
+.fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: #38bdf8;
+}
+
+.fill[data-tone='high'] {
+  background: #22c55e;
+}
+
+.fill[data-pct='10'] { width: 10%; }
+.fill[data-pct='20'] { width: 20%; }
+.fill[data-pct='30'] { width: 30%; }
+.fill[data-pct='40'] { width: 40%; }
+.fill[data-pct='50'] { width: 50%; }
+.fill[data-pct='60'] { width: 60%; }
+.fill[data-pct='70'] { width: 70%; }
+.fill[data-pct='80'] { width: 80%; }
+.fill[data-pct='90'] { width: 90%; }
+.fill[data-pct='100'] { width: 100%; }
+
+.progressText {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #334155;
+}
+
+.progressText span {
+  font-weight: 500;
+  color: #64748b;
+}
+
+.untracked {
+  font-size: 0.78rem;
+  color: #94a3b8;
+}
+
+@container homework (width < 44rem) {
+  .headRow {
+    display: none;
+  }
+
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+  }
+
+  .task,
+  .progress {
+    grid-column: 1 / -1;
+  }
+}
+
+@container homework (width < 26rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .assign {
+    width: 100%;
+    justify-content: center;
+  }
+}

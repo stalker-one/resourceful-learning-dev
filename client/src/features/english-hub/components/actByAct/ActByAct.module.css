@@ -1,0 +1,19 @@
+/*
+ * Act by Act sizes itself from its own width (the article sidebar can collapse), so the sections
+ * below use `@container actbyact`: two-column blocks from 48–52rem, single column under that,
+ * phone tweaks at 40rem.
+ */
+.root {
+  container: actbyact / inline-size;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.status {
+  margin: 2rem auto;
+  text-align: center;
+  font-size: 0.95rem;
+  color: var(--color-ink-muted);
+}

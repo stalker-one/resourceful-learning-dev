@@ -1,0 +1,167 @@
+{
+  "id": "sample-ks1",
+  "title": "Adding Within 20",
+  "subtitle": "Let's add numbers and find the total!",
+  "objectives": [
+    "Add two numbers up to 20"
+  ],
+  "workedExample": {
+    "problem": "5 + 3 =",
+    "steps": [
+      "First we have 5.",
+      "Then we add 3 more."
+    ],
+    "answer": "8"
+  },
+  "sections": [
+    {
+      "id": "A",
+      "title": "Let's practise",
+      "instruction": "Write the answer in the box.",
+      "marksEach": "",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "short",
+          "stem": "4 + 5 =",
+          "latex": false,
+          "answer": "9",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "4+5"
+        },
+        {
+          "id": "q2",
+          "type": "short",
+          "stem": "6 + 2 =",
+          "latex": false,
+          "answer": "8",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "6+2"
+        },
+        {
+          "id": "q3",
+          "type": "short",
+          "stem": "7 + 3 =",
+          "latex": false,
+          "answer": "10",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "7+3"
+        },
+        {
+          "id": "q4",
+          "type": "short",
+          "stem": "8 + 4 =",
+          "latex": false,
+          "answer": "12",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "8+4"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Picture problems",
+      "instruction": "Count the pictures and write the total.",
+      "marksEach": "",
+      "questions": [
+        {
+          "id": "q5",
+          "type": "short",
+          "stem": "How many counters are there altogether?",
+          "latex": false,
+          "answer": "7",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "figure": {
+            "kind": "counters",
+            "params": {
+              "count": 7
+            }
+          },
+          "expression": "4+3"
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "stem": "How many squares are filled in?",
+          "latex": false,
+          "answer": "8",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "figure": {
+            "kind": "ten_frame",
+            "params": {
+              "filled": 8
+            }
+          },
+          "expression": "5+3"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Challenge",
+      "instruction": "Try this harder question.",
+      "marksEach": "",
+      "questions": [
+        {
+          "id": "q7",
+          "type": "short",
+          "stem": "Sam has 8 stickers. He is given 9 more. How many does he have now?",
+          "latex": false,
+          "answer": "17",
+          "marks": 2,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "8+9"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "challengeYourself": "Can you find two numbers that add up to 20?",
+    "tip": "Count on from the bigger number - it is quicker than starting at the small one."
+  },
+  "meta": {
+    "topic": "Adding within 20",
+    "skill": null,
+    "timeMinutes": 20,
+    "totalMarks": 8,
+    "questionCount": 7,
+    "keyStage": "KS1",
+    "yearGroup": "Year 2",
+    "subject": "Maths",
+    "examBoard": "",
+    "tier": ""
+  },
+  "provenance": {
+    "promptVersion": "sample",
+    "model": "sample",
+    "cacheKey": "sample",
+    "cached": false,
+    "validation": {
+      "rounds": 0,
+      "checks": [
+        "sample"
+      ],
+      "advisory": []
+    }
+  }
+}

@@ -1,0 +1,346 @@
+/*
+ * The picture a question or a card is about (#911, #129).
+ *
+ * In `core` because the Skill Quest quiz and Smart Flashcards draw the same shapes from the same
+ * contract, and a feature cannot import another feature's stylesheet.
+ *
+ * Two jobs, and they are different. `.visual` is the helper diagram under a question — counters
+ * for "3 + 4", a bar for "a quarter of 12" — decoration in the sense that the question is still
+ * answerable without it. `.visualCount` is the thing being counted: it *is* the question, so it
+ * gets the room and the contrast that needs, and it is never animated — a shape that moves while
+ * a five-year-old is counting it is a shape counted twice.
+ */
+
+.visual {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 0.5rem;
+  border-radius: 14px;
+  background: var(--color-surface-muted);
+}
+
+.visualCount {
+  display: flex;
+  justify-content: center;
+  padding: 1rem 0.75rem;
+  border-radius: 14px;
+  background: var(--color-surface-muted);
+}
+
+.visualSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 160px;
+}
+
+.objectSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* --- the things being counted ------------------------------------------- */
+
+.glyph {
+  fill: var(--color-primary);
+}
+
+/*
+ * The warm, saturated shapes the mock-ups use.
+ *
+ * Asked for by the caller rather than inherited from a parent class: the quiz keys its look on a
+ * year tone and the flashcards page on a key-stage band, and a shared component cannot know
+ * about either. One prop, two tools.
+ */
+.glyphPlayful {
+  fill: var(--color-amber, #f5a524);
+  stroke: color-mix(in srgb, var(--color-amber, #f5a524) 70%, #7a4a00);
+  stroke-width: 1;
+}
+
+.glyphHole {
+  fill: var(--color-surface-muted);
+}
+
+.groupRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.group {
+  display: flex;
+  flex: 1 1 8rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  min-width: 7rem;
+  padding: 0.6rem 0.4rem;
+  border: 2px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-surface);
+}
+
+.groupLabel {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+}
+
+/* --- the helper diagrams ------------------------------------------------- */
+
+.counterA {
+  fill: var(--color-primary);
+}
+
+.counterB {
+  fill: var(--color-violet);
+}
+
+.lineAxis,
+.lineTick {
+  stroke: var(--color-border-strong);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.lineLabel {
+  fill: var(--color-ink-muted);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lineJump {
+  stroke: var(--color-violet);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 4 6;
+}
+
+.lineFrom {
+  fill: var(--color-border-strong);
+}
+
+.lineTo {
+  fill: var(--color-violet);
+}
+
+.barShaded {
+  fill: var(--color-primary);
+}
+
+.barEmpty {
+  fill: var(--color-surface);
+  stroke: var(--color-border-strong);
+  stroke-width: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .objectSvg {
+    animation: none;
+  }
+}
+
+/* --- shapes to recognise, not to count ----------------------------------- */
+
+/*
+ * Bigger and outlined where the counted objects are small and filled: these are shapes a learner
+ * is being asked to *recognise*, so the outline — the thing that tells a pentagon from a hexagon
+ * — is what has to be legible, not the mass.
+ */
+.shapeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+  width: 100%;
+}
+
+.shapeCell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.shapeSvg {
+  width: clamp(3.5rem, 14vw, 5.5rem);
+  height: auto;
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 4;
+  stroke-linejoin: round;
+}
+
+.shapePlayful {
+  fill: color-mix(in srgb, var(--color-amber, #f5a524) 22%, transparent);
+  stroke: color-mix(in srgb, var(--color-amber, #f5a524) 75%, #7a4a00);
+}
+
+/* The equator on a sphere: it says "ball, not circle" and must not read as an edge. */
+.shapeGuide {
+  stroke-dasharray: 5 5;
+  opacity: 0.55;
+}
+
+.shapeLabel {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+}
+
+/* --- the diagrams a primary question is made of (#954) ------------------- */
+
+.diagram {
+  display: block;
+  width: 100%;
+  max-width: 14rem;
+  height: auto;
+  margin: 0 auto;
+}
+
+/* --- a clock face -------------------------------------------------------- */
+
+.clockFace {
+  fill: var(--color-surface);
+  stroke: var(--color-border-strong);
+  stroke-width: 3;
+}
+
+.clockNumeral {
+  fill: var(--color-ink-muted);
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.clockHour,
+.clockMinute {
+  stroke: var(--color-ink);
+  stroke-linecap: round;
+}
+
+.clockHour {
+  stroke-width: 5;
+}
+
+.clockMinute {
+  stroke-width: 3;
+  stroke: var(--color-primary);
+}
+
+.clockPin {
+  fill: var(--color-ink);
+}
+
+/* --- tens and ones ------------------------------------------------------- */
+
+.placeRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.placeGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.placeGroup .diagram {
+  max-width: 7rem;
+  max-height: 5.5rem;
+}
+
+.placeLabel {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+}
+
+.rod rect {
+  fill: color-mix(in srgb, var(--color-primary) 22%, transparent);
+  stroke: var(--color-primary);
+  stroke-width: 1.5;
+}
+
+.rod line {
+  stroke: var(--color-primary);
+  stroke-width: 0.8;
+  opacity: 0.6;
+}
+
+.cube rect {
+  fill: color-mix(in srgb, var(--color-violet) 28%, transparent);
+  stroke: var(--color-violet);
+  stroke-width: 1.5;
+}
+
+/* --- an angle ------------------------------------------------------------ */
+
+.angleArm {
+  stroke: var(--color-ink);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.angleArc {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 2.5;
+  stroke-dasharray: 4 4;
+}
+
+/* --- a fraction of a shape ----------------------------------------------- */
+
+.sliceOn {
+  fill: var(--color-primary);
+  stroke: var(--color-surface);
+  stroke-width: 1.5;
+}
+
+.sliceOff {
+  fill: var(--color-surface);
+  stroke: var(--color-border-strong);
+  stroke-width: 1.5;
+}
+
+/* --- a bar chart --------------------------------------------------------- */
+
+.chartWrap {
+  width: 100%;
+  max-width: 18rem;
+  margin: 0 auto;
+}
+
+.chartWrap .diagram {
+  max-width: none;
+}
+
+.bar {
+  fill: var(--color-primary);
+  rx: 1.5;
+}
+
+.barValue {
+  fill: var(--color-ink-muted);
+  font-size: 7px;
+  font-weight: 800;
+}
+
+.chartLabels {
+  display: flex;
+  margin-top: 0.2rem;
+}
+
+.chartLabels span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--color-ink-muted);
+  text-align: center;
+}

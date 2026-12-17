@@ -1,0 +1,201 @@
+{
+  "id": "sample-ks4",
+  "title": "Quadratic Equations",
+  "subtitle": "Solve. Apply. Think further.",
+  "objectives": [
+    "Factorising",
+    "Using the quadratic formula",
+    "Solving by completing the square"
+  ],
+  "workedExample": {
+    "problem": "Solve x^2 - 5x + 6 = 0",
+    "steps": [
+      "Two numbers with product 6 and sum -5: -2 and -3",
+      "(x - 2)(x - 3) = 0"
+    ],
+    "answer": "x = 2 or x = 3"
+  },
+  "sections": [
+    {
+      "id": "A",
+      "title": "Retrieval",
+      "instruction": "Answer the following questions.",
+      "marksEach": "1 mark each",
+      "questions": [
+        {
+          "id": "q1",
+          "type": "short",
+          "stem": "Expand and simplify (x + 3)(x - 2)",
+          "latex": true,
+          "answer": "x^2 + x - 6",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "(x+3)*(x-2)"
+        },
+        {
+          "id": "q2",
+          "type": "short",
+          "stem": "Factorise x^2 - 5x",
+          "latex": true,
+          "answer": "x(x - 5)",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "x^2-5x"
+        },
+        {
+          "id": "q3",
+          "type": "short",
+          "stem": "Solve x^2 = 49",
+          "latex": true,
+          "answer": "x = 7 or x = -7",
+          "marks": 1,
+          "difficulty": "foundation",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "x^2=49"
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "Core Practice",
+      "instruction": "Solve the following quadratic equations.",
+      "marksEach": "2 marks each",
+      "questions": [
+        {
+          "id": "q4",
+          "type": "short",
+          "stem": "x^2 - 7x + 12 = 0",
+          "latex": true,
+          "answer": "x = 3 or x = 4",
+          "marks": 2,
+          "difficulty": "foundation",
+          "solution": [
+            "(x - 3)(x - 4) = 0"
+          ],
+          "topicRef": 1,
+          "expression": "x^2-7x+12=0"
+        },
+        {
+          "id": "q5",
+          "type": "short",
+          "stem": "2x^2 + 5x - 3 = 0",
+          "latex": true,
+          "answer": "x = 1/2 or x = -3",
+          "marks": 2,
+          "difficulty": "foundation",
+          "solution": [
+            "(2x - 1)(x + 3) = 0"
+          ],
+          "topicRef": 1,
+          "expression": "2x^2+5x-3=0"
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "stem": "x^2 - 4x - 1 = 0",
+          "latex": true,
+          "answer": "x = 2 +/- sqrt(5)",
+          "marks": 2,
+          "difficulty": "higher",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "x^2-4x-1=0"
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "Exam Practice",
+      "instruction": "Answer the questions, showing your working clearly.",
+      "marksEach": "9 marks",
+      "questions": [
+        {
+          "id": "q7",
+          "type": "short",
+          "stem": "A rectangle has area 48 m^2. Its length is (x + 2) m and its width is (x - 4) m. Show that x^2 - 2x - 48 = 0.",
+          "latex": true,
+          "answer": "Expand and rearrange",
+          "marks": 3,
+          "difficulty": "higher",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "(x+2)*(x-4)=48"
+        },
+        {
+          "id": "q8",
+          "type": "short",
+          "stem": "The diagram shows y = x^2 - 4x - 5. Find where the graph crosses the x-axis.",
+          "latex": true,
+          "answer": "x = -1 and x = 5",
+          "marks": 3,
+          "difficulty": "higher",
+          "solution": [],
+          "topicRef": 1,
+          "figure": {
+            "kind": "quadratic",
+            "params": {
+              "a": 1,
+              "b": -4,
+              "c": -5
+            }
+          },
+          "expression": "x^2-4x-5=0"
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "title": "Challenge",
+      "instruction": "A harder question to push your understanding.",
+      "marksEach": "3 marks",
+      "questions": [
+        {
+          "id": "q9",
+          "type": "short",
+          "stem": "Solve 2x^2 - 3x - 5 = 0 using the quadratic formula. Give your answers in surd form where possible.",
+          "latex": true,
+          "answer": "x = 5/2 or x = -1",
+          "marks": 3,
+          "difficulty": "higher",
+          "solution": [],
+          "topicRef": 1,
+          "expression": "2x^2-3x-5=0"
+        }
+      ]
+    }
+  ],
+  "footer": {
+    "challengeYourself": "x^2 + kx + 16 = 0 has two equal roots. Find the value of k.",
+    "tip": "Look for a common factor first. For ax^2 + bx + c, the two numbers multiply to ac and add to b."
+  },
+  "meta": {
+    "topic": "Quadratic equations",
+    "skill": null,
+    "timeMinutes": 25,
+    "totalMarks": 18,
+    "questionCount": 9,
+    "keyStage": "KS4",
+    "yearGroup": "GCSE",
+    "subject": "Maths",
+    "examBoard": "AQA",
+    "tier": "Higher tier"
+  },
+  "provenance": {
+    "promptVersion": "sample",
+    "model": "sample",
+    "cacheKey": "sample",
+    "cached": false,
+    "validation": {
+      "rounds": 0,
+      "checks": [
+        "sample"
+      ],
+      "advisory": []
+    }
+  }
+}

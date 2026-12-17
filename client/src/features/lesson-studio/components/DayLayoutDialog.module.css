@@ -1,0 +1,151 @@
+/* #1268: the school day, set up once for My Timetable. */
+.form {
+  display: grid;
+  gap: 1rem;
+}
+
+.intro {
+  margin: 0;
+  color: var(--ls-muted);
+  font-size: 0.875rem;
+}
+
+.group {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0.75rem 0.875rem 0.875rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius-sm);
+}
+
+.legend {
+  padding: 0 0.25rem;
+  color: var(--ls-ink);
+  font-weight: 700;
+}
+
+.days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+}
+
+.day {
+  min-width: 3rem;
+  padding: 0.375rem 0.625rem;
+  border: 1px solid var(--ls-line-strong);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ls-text);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.day[aria-pressed='true'] {
+  border-color: var(--ls-purple);
+  background: var(--ls-purple);
+  color: #fff;
+}
+
+.day:focus-visible {
+  outline: 2px solid var(--ls-purple);
+  outline-offset: 2px;
+}
+
+.pattern {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  font-size: 0.875rem;
+}
+
+.perDay {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  gap: 0.5rem;
+}
+
+.breaks {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.breakRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 0.8fr) auto;
+  gap: 0.5rem;
+  align-items: end;
+}
+
+.quiet {
+  margin: 0;
+  color: var(--ls-muted);
+  font-size: 0.8rem;
+}
+
+.preview {
+  display: grid;
+  gap: 0.5rem;
+  padding: 0.75rem 0.875rem;
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-purple-wash);
+}
+
+.previewHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.previewTitle {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.periods {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.period {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 0.5rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: 0.5rem;
+  background: #fff;
+  font-size: 0.85rem;
+}
+
+.periodBreak {
+  background: var(--ls-amber-soft);
+}
+
+.gap {
+  grid-column: 1 / -1;
+  color: var(--ls-muted);
+  font-size: 0.75rem;
+}
+
+@media (max-width: 640px) {
+  .breakRow {
+    grid-template-columns: 1fr 1fr;
+  }
+}

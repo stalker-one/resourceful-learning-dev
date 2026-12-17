@@ -1,0 +1,313 @@
+/* Tools & Games (#189): hero, search and filters, then the tools in sections, on the client's
+   layout in docs/design/2026-09-24-client/tools-hub.jpg. Works from 360px up. */
+.page {
+  margin: 0 auto;
+  max-width: var(--size-page-max);
+  /* Both frames (marketing navbar, learner shell) use a fixed header that publishes its height. */
+  padding: calc(var(--site-nav-height) + 1.5rem) var(--space-page) 4rem;
+}
+
+/* Keep "Tools & Games" on one line; ToolBanner stacks the accent by default. */
+.toolBanner :global(h1) {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35ch;
+  font-size: clamp(2rem, 1.4rem + 2.2vw, 3.25rem);
+}
+
+.benefits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefit {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.benefit svg {
+  color: var(--color-primary);
+  font-size: 1.1rem;
+}
+
+/* Search and filters */
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.search {
+  position: relative;
+  flex: 1 1 18rem;
+  min-width: 0;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-ink-muted);
+  pointer-events: none;
+}
+
+.searchInput {
+  padding-left: 2.4rem;
+  border-radius: 999px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.filter {
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  cursor: pointer;
+}
+
+.filter:hover {
+  border-color: var(--color-primary);
+}
+
+.filter:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.filterOn {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.empty {
+  margin: 2rem 0;
+  color: var(--color-ink-muted);
+}
+
+/* Sections — a light wash behind each group, four cards across (#350). */
+.section {
+  margin-bottom: 1.25rem;
+  padding: 1.25rem 1.25rem 1.35rem;
+  border-radius: 1.5rem;
+}
+
+.section-create { background: color-mix(in srgb, var(--color-primary) 6%, var(--color-surface)); }
+.section-revise { background: color-mix(in srgb, var(--color-violet) 6%, var(--color-surface)); }
+.section-plan { background: color-mix(in srgb, var(--color-danger) 6%, var(--color-surface)); }
+.section-games { background: color-mix(in srgb, var(--color-success) 6%, var(--color-surface)); }
+
+.sectionHead {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.sectionIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  font-size: 1.25rem;
+}
+
+.icon-create { background: var(--color-blue-100); color: var(--color-primary); }
+.icon-revise { background: color-mix(in srgb, var(--color-violet) 14%, var(--color-surface)); color: var(--color-violet); }
+.icon-plan { background: color-mix(in srgb, var(--color-danger) 14%, var(--color-surface)); color: var(--color-danger); }
+.icon-games { background: color-mix(in srgb, var(--color-success) 14%, var(--color-surface)); color: var(--color-success); }
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.1rem + 0.8vw, 1.75rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.sectionBlurb {
+  margin: 0.15rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--color-ink-muted);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: stretch;
+}
+
+@media (max-width: 72rem) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 36rem) {
+  .section { padding: 1rem 0.85rem 1.1rem; }
+  .grid { grid-template-columns: 1fr; }
+}
+
+/* More to explore */
+.more {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  overflow: hidden;
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, var(--color-violet) 8%, var(--color-surface)) 0%,
+    color-mix(in srgb, var(--color-primary) 10%, var(--color-surface)) 55%,
+    color-mix(in srgb, var(--color-primary) 16%, var(--color-blue-50, #eff6ff)) 100%
+  );
+}
+
+.more::after {
+  content: '';
+  position: absolute;
+  right: -2rem;
+  bottom: -3rem;
+  width: 14rem;
+  height: 10rem;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--color-violet) 12%, transparent);
+  pointer-events: none;
+}
+
+.moreIconTile {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--color-violet) 14%, var(--color-surface));
+  color: var(--color-violet);
+  font-size: 1.65rem;
+}
+
+.moreCopy {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.moreArt {
+  flex: 0 0 auto;
+  font-size: 2.75rem;
+  color: var(--color-primary);
+}
+
+.moreEyebrow {
+  margin: 0 0 0.15rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.moreTitle {
+  margin: 0;
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.45rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--color-ink);
+}
+
+.moreAccentTools {
+  color: var(--color-primary);
+}
+
+.moreAccentGames {
+  color: var(--color-violet);
+}
+
+.moreLead {
+  margin: 0.25rem 0 0;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.moreAction {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  margin-left: auto;
+  gap: 0.45rem;
+  padding: 0.75rem 1.35rem;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-violet) 0%, var(--color-primary) 100%);
+  color: var(--color-on-primary);
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--color-violet) 28%, transparent);
+}
+
+.moreAction:hover {
+  filter: brightness(1.04);
+}
+
+.moreActionArrow {
+  margin-left: 0.15rem;
+  font-weight: 700;
+}
+
+@media (max-width: 52rem) {
+  .hero {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .heroArt {
+    align-self: center;
+    width: clamp(8rem, 45vw, 13rem);
+  }
+
+  .more {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .moreAction {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 30rem) {
+  .hero {
+    padding: 1.25rem 1.1rem;
+    border-radius: 1.1rem;
+  }
+
+  .benefits {
+    gap: 0.4rem 0.9rem;
+  }
+}

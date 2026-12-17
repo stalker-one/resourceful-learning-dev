@@ -1,0 +1,208 @@
+.section {
+  border-top: 1px solid var(--color-border);
+  background: linear-gradient(180deg, #f5f3ff 0%, #eef2ff 100%);
+  padding: 1.15rem 1.5rem 1.35rem;
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-bottom: 0.65rem;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.65rem;
+  background: color-mix(in srgb, var(--color-violet) 14%, white);
+  color: var(--color-violet);
+  font-size: 1.15rem;
+}
+
+.title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.lede {
+  margin: 0.2rem 0 0;
+  font-size: 0.75rem;
+  line-height: 1.45;
+  color: var(--color-ink-muted);
+}
+
+.form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.inputWrap {
+  position: relative;
+  flex: 1 1 12rem;
+  min-width: 0;
+}
+
+.inputIcon {
+  position: absolute;
+  left: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--color-ink-muted);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.55rem 0.75rem 0.55rem 2.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-ink);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+  border-color: var(--color-primary);
+}
+
+.joinBtn {
+  flex: 0 0 auto;
+  padding: 0.55rem 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--color-violet);
+  color: var(--color-on-primary);
+  font-size: 0.875rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.joinBtn:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.joinBtn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.message {
+  margin: 0.55rem 0 0;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.error {
+  color: var(--color-danger);
+}
+
+.notice {
+  color: var(--color-success);
+}
+
+.privacy {
+  margin: 0.65rem 0 0;
+  font-size: 0.65rem;
+  line-height: 1.4;
+  color: color-mix(in srgb, var(--color-ink-muted) 85%, transparent);
+}
+
+.roomList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.room {
+  padding: 0.65rem 0.75rem;
+  border-radius: 0.75rem;
+  background: rgb(255 255 255 / 72%);
+  border: 1px solid color-mix(in srgb, var(--color-violet) 12%, var(--color-border));
+}
+
+.roomName {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.roomMeta {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.75rem;
+  color: var(--color-ink-muted);
+}
+
+.manageBtn {
+  margin-top: 0.65rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.manageBtn:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+/* Profile redesign (#1069): a bold icon tile, white class cards, a violet underlined link. */
+.icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0.9rem;
+  background: linear-gradient(145deg, #f0ebff 0%, #e2d8ff 100%);
+  color: #6d4dea;
+  font-size: 1.35rem;
+}
+
+.title {
+  font-size: 1.1rem;
+  font-weight: 900;
+  color: #0b1440;
+}
+
+.room {
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid #e6e1fb;
+  border-radius: 0.9rem;
+  background: #fff;
+}
+
+.roomName {
+  font-weight: 800;
+  color: #0b1440;
+}
+
+.manageBtn {
+  color: #6d4dea;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

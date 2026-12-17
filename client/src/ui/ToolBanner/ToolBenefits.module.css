@@ -1,0 +1,50 @@
+/* The strip under every tool's banner (#1194), as My Exam Planner drew it. */
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.2rem;
+  color: #fff;
+  border-radius: 0.8rem;
+}
+
+.blue { background: linear-gradient(135deg, #2563eb, #1e3a8a); }
+.green { background: linear-gradient(135deg, #16a34a, #14532d); }
+.violet { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
+.amber { background: linear-gradient(135deg, #d97706, #7c2d12); }
+.rose { background: linear-gradient(135deg, #e11d48, #881337); }
+
+.copy {
+  display: grid;
+  min-width: 0;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--color-ink-muted);
+}
+
+.copy strong {
+  font-size: 0.9rem;
+  color: var(--color-ink);
+}
+
+@media (max-width: 48rem) {
+  .benefits { grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); }
+}

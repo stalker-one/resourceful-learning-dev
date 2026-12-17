@@ -1,0 +1,49 @@
+/* The paywall gets the page's own measure, not the full width of the shell. */
+.locked,
+.waiting {
+  width: min(100%, 38rem);
+  margin: 0 auto;
+  padding: var(--space-6) var(--space-4);
+}
+
+/*
+ * Centred in the space below the fixed site header (#1130). Signed out, a tool opens inside the
+ * marketing frame, whose header sits on top of the page: without its height here the top of the
+ * panel was hidden behind it.
+ */
+.locked {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-4);
+  min-height: calc(100vh - var(--site-nav-height, 4rem));
+  padding-top: calc(var(--site-nav-height, 4rem) + var(--space-6));
+  padding-bottom: var(--space-6);
+}
+
+.free {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0.85rem 1rem;
+  border: 1px solid color-mix(in srgb, var(--color-success) 30%, var(--color-border));
+  border-radius: var(--radius-lg, 1rem);
+  background: color-mix(in srgb, var(--color-success) 8%, var(--color-surface));
+  color: var(--color-ink);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.free > svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--color-success);
+  font-size: 1.2rem;
+}
+
+.free a {
+  color: var(--color-primary);
+  font-weight: 700;
+  white-space: nowrap;
+}

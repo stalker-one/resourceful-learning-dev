@@ -1,0 +1,79 @@
+.wrap {
+  position: relative;
+}
+
+.button {
+  display: inline-grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid transparent;
+  border-radius: var(--ls-radius-sm);
+  background: transparent;
+  color: var(--ls-muted);
+  cursor: pointer;
+}
+
+.button:hover,
+.button[aria-expanded='true'] {
+  border-color: var(--ls-line);
+  background: var(--ls-purple-wash);
+  color: var(--ls-purple);
+}
+
+.button:focus-visible,
+.item:focus-visible {
+  outline: 2px solid var(--ls-purple);
+  outline-offset: 2px;
+}
+
+.menu {
+  position: absolute;
+  top: calc(100% + 0.25rem);
+  right: 0;
+  z-index: 30;
+  display: grid;
+  min-width: 15rem;
+  padding: 0.375rem;
+  border: 1px solid var(--ls-line);
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-card);
+  box-shadow: 0 12px 32px -12px rgb(23 18 58 / 0.28);
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: 100%;
+  padding: 0.5rem 0.625rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: var(--ls-text);
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.item:hover {
+  background: var(--ls-purple-wash);
+  color: var(--ls-ink);
+}
+
+.item svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  color: var(--ls-muted);
+}
+
+.danger,
+.danger svg {
+  color: var(--ls-red);
+}
+
+.danger:hover {
+  background: var(--ls-red-soft);
+  color: var(--ls-red);
+}

@@ -1,0 +1,549 @@
+/*
+ * Making a deck, in three steps (#971).
+ *
+ * Its own file rather than more of `Flashcards.module.css`, which is already 1,200 lines about
+ * the deck list and the study screen. The shape is the Worksheet Builder's — a stepper in the
+ * band, one card per step, a rail that says what you have chosen — because a learner who has made
+ * a worksheet should not have to learn a second way of asking for the same thing.
+ */
+
+.page {
+  --fc-radius: 24px;
+  --fc-accent: var(--color-primary);
+  --fc-accent-soft: var(--color-blue-100);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  margin: 0 auto;
+  min-height: calc(100vh - var(--site-nav-height, 4rem));
+  max-width: var(--size-page-max);
+  padding: calc(var(--site-nav-height) + var(--space-5)) var(--space-page) 3rem;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 55%, #ffffff 100%);
+}
+
+/* The exam years: squarer and quieter, as everywhere else in this tool. */
+.page[data-band='focused'] {
+  --fc-radius: 12px;
+  --fc-accent: var(--color-ink);
+  --fc-accent-soft: var(--color-surface-muted);
+  gap: 1rem;
+}
+
+.toolBanner {
+  margin-bottom: 0;
+}
+
+/* Main column plus a rail, the same grid Test Me, the Roulette and the builder use. */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(17rem, 21vw, 22rem);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.rail {
+  position: sticky;
+  top: calc(var(--site-nav-height) + 1rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.stepCard,
+.railCard,
+.errorBox {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.railCard {
+  gap: 0.85rem;
+}
+
+.stepHead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stepTitle {
+  margin: 0;
+  font-size: 1.4rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--color-ink);
+}
+
+/*
+ * The line under the heading (#1055).
+ *
+ * It used `.hint`, which is the muted grey this form uses for asides — too light for the one
+ * sentence explaining what the page is. Darker, and a size up from an aside.
+ */
+.stepBlurb {
+  margin: 0.15rem 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--color-ink) 72%, #ffffff);
+}
+
+.railTitle {
+  margin: 0;
+  color: var(--color-ink);
+  font-weight: 800;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-ink-muted);
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--color-ink-muted);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.cta {
+  margin-left: auto;
+}
+
+/* --- what has been chosen ----------------------------------------------- */
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin: 0;
+}
+
+.reviewRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.reviewRow:last-child {
+  border-bottom: 0;
+}
+
+.reviewRow dt {
+  flex: none;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: color-mix(in srgb, var(--color-ink) 58%, #ffffff);
+}
+
+.reviewRow dd {
+  margin: 0;
+  text-align: right;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.promises {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+
+.promises li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.promises svg {
+  flex: none;
+  color: var(--color-success, #16a34a);
+  font-size: 1rem;
+}
+
+/* --- while the engine writes -------------------------------------------- */
+
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.progressTrack {
+  overflow: hidden;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--fc-accent-soft);
+}
+
+/*
+ * A bar that travels rather than one that fills: the server answers when the deck is written and
+ * there is no percentage to report, so a bar claiming 60% would be a lie told to a child.
+ */
+.progressFill {
+  width: 40%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--fc-accent);
+  animation: travel 1.6s ease-in-out infinite;
+}
+
+@keyframes travel {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+
+.progressStage {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .progressFill {
+    width: 100%;
+    animation: none;
+    opacity: 0.5;
+  }
+}
+
+/* --- when it could not be written --------------------------------------- */
+
+.errorBox {
+  border-color: color-mix(in srgb, var(--color-danger) 35%, var(--color-border));
+  background: color-mix(in srgb, var(--color-danger) 5%, var(--color-surface));
+}
+
+.errorMessage {
+  margin: 0;
+  color: var(--color-ink);
+}
+
+@media (max-width: 60rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rail {
+    position: static;
+  }
+
+  .cta {
+    margin-left: 0;
+  }
+
+  .nav > * {
+    flex: 1 1 10rem;
+  }
+}
+
+/* --- while the engine writes: the builder's named steps (#981) ----------- */
+
+.makingHead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.9rem;
+}
+
+.makingIcon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 14px;
+  background: var(--fc-accent-soft);
+  color: var(--fc-accent);
+  font-size: 1.3rem;
+}
+
+.steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-ink-muted);
+  opacity: 0.55;
+}
+
+.stepMark {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border-radius: 50%;
+  background: var(--color-surface-muted);
+  font-size: 0.9rem;
+}
+
+/* Done is quiet and green; the one in flight is the only thing at full strength. */
+.stepDone {
+  opacity: 1;
+  color: var(--color-ink-muted);
+}
+
+.stepDone .stepMark {
+  background: color-mix(in srgb, var(--color-success) 16%, transparent);
+  color: var(--color-success);
+}
+
+.stepNow {
+  opacity: 1;
+  color: var(--color-ink);
+}
+
+.stepNow .stepMark {
+  background: var(--fc-accent-soft);
+  color: var(--fc-accent);
+}
+
+.progressDetail {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-ink-muted);
+}
+
+/*
+ * ===========================================================================
+ * The generating screen, with some presence (#1099)
+ * ===========================================================================
+ *
+ * It was a row of 1.65rem grey discs at 55% opacity under a small heading — the screen a learner
+ * looks at for the longest, drawn as the faintest thing in the tool. The steps are the only
+ * content here, so they get the room.
+ */
+.makingHead {
+  gap: 0.9rem;
+  align-items: center;
+  margin-bottom: 1.4rem;
+}
+
+.makingIcon {
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: 16px;
+  background: linear-gradient(
+    150deg,
+    color-mix(in srgb, var(--color-primary) 22%, #ffffff),
+    color-mix(in srgb, var(--color-primary) 8%, #ffffff)
+  );
+  border: 1px solid color-mix(in srgb, var(--color-primary) 28%, #ffffff);
+  color: var(--color-primary);
+  font-size: 1.5rem;
+}
+
+/* Four steps across, each its own card, rather than four labels on one line. */
+.steps {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-width: 52rem) {
+  .steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  align-items: flex-start;
+  padding: 0.85rem 0.9rem;
+  border: 1px solid var(--color-border);
+  border-radius: 14px;
+  background: var(--color-surface);
+  /*
+   * Ahead of the work, not faded out of it. 55% opacity made a step look disabled; these have
+   * not happened yet, which is a different thing and should look like one.
+   */
+  color: color-mix(in srgb, var(--color-ink) 55%, #ffffff);
+  font-size: 0.9rem;
+  font-weight: 700;
+  opacity: 1;
+  transition:
+    border-color 200ms ease,
+    background 200ms ease,
+    color 200ms ease;
+}
+
+.stepMark {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 12px;
+  background: var(--color-surface-muted);
+  color: color-mix(in srgb, var(--color-ink) 45%, #ffffff);
+  font-size: 1.2rem;
+}
+
+/* Done: the subject's green, settled. */
+.stepDone {
+  border-color: color-mix(in srgb, #16a34a 30%, #ffffff);
+  background: color-mix(in srgb, #16a34a 7%, #ffffff);
+  color: color-mix(in srgb, #14532d 85%, #ffffff);
+}
+
+.stepDone .stepMark {
+  background: color-mix(in srgb, #16a34a 16%, #ffffff);
+  color: #15803d;
+}
+
+/* In flight: full colour, a ring, and the only one that moves. */
+.stepNow {
+  border-color: var(--color-primary);
+  background: color-mix(in srgb, var(--color-primary) 9%, #ffffff);
+  color: var(--color-ink);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+
+.stepNow .stepMark {
+  background: var(--color-primary);
+  color: #ffffff;
+  animation: stepPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes stepPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stepNow .stepMark {
+    animation: none;
+  }
+}
+
+/* --- the bar and the line under it ---------------------------------------- */
+
+.progressTrack {
+  height: 0.6rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-ink) 8%, #ffffff);
+}
+
+.progressStage {
+  margin-top: 0.7rem;
+}
+
+.progressStage strong {
+  color: var(--color-ink);
+  font-size: 1.05rem;
+  font-weight: 800;
+}
+
+.progressDetail {
+  color: color-mix(in srgb, var(--color-ink) 68%, #ffffff);
+  font-weight: 600;
+}
+
+/* --- the rail beside it ---------------------------------------------------- */
+
+.railCard {
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+}
+
+.railTitle {
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-ink);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/*
+ * The step's name. It had no rule at all — the markup referenced `styles.stepLabel` and the
+ * stylesheet had never defined it, so it rendered unclassed and inherited whatever `.step` gave
+ * it. That is invisible to the type checker and to the tests, which is exactly how it survived.
+ */
+.stepLabel {
+  color: inherit;
+  font-size: 0.92rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+/*
+ * The rule between the picker and the size step. It had no rule either, so it rendered as the
+ * browser's default inset 3D line — the one piece of chrome on the form nobody chose.
+ */
+.divide {
+  height: 1px;
+  margin: 1.1rem 0;
+  border: 0;
+  background: var(--color-border);
+}
+
+/* --- the rail, given an edge (#1100) -------------------------------------- */
+
+
+/*
+ * The heading on the generating screen (#1100).
+ *
+ * It borrowed `.stepTitle` from the form, where it is one heading among several. Here it is the
+ * only heading on the screen and should carry it.
+ */
+.makingHead .stepTitle {
+  font-size: 1.5rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+}
+
+.makingHead .stepBlurb {
+  color: color-mix(in srgb, var(--color-ink) 66%, #ffffff);
+  font-size: 0.95rem;
+  font-weight: 600;
+}

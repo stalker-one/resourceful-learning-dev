@@ -1,0 +1,145 @@
+/*
+ * Shared by the character Analysis tab (full width) and the theme Exam Focus tab (main column), so
+ * the card is its own container and lays out from its own width.
+ */
+.card {
+  container: stronger / inline-size;
+}
+
+.build {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) auto minmax(0, 1.3fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+}
+
+.buildLead {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.buildIcon {
+  flex: 0 0 auto;
+  font-size: 1.8rem;
+  color: #dc2626;
+}
+
+.buildTitle {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #2e1a5c;
+}
+
+.basic,
+.stronger,
+.why {
+  min-width: 0;
+  padding: 0.85rem 0.95rem;
+  border-radius: 0.95rem;
+}
+
+.basic {
+  background: #fff1f2;
+}
+
+.basic p:last-child {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.stronger {
+  background: #f0fdf4;
+}
+
+.why {
+  background: #f6f2fc;
+}
+
+.badgeBasic,
+.badgeStrong {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0 0 0.45rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+}
+
+.badgeBasic {
+  color: #be123c;
+  background: #ffe4e9;
+}
+
+.badgeStrong {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.strongText {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: #1f1534;
+}
+
+.arrow {
+  font-size: 1.3rem;
+  color: #6d3fd0;
+}
+
+.whyTitle {
+  margin: 0 0 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #2e1a5c;
+}
+
+.whyList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.whyList li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: #3d3456;
+}
+
+.whyList svg {
+  flex: 0 0 auto;
+  margin-top: 0.1rem;
+  color: #6d3fd0;
+}
+
+@container stronger (width < 56rem) {
+  .build {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .buildLead,
+  .why {
+    grid-column: 1 / -1;
+  }
+}
+
+@container stronger (width <= 34rem) {
+  .build {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .arrow {
+    justify-self: center;
+    transform: rotate(90deg);
+  }
+}

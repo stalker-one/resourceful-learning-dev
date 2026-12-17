@@ -1,0 +1,794 @@
+/*
+ * My Exam Planner (#1149), to the client's design: a ring-bound sheet on a sky, rounded headings,
+ * and buttons that sit on a thick lower edge. Its colours are its own, so they are declared here
+ * once and every rule below reads a name.
+ */
+.page,
+.dialog {
+  --ep-navy: #1d3f6e;
+  --ep-slate: #4a5f7c;
+  --ep-sky: #e1f3ff;
+  --ep-sky-edge: #b9dcf5;
+  --ep-paper: #fffefa;
+  --ep-line: #e3e8ef;
+  --ep-teal: #0f9a86;
+  --ep-teal-deep: #0a7263;
+}
+
+.page {
+  width: 100%;
+  max-width: var(--size-page-max);
+  margin: 0 auto;
+  padding: calc(var(--site-nav-height) + var(--space-5)) var(--space-page) var(--space-7);
+  color: var(--ep-navy);
+  background:
+    radial-gradient(60rem 34rem at 0% 42rem, #dbeafe 0%, transparent 70%),
+    radial-gradient(60rem 38rem at 100% 64rem, #ede9fe 0%, transparent 70%),
+    linear-gradient(180deg, #f8fafc 0%, #f1f7ff 100%);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---- Banner: the strip itself is the shared one (`ui/ToolBanner`, #1194) ---- */
+@media (min-width: 48.01rem) {
+  .banner.banner .create { margin-top: 0.4rem; padding: 0.45rem 1.1rem; font-size: 0.95rem; }
+}
+
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-3);
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.benefit {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: 0.85rem;
+  color: var(--color-ink-muted);
+}
+
+.benefit strong { display: block; font-size: 0.9rem; color: var(--color-ink); }
+
+.benefitIcon,
+.shelfMark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  font-size: 1.2rem;
+  color: #fff;
+  border-radius: 0.8rem;
+}
+
+.mark-blue,
+.shelfMark { background: linear-gradient(135deg, #2563eb, #1e3a8a); }
+.mark-green { background: linear-gradient(135deg, #16a34a, #14532d); }
+.mark-violet { background: linear-gradient(135deg, #7c3aed, #4c1d95); }
+.mark-amber { background: linear-gradient(135deg, #d97706, #7c2d12); }
+
+.shelfHead { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.shelfHead h2 { margin: 0; font-size: 1.2rem; font-weight: 800; color: var(--color-ink); }
+.shelfHead p { margin: 0; font-size: 0.85rem; color: var(--color-ink-muted); }
+
+/* ---- Buttons ---- */
+.create,
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  border: 1px solid transparent;
+  border-radius: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform var(--duration-fast) var(--ease-standard), filter var(--duration-fast) var(--ease-standard);
+}
+
+.create:hover,
+.btn:hover { filter: brightness(0.97); }
+
+.create:active,
+.btn:active { transform: translateY(2px); }
+
+.create {
+  display: flex;
+  margin-top: var(--space-4);
+  padding: 0.75rem 1.4rem;
+  font-size: 1rem;
+  color: var(--color-ink);
+  background: linear-gradient(#ffe04d, #fbc70e);
+  border-color: #d99c00;
+  box-shadow: 0 4px 0 #d99c00;
+}
+
+.btn {
+  padding: 0.65rem 1rem;
+  font-size: 0.95rem;
+  box-shadow: 0 3px 0 var(--edge);
+  border-color: var(--edge);
+}
+
+.btnPeach { --edge: #ecb583; color: #8a4510; background: #fde9d3; }
+.btnLavender { --edge: #c5acec; color: #56309c; background: #eadffb; }
+.btnPink { --edge: #f2b2c6; color: #a3284f; background: #fde3ea; }
+.btnBlue { --edge: #3f4fc0; color: var(--color-on-primary); background: var(--gradient-brand); }
+.btnTeal { --edge: var(--ep-teal-deep); color: var(--color-on-primary); background: linear-gradient(#0d8a78, #0a7a6a); }
+
+/* ---- Plan tabs ---- */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-5) 0 var(--space-6);
+}
+
+.tab {
+  display: grid;
+  gap: 0.15rem;
+  min-width: 13.5rem;
+  padding: 0.9rem 1.2rem;
+  text-align: left;
+  color: var(--ep-navy);
+  background: var(--color-surface);
+  border: 1px solid #cfe2f4;
+  border-radius: 1.1rem;
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--ep-navy) 6%, transparent);
+  cursor: pointer;
+}
+
+.tab strong {
+  font-size: 1.15rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.tab > span { font-size: 0.82rem; }
+
+.tabOn {
+  color: var(--color-on-primary);
+  background: var(--gradient-brand);
+  border-color: transparent;
+  box-shadow: 0 10px 22px color-mix(in srgb, var(--color-violet) 32%, transparent);
+}
+
+/* ---- The sheet ---- */
+.sheet {
+  position: relative;
+  padding: var(--space-6) var(--space-5) var(--space-5);
+  background: var(--ep-paper);
+  border: 1px solid #d5e6f3;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 5px 0 #d8e9f5;
+}
+
+.rings {
+  position: absolute;
+  top: -0.85rem;
+  left: 7%;
+  right: 7%;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.rings span {
+  width: 0.95rem;
+  height: 1.75rem;
+  border: 3px solid #d7a24a;
+  border-radius: 50%;
+  transform: rotate(-14deg);
+}
+
+.sheetHead,
+.toolbar,
+.dayBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #2a62a8;
+}
+
+.planName {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--color-ink);
+  overflow-wrap: anywhere;
+}
+
+.planMeta {
+  margin: 0.4rem 0 0;
+  color: var(--ep-slate);
+}
+
+.planActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.toolbar { margin-top: var(--space-5); }
+
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  border-radius: 1rem;
+  background: #f2f7fc;
+}
+
+.view {
+  padding: 0.55rem 0.85rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--tab-ink);
+  background: var(--tab-wash);
+  border: 1px solid var(--tab-edge);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 0 var(--tab-edge);
+  cursor: pointer;
+}
+
+.view-all { --tab-ink: #14558f; --tab-wash: #dcf0ff; --tab-edge: #a5d0f0; --tab-solid: #1660b3; }
+.view-month { --tab-ink: #5a359f; --tab-wash: #e9dffb; --tab-edge: #c8b1ee; --tab-solid: #7140bd; }
+.view-week { --tab-ink: #17693f; --tab-wash: #dcf6e6; --tab-edge: #a3dcbb; --tab-solid: #17754a; }
+.view-day { --tab-ink: #7d4d05; --tab-wash: #fff0cf; --tab-edge: #ecce8d; --tab-solid: #9a5410; }
+
+.view[aria-pressed='true'] {
+  color: var(--color-on-primary);
+  background: var(--tab-solid);
+  border-color: var(--tab-solid);
+  box-shadow: 0 2px 0 color-mix(in srgb, var(--tab-solid) 70%, var(--color-ink));
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.arrow {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 2.4rem;
+  font-size: 1.1rem;
+  color: #14558f;
+  background: var(--ep-sky);
+  border: 1px solid var(--ep-sky-edge);
+  border-radius: 0.75rem;
+  cursor: pointer;
+}
+
+.arrow:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.hint {
+  margin: var(--space-4) 0 0;
+  padding: 0.7rem 1rem;
+  font-size: 0.85rem;
+  background: var(--ep-sky);
+  border-left: 4px solid #2f9fdc;
+  border-radius: 0.75rem;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0.9rem 0;
+  font-size: 0.78rem;
+  color: var(--ep-slate);
+}
+
+.keyExam,
+.keyRevision {
+  width: 0.9rem;
+  height: 0.9rem;
+  border-radius: 0.25rem;
+}
+
+.keyExam { background: #e2e7fd; border: 2px solid #5468c9; }
+.keyRevision { margin-left: 0.4rem; background: #effaf5; border: 2px dashed #23804f; }
+
+/* ---- Subjects ---- */
+.tone-indigo { --tone: #aab9fb; --tone-edge: #3953bd; --tone-wash: #eef1ff; }
+.tone-mint { --tone: #7ce0c7; --tone-edge: #0b7560; --tone-wash: #e6f9f3; }
+.tone-pink { --tone: #f79fc3; --tone-edge: #b02462; --tone-wash: #fdebf3; }
+.tone-orange { --tone: #ffbd8a; --tone-edge: #a84a12; --tone-wash: #fff0e4; }
+.tone-yellow { --tone: #ffe07d; --tone-edge: #7c5f08; --tone-wash: #fff8dc; }
+.tone-sky { --tone: #82d5f6; --tone-edge: #0b6b91; --tone-wash: #e5f6fd; }
+.tone-violet { --tone: #cdb1f7; --tone-edge: #6431ac; --tone-wash: #f3ebfe; }
+.tone-lime { --tone: #bce28a; --tone-edge: #47701a; --tone-wash: #f1f9e5; }
+
+/* ---- Weeks and months ---- */
+.gridScroll {
+  overflow-x: auto;
+  border: 1px solid var(--ep-line);
+  border-radius: 1rem;
+}
+
+.month {
+  width: 100%;
+  min-width: 62rem;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.month thead th {
+  padding: 0.9rem 0.5rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: linear-gradient(#daf0ff, #cae6fb);
+}
+
+.month th + th,
+.month td { border-left: 1px solid var(--ep-line); }
+
+.month tbody tr { border-top: 1px solid var(--ep-line); }
+
+.weekHead { width: 4.5rem; }
+
+.weekCell {
+  background: #f1f8fe;
+  vertical-align: middle;
+}
+
+.weekCell button {
+  padding: 0.4rem 0.2rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #14558f;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.dayCell {
+  position: relative;
+  height: 9rem;
+  padding: 0.5rem;
+  vertical-align: top;
+}
+
+.dayCell:hover { box-shadow: inset 0 0 0 2px #b9d9f0; }
+
+.weekend { background: #faf9f7; }
+.outside { background: #eef1f5; }
+.today { box-shadow: inset 0 0 0 2px #2f9fdc; }
+
+.dayHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.4rem;
+}
+
+.dayOpen,
+.columnOpen {
+  padding: 0.2rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ep-navy);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+/* The whole cell opens the day; what sits on it stays on top and keeps its own click. */
+.dayOpen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.plus {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  color: #14558f;
+  background: #d9eeff;
+  border: 1px solid #a9d1ef;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.examCard {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  margin-bottom: 0.4rem;
+  padding: 0.6rem 0.5rem 0.6rem 0.55rem;
+  text-align: left;
+  color: var(--color-ink);
+  background: var(--tone);
+  border: 1px solid var(--tone-edge);
+  border-left-width: 5px;
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+
+.examBadge,
+.blockBadge {
+  justify-self: start;
+  padding: 0.1rem 0.4rem;
+  font-size: 0.6rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 0.25rem;
+}
+
+.examBadge { color: var(--color-on-primary); background: var(--tone-edge); }
+
+.examName {
+  display: flex;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+}
+
+.examName strong,
+.blockTitle strong { font-weight: 600; overflow-wrap: anywhere; }
+
+.examPaper { font-size: 0.78rem; overflow-wrap: anywhere; }
+
+.examTime {
+  display: grid;
+  gap: 0.3rem;
+  justify-items: start;
+  padding-top: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-top: 1px solid color-mix(in srgb, var(--tone-edge) 35%, transparent);
+}
+
+.examLength {
+  padding: 0.1rem 0.4rem;
+  background: color-mix(in srgb, var(--color-surface) 55%, transparent);
+  border-radius: 0.3rem;
+}
+
+.revisionPill {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  padding: 0.4rem 0.5rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-align: left;
+  color: #1c4f3c;
+  background: #f3fbf8;
+  border: 1px dashed #74b79c;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.gridNote { margin: 0.9rem 0 0; font-size: 0.78rem; color: var(--ep-slate); }
+
+.footNote {
+  margin: var(--space-5) 0 0;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--ep-slate);
+}
+
+.notice {
+  margin-top: var(--space-5);
+  padding: var(--space-6);
+  background: var(--ep-paper);
+  border: 1px solid #d5e6f3;
+  border-radius: var(--radius-xl);
+}
+
+/* ---- Hours ---- */
+.dayBar {
+  margin-bottom: var(--space-3);
+  padding: 0.9rem 1rem;
+  background: var(--ep-sky);
+  border: 1px solid var(--ep-sky-edge);
+  border-radius: 1rem;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.65rem 0.9rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #14558f;
+  background: #d5ecff;
+  border: 1px solid #b1d6f1;
+  border-radius: 0.8rem;
+  cursor: pointer;
+}
+
+.dayTitle { text-align: center; }
+.dayTitle h3 { margin: 0; font-size: 1.05rem; font-weight: 600; }
+.dayTitle p { margin: 0.2rem 0 0; font-size: 0.8rem; color: var(--ep-slate); }
+
+.time {
+  --hour: 5.25rem;
+  display: grid;
+  grid-template-columns: 5rem repeat(var(--days), minmax(0, 1fr));
+  min-width: 62rem;
+}
+
+.timeSingle { --hour: 4.5rem; min-width: 24rem; }
+
+.timeHead,
+.columnHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.3rem;
+  min-height: 3.1rem;
+  padding: 0.4rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: linear-gradient(#daf0ff, #cae6fb);
+}
+
+.columnHead,
+.column,
+.anyTimeCell { border-left: 1px solid var(--ep-line); }
+
+.anyTime,
+.anyTimeCell { padding: 0.5rem; border-bottom: 1px solid var(--ep-line); }
+.anyTime { font-size: 0.75rem; font-weight: 600; color: var(--ep-slate); }
+.anyTimeCell { display: grid; gap: 0.4rem; align-content: start; }
+
+.hourLabels > div {
+  height: var(--hour);
+  padding: 0.35rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ep-slate);
+  border-bottom: 1px solid var(--ep-line);
+}
+
+.column {
+  position: relative;
+  height: calc(var(--hour) * var(--hours));
+  background-image: linear-gradient(to bottom, transparent calc(100% - 1px), var(--ep-line) calc(100% - 1px));
+  background-size: 100% var(--hour);
+}
+
+.slot {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  width: 100%;
+  height: var(--hour);
+  padding: 0 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--ep-teal-deep);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.slot:hover,
+.slot:focus-visible { background: #c9f5e8; }
+
+.block {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  width: 100%;
+  padding: 0.4rem 0.6rem;
+  overflow: hidden;
+  font-size: 0.68rem;
+  line-height: 1.3;
+  text-align: left;
+  color: var(--color-ink);
+  border-radius: 0.6rem;
+  cursor: pointer;
+}
+
+.column .block {
+  --room: 100%;
+  position: absolute;
+  top: calc(var(--start) * var(--hour));
+  left: calc(var(--room) * var(--lane) / var(--lanes) + 2px);
+  width: calc(var(--room) / var(--lanes) - 4px);
+  height: calc(var(--length) * var(--hour));
+  min-height: 1.6rem;
+}
+
+/* The day view keeps the right edge clear, so every hour still offers "Add revision". */
+.timeSingle .column .block { --room: calc(100% - 8.5rem); padding-inline: 0.9rem; justify-content: center; font-size: 0.78rem; }
+.timeSingle .blockTitle { font-size: 0.88rem; }
+.timeSingle .blockTime { flex-direction: row; gap: 0.5rem; }
+
+.examBlock { background: var(--tone); border: 1px solid var(--tone-edge); border-left-width: 4px; }
+.revisionBlock { background: var(--tone-wash); border: 2px dashed var(--tone-edge); }
+.blockDone { opacity: 0.65; }
+.blockDone strong { text-decoration: line-through; }
+
+.blockTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.1rem 0.3rem;
+  font-size: 0.74rem;
+}
+
+.blockBadge { padding: 0 0.25rem; font-size: 0.52rem; background: color-mix(in srgb, var(--color-surface) 65%, transparent); border: 1px solid var(--tone-edge); }
+.blockDetail { overflow-wrap: anywhere; }
+.blockTime { display: flex; flex-direction: column; font-weight: 600; }
+
+/* ---- Dialogs ---- */
+
+/* The form scrolls, not the panel, so a scrollbar never squares off the panel's round corners. */
+.dialog { display: flex; flex-direction: column; overflow: hidden; }
+.dialog > * { flex: none; }
+.dialog > :has(> .form) {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin-bottom: var(--space-2);
+  scrollbar-width: thin;
+  scrollbar-color: var(--ep-sky-edge) transparent;
+}
+
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
+.formPair { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4) var(--space-3); }
+.formWhen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4) var(--space-3); }
+.formWhen > :first-child { grid-column: 1 / -1; }
+
+@media (min-width: 40rem) {
+  .formPair:has(> :nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .formWhen { grid-template-columns: 1.25fr 1fr 1fr; }
+  .formWhen > :first-child { grid-column: auto; }
+}
+
+/* Safari on an iPhone gives date and time boxes a width of their own, wider than the form. */
+.form :is(input[type='date'], input[type='time']) {
+  min-width: 0;
+  max-width: 100%;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.form :is(input[type='date'], input[type='time'])::-webkit-date-and-time-value { text-align: left; }
+
+.formNotice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  font-size: 0.85rem;
+  color: var(--ep-slate);
+}
+.formText, .formHint { margin: 0; }
+.formHint { font-size: 0.8rem; color: var(--ep-slate); }
+.formError { margin: 0; font-size: 0.85rem; font-weight: 600; color: #b01c1c; }
+
+.formActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.save { margin-left: auto; }
+
+.remove,
+.doneToggle {
+  padding: 0.65rem 1rem;
+  font-weight: 600;
+  font-size: 0.85rem;
+  border-radius: 0.8rem;
+  cursor: pointer;
+}
+
+.remove { color: #a3284f; background: #fde3ea; border: 1px solid #f2b2c6; }
+.doneToggle { color: var(--ep-teal-deep); background: #e6f9f3; border: 1px solid #8fd3c0; }
+
+.page :is(button, a, [tabindex]):focus-visible,
+.dialog :is(button, a):focus-visible {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .tab { flex: 1 1 100%; }
+  .sheet { padding-inline: var(--space-3); }
+  .planActions > *, .dayBar > * { flex: 1 1 40%; }
+  .dayTitle { order: -1; flex-basis: 100%; }
+  .timeSingle { min-width: 0; grid-template-columns: 4rem minmax(0, 1fr); }
+  .timeSingle .column .block { --room: calc(100% - 3rem); }
+  .timeSingle .blockTime { flex-direction: column; gap: 0; }
+  .slot { padding: 0 0.5rem; }
+  .slot span { width: 1ch; overflow: hidden; white-space: nowrap; }
+}
+
+/* ---- Paper ---- */
+@page exam-plan {
+  size: A4 landscape;
+  margin: 10mm;
+}
+
+@media print {
+  :global(body[data-printing='exam-plan']) { page: exam-plan; visibility: hidden; background: none; }
+
+  /* Hidden is not gone: what is left in the flow would print as blank pages after the plan. */
+  :global(body[data-printing='exam-plan']) :global(:is(header, footer)),
+  :global(body[data-printing='exam-plan']) .page > :not(.sheet) { display: none; }
+
+  :global(body[data-printing='exam-plan']) .page { min-height: 0; padding: 0; }
+
+  :global(body[data-printing='exam-plan']) .sheet {
+    visibility: visible;
+    position: absolute;
+    inset: 0 0 auto;
+    padding: 0;
+    border: 0;
+    box-shadow: none;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  :global(body[data-printing='exam-plan']) :is(.rings, .planActions, .views, .hint, .gridNote, .plus) { display: none; }
+  :global(body[data-printing='exam-plan']) .gridScroll { overflow: visible; }
+  :global(body[data-printing='exam-plan']) .month { min-width: 0; }
+  :global(body[data-printing='exam-plan']) .month tr { break-inside: avoid; }
+  :global(body[data-printing='exam-plan']) .dayCell { height: 4rem; padding: 0.25rem; }
+  :global(body[data-printing='exam-plan']) .toolbar { margin-top: 0.5rem; }
+  :global(body[data-printing='exam-plan']) .month thead th { padding: 0.3rem; }
+  :global(body[data-printing='exam-plan']) .weekHead { width: 3.5rem; }
+  :global(body[data-printing='exam-plan']) .examCard { gap: 0.15rem; padding: 0.25rem 0.35rem; }
+  :global(body[data-printing='exam-plan']) .examName { font-size: 0.72rem; }
+  :global(body[data-printing='exam-plan']) :is(.examPaper, .examTime, .revisionPill) { font-size: 0.6rem; }
+  :global(body[data-printing='exam-plan']) .examTime { padding-top: 0.15rem; }
+  :global(body[data-printing='exam-plan']) .revisionPill { padding: 0.2rem 0.3rem; }
+}
+
+
+@media (prefers-reduced-motion: no-preference) {
+  .examCard,
+  .tab,
+  .plus { transition: transform var(--duration-fast) var(--ease-standard), box-shadow var(--duration-fast) var(--ease-standard); }
+  .examCard:hover { transform: translateY(-2px); box-shadow: 0 8px 18px color-mix(in srgb, var(--tone-edge) 28%, transparent); }
+  .tab:hover { transform: translateY(-2px); }
+  .plus:hover { transform: scale(1.12); }
+}

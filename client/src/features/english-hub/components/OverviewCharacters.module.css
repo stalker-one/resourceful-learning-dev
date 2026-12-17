@@ -1,0 +1,154 @@
+.wrap {
+  overflow: hidden;
+  border: 1px solid #ece4f6;
+  border-radius: 1.25rem;
+  background: #fff;
+  box-shadow: 0 10px 28px rgb(43 16 72 / 5%);
+}
+
+.head,
+.headWithArt {
+  position: relative;
+  background:
+    radial-gradient(circle at 78% 20%, rgb(120 70 40 / 0.35), transparent 42%),
+    linear-gradient(115deg, #120c1f 0%, #1a1028 48%, #0d1a14 100%);
+  color: #f7f2ff;
+  overflow: hidden;
+}
+
+.head {
+  padding: 1.35rem 1.35rem 1.25rem;
+}
+
+.headWithArt {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(7rem, 0.75fr);
+  align-items: stretch;
+  min-height: 10rem;
+}
+
+.headCopy {
+  padding: 1.35rem 1.35rem 1.25rem;
+  min-width: 0;
+}
+
+.headArt {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 10rem;
+  object-fit: cover;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgb(247 242 255 / 0.62);
+}
+
+.head h2,
+.headCopy h2 {
+  margin: 0.35rem 0 0;
+  font-size: 1.65rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.head > p:last-child,
+.headCopy > p:last-child {
+  margin: 0.45rem 0 0;
+  max-width: 40rem;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: rgb(247 242 255 / 0.72);
+}
+
+@media (max-width: 40rem) {
+  .headWithArt {
+    grid-template-columns: 1fr;
+  }
+
+  .headArt {
+    min-height: 8rem;
+    max-height: 11rem;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 1.15rem 1rem;
+  margin: 0;
+  padding: 1.15rem 1.2rem 1.25rem;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  min-width: 0;
+}
+
+.portrait,
+.portraitEmpty {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 0.9rem;
+  object-fit: cover;
+  background: #120c1f;
+}
+
+.portraitEmpty {
+  background:
+    radial-gradient(circle at 35% 25%, rgb(255 255 255 / 0.12), transparent 42%),
+    linear-gradient(160deg, #2a1a18, #120c1f 60%, #1a1028);
+}
+
+.copy {
+  min-width: 0;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1f1833;
+}
+
+.crown {
+  width: 0.95rem;
+  height: 0.95rem;
+  flex: 0 0 auto;
+  color: #c4a574;
+}
+
+.role {
+  margin: 0.2rem 0 0;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8a7aa8;
+}
+
+.blurb {
+  margin: 0.3rem 0 0;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: #5c5472;
+}
+
+@media (max-width: 40rem) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

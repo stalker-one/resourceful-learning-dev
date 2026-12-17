@@ -1,0 +1,124 @@
+/* Lesson Evaluations (slide 34). */
+
+.message {
+  margin: 0 0 1rem;
+  padding: 0.625rem 0.875rem;
+  border-radius: var(--ls-radius-sm);
+  background: var(--ls-green-soft);
+  color: var(--ls-green);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search svg {
+  position: absolute;
+  left: 0.625rem;
+  color: var(--ls-muted);
+}
+
+.search input {
+  min-width: 15rem;
+  padding-left: 2rem;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 0.875rem;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--ls-line);
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  min-width: 0;
+}
+
+.title {
+  color: var(--ls-ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.title:hover,
+.title:focus-visible {
+  color: var(--ls-purple);
+  text-decoration: underline;
+}
+
+.meta {
+  color: var(--ls-muted);
+  font-size: 0.8125rem;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+  margin-top: 0.25rem;
+  color: var(--ls-text);
+  font-size: 0.8125rem;
+}
+
+.notes {
+  overflow: hidden;
+  color: var(--ls-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.used {
+  color: var(--ls-purple);
+  font-weight: 600;
+}
+
+@media (max-width: 47.99rem) {
+  .row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .row > :nth-child(n + 3) {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .search input {
+    min-width: 0;
+  }
+}

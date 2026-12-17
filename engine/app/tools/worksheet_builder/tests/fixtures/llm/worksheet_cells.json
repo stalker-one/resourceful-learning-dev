@@ -1,0 +1,143 @@
+{
+  "kind": "json",
+  "model": "gemini-2.5-flash",
+  "usage": {
+    "input_tokens": 1290,
+    "output_tokens": 870,
+    "thinking_tokens": 0
+  },
+  "latency_ms": 5800,
+  "value": {
+    "title": "The processes of living organisms",
+    "subtitle": "Biology - Year 7",
+    "objectives": [
+      "Describe the seven life processes",
+      "Apply MRS GREN to decide if something is alive"
+    ],
+    "workedExample": {
+      "problem": "A car moves and uses fuel. Is it alive?",
+      "steps": [
+        "Check each life process",
+        "It does not grow, reproduce or respond as organisms do"
+      ],
+      "answer": "No - it fails most of the seven processes"
+    },
+    "sections": [
+      {
+        "id": "A",
+        "title": "Core practice",
+        "instruction": "Answer every question.",
+        "marksEach": "1 mark each",
+        "questions": [
+          {
+            "id": "q1",
+            "type": "mcq",
+            "stem": "Which life process is described by getting rid of waste products?",
+            "latex": false,
+            "marks": 1,
+            "difficulty": "foundation",
+            "answer": "Excretion",
+            "solution": [
+              "Excretion removes waste made by cells"
+            ],
+            "topicRef": 827,
+            "options": [
+              "Excretion",
+              "Respiration",
+              "Nutrition",
+              "Sensitivity"
+            ],
+            "correctIndex": 0
+          },
+          {
+            "id": "q2",
+            "type": "short",
+            "stem": "Name the process by which organisms release energy from food.",
+            "latex": false,
+            "marks": 1,
+            "difficulty": "foundation",
+            "answer": "Respiration",
+            "solution": [
+              "Respiration happens in every living cell"
+            ],
+            "topicRef": 827
+          },
+          {
+            "id": "q3",
+            "type": "short",
+            "stem": "Give one example of sensitivity in a plant.",
+            "latex": false,
+            "marks": 1,
+            "difficulty": "foundation",
+            "answer": "A plant growing towards light",
+            "solution": [
+              "Plants respond to light, gravity and touch"
+            ],
+            "topicRef": 827
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "title": "Problem solving",
+        "instruction": "Show your working.",
+        "marksEach": "2 marks each",
+        "questions": [
+          {
+            "id": "q4",
+            "type": "short",
+            "stem": "Explain why a flame is not alive, even though it moves and uses oxygen.",
+            "latex": false,
+            "marks": 2,
+            "difficulty": "higher",
+            "answer": "It does not grow in a controlled way, reproduce with genetic material, excrete, or respond to its surroundings",
+            "solution": [
+              "Compare each process",
+              "Movement alone is not enough"
+            ],
+            "topicRef": 827
+          },
+          {
+            "id": "q5",
+            "type": "short",
+            "stem": "Describe the difference between growth and reproduction.",
+            "latex": false,
+            "marks": 2,
+            "difficulty": "higher",
+            "answer": "Growth is an organism getting larger; reproduction is making new organisms",
+            "solution": [
+              "Growth: same organism",
+              "Reproduction: new individuals"
+            ],
+            "topicRef": 827
+          }
+        ]
+      },
+      {
+        "id": "C",
+        "title": "Challenge",
+        "instruction": "Stretch yourself.",
+        "marksEach": "3 marks",
+        "questions": [
+          {
+            "id": "q6",
+            "type": "short",
+            "stem": "A virus can reproduce only inside a host cell and does not respire. Using the seven life processes, argue whether a virus should be classed as living.",
+            "latex": false,
+            "marks": 3,
+            "difficulty": "higher",
+            "answer": "It fails respiration, nutrition, growth and excretion on its own, so most biologists class it as non-living",
+            "solution": [
+              "List which processes it meets",
+              "Weigh the evidence"
+            ],
+            "topicRef": 827
+          }
+        ]
+      }
+    ],
+    "footer": {
+      "challengeYourself": "Find an object at home that meets three of the seven life processes but is not alive."
+    }
+  }
+}

@@ -1,0 +1,234 @@
+/*
+ * The library, a row per key stage (#1052).
+ *
+ * Everything here is the row furniture — the cards themselves are `DeckCard` and bring their own
+ * grid, so this file never sizes a card.
+ */
+
+/*
+ * The two strips, to the right of the heading and stacked (#1052).
+ *
+ * Levels on top, subjects under them, both ending flush with the right edge — so they read as
+ * the header's controls rather than as a third row of the header.
+ */
+.filters {
+  display: grid;
+  flex: 0 1 auto;
+  gap: 0.35rem;
+  justify-items: end;
+}
+
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+/* On a narrow screen they go back under the heading and read left to right. */
+@media (max-width: 62rem) {
+  .filters {
+    justify-items: start;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+
+  .strip {
+    justify-content: flex-start;
+  }
+}
+
+.pill {
+  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: color-mix(in srgb, var(--color-ink) 78%, #ffffff);
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease,
+    color 120ms ease;
+}
+
+.pill:hover {
+  border-color: color-mix(in srgb, var(--color-primary) 45%, #ffffff);
+  color: var(--color-ink);
+}
+
+.pillOn {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+/* --- a row ---------------------------------------------------------------- */
+
+/*
+ * A row: the key-stage card, then its decks (#1052).
+ *
+ * One grid of nine, not a heading above a grid of eight — the tile is a cell like any other, so
+ * it is exactly as tall as the cards beside it however their titles wrap.
+ */
+.row {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 6fr);
+  align-items: stretch;
+  margin-top: 1.4rem;
+}
+
+.rowDecks {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+@media (max-width: 86rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 5fr);
+  }
+
+  .rowDecks {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 68rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 4fr);
+  }
+
+  .rowDecks {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Below this the tile goes full width above its decks rather than becoming a sliver. */
+@media (max-width: 48rem) {
+  .row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .rowDecks {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 34rem) {
+  .rowDecks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/*
+ * The tile. One colour per key stage so the rows are told apart at a glance from the side of the
+ * page, the way the design has them.
+ */
+/*
+ * The tile, with a mark of its own (#1052 polish).
+ *
+ * A deeper gradient than the first cut — the 16%/6% wash was close enough to white that the
+ * tile read as an empty cell at the start of the row rather than as the thing naming it. The
+ * mark sits on a disc of the same colour, so the tile matches the deck cards beside it: a
+ * coloured block at the top, words under it, the action at the foot.
+ */
+.levelCard {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  justify-content: center;
+  padding: 1rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--level) 38%, #ffffff);
+  border-radius: 16px;
+  background: linear-gradient(
+    155deg,
+    color-mix(in srgb, var(--level) 26%, #ffffff) 0%,
+    color-mix(in srgb, var(--level) 10%, #ffffff) 55%,
+    #ffffff 100%
+  );
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 60%);
+}
+
+.levelMark {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  margin-bottom: 0.35rem;
+  border: 1px solid color-mix(in srgb, var(--level) 30%, #ffffff);
+  border-radius: 12px;
+  background: #ffffff;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.level-ks1 {
+  --level: #16a34a;
+}
+
+.level-ks2 {
+  --level: #d97706;
+}
+
+.level-ks3 {
+  --level: #7c3aed;
+}
+
+/*
+ * Keyed on the hub's code, not the label (#1096). This was `.level-gcse` and never matched,
+ * because the class is built from the code we query by — and that is KS4.
+ */
+.level-ks4 {
+  --level: #2563eb;
+}
+
+.level-ks5 {
+  --level: #db2777;
+}
+
+.levelName {
+  margin: 0;
+  color: color-mix(in srgb, var(--level) 72%, #000000);
+  font-size: 1.2rem;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+}
+
+.levelCount {
+  color: color-mix(in srgb, var(--color-ink) 70%, #ffffff);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.viewAll {
+  display: inline-flex;
+  gap: 0.3rem;
+  align-self: flex-start;
+  align-items: center;
+  margin-top: 0.45rem;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--level, var(--color-primary)) 40%, #ffffff);
+  border-radius: 999px;
+  background: #ffffff;
+  color: color-mix(in srgb, var(--level, var(--color-primary)) 70%, #000000);
+  font-size: 0.76rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.viewAll:hover {
+  border-color: var(--level, var(--color-primary));
+  background: color-mix(in srgb, var(--level, var(--color-primary)) 10%, #ffffff);
+}
+
+.empty {
+  margin: 1.5rem 0;
+  color: var(--color-ink-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+}
