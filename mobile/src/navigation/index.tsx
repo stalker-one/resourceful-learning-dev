@@ -1,0 +1,71 @@
+import React from 'react';
+import { ActivityIndicator, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { Ionicons } from '@expo/vector-icons';
+import { useAuth } from '../auth/AuthContext';
+import { colors, font } from '../theme';
+import type { AuthStackParams, TabParams } from './types';
+import WelcomeScreen from '../screens/WelcomeScreen';
+import LoginScreen from '../screens/LoginScreen';
+import HomeScreen from '../screens/HomeScreen';
+import { AskRileyScreen, ExploreScreen, LearnScreen } from '../screens/ComingSoonScreens';
+import ProfileScreen from '../screens/ProfileScreen';
+
+const Auth = createNativeStackNavigator<AuthStackParams>();
+const Tabs = createBottomTabNavigator<TabParams>();
+
+const icons: Record<keyof TabParams, [string, string]> = {
+  Home: ['home', 'home-outline'],
+  Learn: ['book', 'book-outline'],
+  AskRiley: ['chatbubble-ellipses', 'chatbubble-ellipses-outline'],
+  Explore: ['compass', 'compass-outline'],
+  Profile: ['person', 'person-outline'],
+};
+
+function MainTabs() {
+  return (
+    <Tabs.Navigator
+      screenOptions={({ route }) => ({
+        headerShown: false,
+        tabBarActiveTintColor: colors.blue,
+        tabBarInactiveTintColor: colors.muted,
+        tabBarLabelStyle: { fontFamily: font.semibold, fontSize: 12 },
+        tabBarStyle: { borderTopColor: colors.border, height: 64, paddingBottom: 8, paddingTop: 6 },
+        tabBarIcon: ({ focused, color, size }) => (
+          <Ionicons name={icons[route.name][focused ? 0 : 1] as any} size={size} color={color} />
+        ),
+      })}
+    >
+      <Tabs.Screen name="Home" component={HomeScreen} />
+      <Tabs.Screen name="Learn" component={LearnScreen} />
+      <Tabs.Screen name="AskRiley" component={AskRileyScreen} options={{ title: 'Ask Riley' }} />
+      <Tabs.Screen name="Explore" component={ExploreScreen} />
+      <Tabs.Screen name="Profile" component={ProfileScreen} />
+    </Tabs.Navigator>
+  );
+}
+
+export default function RootNavigator() {
+  const { user, loading } = useAuth();
+  if (loading) {
+    return (
+      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bg }}>
+        <ActivityIndicator color={colors.blue} />
+      </View>
+    );
+  }
+  return (
+    <NavigationContainer>
+      {user ? (
+        <MainTabs />
+      ) : (
+        <Auth.Navigator screenOptions={{ headerShown: false }}>
+          <Auth.Screen name="Welcome" component={WelcomeScreen} />
+          <Auth.Screen name="Login" component={LoginScreen} />
+        </Auth.Navigator>
+      )}
+    </NavigationContainer>
+  );
+}
