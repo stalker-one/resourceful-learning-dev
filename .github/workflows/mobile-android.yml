@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   apk:
@@ -30,7 +31,15 @@ jobs:
       - run: npx expo prebuild --platform android --no-install
       - name: Build release APK
         working-directory: mobile/android
-        run: ./gradlew assembleRelease --no-daemon
+        shell: bash
+        run: ./gradlew assembleRelease --no-daemon 2>&1 | tee ../gradle.log
+      - name: Report build errors on issue 1
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { echo "Android APK build failed (run ${{ github.run_id }}). Last lines of the Gradle log:"; echo '```'; grep -nE "What went wrong|FAILED|error:|Execution failed" -A8 gradle.log | head -60; echo '```'; } > report.md
+          gh issue comment 1 --body-file report.md
       - name: Name the APK
         run: cp android/app/build/outputs/apk/release/app-release.apk resourceful-learning-${GITHUB_REF_NAME//\//-}.apk
       - uses: actions/upload-artifact@v4
