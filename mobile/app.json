@@ -9,7 +9,7 @@
     "splash": { "image": "./assets/splash.png", "resizeMode": "contain", "backgroundColor": "#FFFFFF" },
     "android": {
       "package": "com.resourcefullearning.app",
-      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#0B3FA8" },
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive-icon.png", "backgroundColor": "#0A3CA6" },
       "permissions": ["CAMERA"]
     },
     "extra": { "apiBaseUrl": "https://learning.resourcefullearning.co.uk/api" }
