@@ -33,7 +33,7 @@ export default function LoginScreen({ route }: { route?: { params?: { mode?: 'ne
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, justifyContent: 'center' }}>
         <H1>{route?.params?.mode === 'new' ? 'Let’s get you started' : 'Welcome back'}</H1>
         <Body style={{ marginTop: space.sm, marginBottom: space.xl }}>
-          {route?.params?.mode === 'new' ? 'Accounts are created on resourcefullearning.com. Once you have one, sign in here with the same details.' : 'Use the same email and password as on the website. Your progress comes with you.'}
+          {route?.params?.mode === 'new' ? 'Accounts are created on learning.resourcefullearning.co.uk. Once you have one, sign in here with the same details.' : 'Use the same email and password as on the website. Your progress comes with you.'}
         </Body>
         <TextInput
           style={s.input}

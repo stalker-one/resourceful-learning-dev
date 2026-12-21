@@ -7,7 +7,7 @@ import { keyStageOf, useProfile, yearLabel } from '../profile/ProfileContext';
 import { colors, font, radius, space } from '../theme';
 
 // TODO(api): Daily 5 progress, Continue Learning and Coming Up come from the server once the
-// student dashboard endpoint exists (docs/mobile/BACKEND_CHANGES.md #4). Layout follows slides 10-13.
+// student dashboard endpoint exists (see "Where subscription status, year group and key stage come from" in docs/mobile/AUTH_CONTRACT.md). Layout follows slides 10-13.
 const SUBJECT_META: Record<string, { icon: string; color: string }> = {
   Maths: { icon: 'calculator-outline', color: '#38B6FF' }, English: { icon: 'book-outline', color: '#E9446A' },
   Science: { icon: 'flask-outline', color: colors.purple }, Chemistry: { icon: 'flask-outline', color: colors.purple },

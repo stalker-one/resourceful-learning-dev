@@ -20,5 +20,5 @@ Set the API in `app.json` -> `expo.extra.apiBaseUrl` (must end in `/api`).
 Done: project setup, theme, secure token storage, API client (single-flight refresh, never retries a spent
 refresh token), login, welcome, tab navigation, GCSE-style Home screen (placeholder data).
 Next: onboarding, Learn hub + Skills Quest, Ask Riley + scanner, Explore, Profile/planner/streaks.
-Blocked on backend: year group / key stage / subjects (BACKEND_CHANGES.md #4).
+Blocked on backend: year group / key stage / subjects (see docs/mobile/AUTH_CONTRACT.md).
 Needs from designer: icon.png, splash.png, adaptive-icon.png and mascot art in `assets/`.

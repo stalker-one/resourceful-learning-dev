@@ -4,7 +4,7 @@ import { useAuth } from '../auth/AuthContext';
 import type { KeyStage } from '../theme';
 
 // TODO(api): the server does not store year group, goals or reminder choices for students yet
-// (docs/mobile/BACKEND_CHANGES.md #4). Until it does, they are kept on the device, per account.
+// (see "Where subscription status, year group and key stage come from" in docs/mobile/AUTH_CONTRACT.md). Until it does, they are kept on the device, per account.
 export type LocalProfile = {
   onboarded: boolean;
   yearGroup: number; // 1-13
