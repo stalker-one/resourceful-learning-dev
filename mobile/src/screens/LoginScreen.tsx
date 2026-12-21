@@ -5,7 +5,7 @@ import { Body, H1, PrimaryButton } from '../components/ui';
 import { loginErrorMessage, useAuth } from '../auth/AuthContext';
 import { colors, font, radius, space } from '../theme';
 
-export default function LoginScreen() {
+export default function LoginScreen({ route }: { route?: { params?: { mode?: 'new' | 'existing' } } }) {
   const { signIn } = useAuth();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -31,9 +31,9 @@ export default function LoginScreen() {
   return (
     <SafeAreaView style={s.root}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, justifyContent: 'center' }}>
-        <H1>Welcome back</H1>
+        <H1>{route?.params?.mode === 'new' ? 'Let’s get you started' : 'Welcome back'}</H1>
         <Body style={{ marginTop: space.sm, marginBottom: space.xl }}>
-          Use the same email and password as on the website. Your progress comes with you.
+          {route?.params?.mode === 'new' ? 'Accounts are created on resourcefullearning.com. Once you have one, sign in here with the same details.' : 'Use the same email and password as on the website. Your progress comes with you.'}
         </Body>
         <TextInput
           style={s.input}

@@ -1,5 +1,4 @@
-import React from 'react';
-import { ActivityIndicator, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
@@ -12,6 +11,9 @@ import LoginScreen from '../screens/LoginScreen';
 import HomeScreen from '../screens/HomeScreen';
 import { AskRileyScreen, ExploreScreen, LearnScreen } from '../screens/ComingSoonScreens';
 import ProfileScreen from '../screens/ProfileScreen';
+import SplashScreen from '../screens/SplashScreen';
+import OnboardingScreen from '../screens/OnboardingScreen';
+import { useProfile } from '../profile/ProfileContext';
 
 const Auth = createNativeStackNavigator<AuthStackParams>();
 const Tabs = createBottomTabNavigator<TabParams>();
@@ -49,13 +51,11 @@ function MainTabs() {
 
 export default function RootNavigator() {
   const { user, loading } = useAuth();
-  if (loading) {
-    return (
-      <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.bg }}>
-        <ActivityIndicator color={colors.blue} />
-      </View>
-    );
-  }
+  const { profile, ready } = useProfile();
+  const [minSplash, setMinSplash] = useState(true);
+  useEffect(() => { const t = setTimeout(() => setMinSplash(false), 1400); return () => clearTimeout(t); }, []);
+  if (loading || minSplash || (user && !ready)) return <SplashScreen />;
+  if (user && !profile.onboarded) return <OnboardingScreen />;
   return (
     <NavigationContainer>
       {user ? (
