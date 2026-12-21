@@ -5,11 +5,15 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../auth/AuthContext';
 import { colors, font } from '../theme';
-import type { AuthStackParams, TabParams } from './types';
+import type { AuthStackParams, LearnStackParams, TabParams } from './types';
 import WelcomeScreen from '../screens/WelcomeScreen';
 import LoginScreen from '../screens/LoginScreen';
 import HomeScreen from '../screens/HomeScreen';
-import { AskRileyScreen, ExploreScreen, LearnScreen } from '../screens/ComingSoonScreens';
+import { AskRileyScreen, ExploreScreen } from '../screens/ComingSoonScreens';
+import LearnHome from '../screens/learn/LearnHome';
+import SubjectScreen from '../screens/learn/SubjectScreen';
+import UnitScreen from '../screens/learn/UnitScreen';
+import TopicScreen from '../screens/learn/TopicScreen';
 import ProfileScreen from '../screens/ProfileScreen';
 import SplashScreen from '../screens/SplashScreen';
 import OnboardingScreen from '../screens/OnboardingScreen';
@@ -17,6 +21,18 @@ import { useProfile } from '../profile/ProfileContext';
 
 const Auth = createNativeStackNavigator<AuthStackParams>();
 const Tabs = createBottomTabNavigator<TabParams>();
+const LearnStack = createNativeStackNavigator<LearnStackParams>();
+
+function LearnNavigator() {
+  return (
+    <LearnStack.Navigator screenOptions={{ headerShown: false }}>
+      <LearnStack.Screen name="LearnHome" component={LearnHome} />
+      <LearnStack.Screen name="Subject" component={SubjectScreen} />
+      <LearnStack.Screen name="Unit" component={UnitScreen} />
+      <LearnStack.Screen name="Topic" component={TopicScreen} />
+    </LearnStack.Navigator>
+  );
+}
 
 const icons: Record<keyof TabParams, [string, string]> = {
   Home: ['home', 'home-outline'],
@@ -41,7 +57,7 @@ function MainTabs() {
       })}
     >
       <Tabs.Screen name="Home" component={HomeScreen} />
-      <Tabs.Screen name="Learn" component={LearnScreen} />
+      <Tabs.Screen name="Learn" component={LearnNavigator} />
       <Tabs.Screen name="AskRiley" component={AskRileyScreen} options={{ title: 'Ask Riley' }} />
       <Tabs.Screen name="Explore" component={ExploreScreen} />
       <Tabs.Screen name="Profile" component={ProfileScreen} />

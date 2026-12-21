@@ -13,7 +13,6 @@ const make = (title: string, text: string) => () => (
   </SafeAreaView>
 );
 
-export const LearnScreen = make('Learn', 'Subjects, units and Skills Quest are next to build.');
 export const AskRileyScreen = make('Ask Riley', 'Chat and the homework scanner are next to build.');
 export const ExploreScreen = make('Explore', 'Games and study tools are next to build.');
 
